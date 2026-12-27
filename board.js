@@ -1,5 +1,7 @@
-// Shared scoreboard on Firebase, using its plain web API. No sign-up: each player gets a random ID when they join.
-// One document per player per day: boards/<day>/scores/<id> = {s: score, a, b: made-up name, h: house}. Access rules: firestore.rules
+// Shared scoreboard on Firebase, using its plain web API. Players join by signing in with Google and get a made-up name.
+// Only the sign-in itself uses Firebase's library, loaded when joining is on offer. The Google name, email and photo are never shown or put on the board.
+// One document per player per day: boards/<day>/scores/<id> = {s: score, a, b: made-up name, h: house}.
+// players/<id> = {a, b, d: days shared}, readable only by its owner: keeps the name and lets Leave find every score. Access rules: firestore.rules
 // This key only names the project. It is meant to be public; the rules decide what anyone may do.
 window.cozyBoard=(()=>{
 const KEY='AIzaSyBTrYZAizPu9TQS5r9L14PXwRYR1O4Iz4A',DOCS='projects/snugdle/databases/(default)/documents',API='https://firestore.googleapis.com/v1/';
@@ -9,22 +11,38 @@ let me=null,token='',until=0;try{me=JSON.parse(localStorage.getItem('cozy-board'
 const save=()=>{try{me?localStorage.setItem('cozy-board',JSON.stringify(me)):localStorage.removeItem('cozy-board')}catch{}},dice=()=>Math.random()*32|0;
 async function call(url,opt={}){const r=await fetch(url,{...opt,signal:AbortSignal.timeout(10000)}),j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(j.error?.message||'HTTP '+r.status);e.status=r.status;throw e}return j}
 const json=o=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
-async function signUp(){const j=await call('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+KEY,json({returnSecureToken:true}));token=j.idToken;until=Date.now()+(j.expiresIn-120)*1000;return{id:j.localId,r:j.refreshToken}}
-async function auth(){if(token&&Date.now()<until)return token;
-try{const j=await call('https://securetoken.googleapis.com/v1/token?key='+KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(me.r)});token=j.id_token;until=Date.now()+(j.expires_in-120)*1000;me.r=j.refresh_token}
-catch(e){if(e.status!==400)throw e;Object.assign(me,await signUp(),{sent:[]})}
+const LIB='https://www.gstatic.com/firebasejs/12.7.0/';let google=null,loading=null;
+// Loaded ahead of the tap: browsers block the Google window if it opens too long after one
+const ready=()=>loading||=Promise.all([import(LIB+'firebase-app.js'),import(LIB+'firebase-auth.js')]).then(([{initializeApp},f])=>{const au=f.initializeAuth(initializeApp({apiKey:KEY,authDomain:'snugdle.firebaseapp.com',projectId:'snugdle'}),{persistence:f.inMemoryPersistence,popupRedirectResolver:f.browserPopupRedirectResolver}),p=new f.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+google=async()=>{const{user}=await f.signInWithPopup(au,p),t=await user.getIdTokenResult();token=t.token;until=Date.parse(t.expirationTime)-120000;return{id:user.uid,r:user.refreshToken}}}).catch(e=>{loading=null;throw e});
+const signIn=()=>google?google():ready().then(()=>google());
+const fail=code=>Object.assign(Error(code),{code});
+const renew=r=>call('https://securetoken.googleapis.com/v1/token?key='+KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(r)});
+async function auth(){if(!me?.g)throw fail('signed-out');if(token&&Date.now()<until)return token;
+try{const j=await renew(me.r);token=j.id_token;until=Date.now()+(j.expires_in-120)*1000;me.r=j.refresh_token}
+catch(e){if(e.status!==400)throw e;me=null;token='';save();throw fail('signed-out')}
 save();return token}
+// Players from before Google sign-in had a random ID: take those entries down so nobody is listed twice
+async function tidy(old){try{const h={Authorization:'Bearer '+(await renew(old.r)).id_token};for(const d of old.sent||[])await call(`${API+DOCS}/boards/${d}/scores/${old.id}`,{method:'DELETE',headers:h});await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:h.Authorization.slice(7)}))}catch(e){console.warn('Old scoreboard entry:',e.message)}}
 const db=async(path,opt={})=>call(API+DOCS+path,{...opt,headers:{...opt.headers,Authorization:'Bearer '+await auth()}});
 const int=v=>({integerValue:String(v)}),scores=[{collectionId:'scores'}],by=(op,v)=>({fieldFilter:{field:{fieldPath:'s'},op,value:int(v)}});
 const count=async(day,where)=>{const r=await db(`/boards/${day}:runAggregationQuery`,json({structuredAggregationQuery:{structuredQuery:{from:scores,...(where?{where}:{})},aggregations:[{alias:'n',count:{}}]}}));return+r[0].result.aggregateFields.n.integerValue};
 return{
-joined:()=>!!me,id:()=>me?.id,name:(a=me?.a,b=me?.b)=>`${A[a]} ${B[b]}`,
-async join(){const a=dice(),b=dice(),u=await signUp();me={...u,a,b,sent:[]};save()},
+ready,joined:()=>!!me?.g,id:()=>me?.id,name:(a=me?.a,b=me?.b)=>`${A[a]} ${B[b]}`,
+async join(){const old=me&&!me.g?me:null,u=await signIn(),was=me;me={...u,g:1,a:0,b:0,sent:[]};
+try{let f=null;try{f=(await db('/players/'+me.id)).fields}catch(e){if(e.status!==404)throw e}
+me.a=f?+f.a.integerValue:old?.a??dice();me.b=f?+f.b.integerValue:old?.b??dice();
+if(!f)await db('/players?documentId='+me.id,json({fields:{a:int(me.a),b:int(me.b),d:{arrayValue:{values:[]}}}}))}catch(e){me=was;token='';throw e}
+save();if(old)await tidy(old)},
 // The first house of the day is final: sending a second one is refused, which is fine
-async send(day,s,h){if(me.sent.includes(day))return;await auth();try{await db(`/boards/${day}/scores?documentId=${me.id}`,json({fields:{s:int(s),a:int(me.a),b:int(me.b),h:{stringValue:h}}}))}catch(e){if(e.status!==409)throw e}me.sent.push(day);save()},
+async send(day,s,h){if(me.sent.includes(day))return;await db(':commit',json({writes:[{transform:{document:`${DOCS}/players/${me.id}`,fieldTransforms:[{fieldPath:'d',appendMissingElements:{values:[int(day)]}}]}}]}));try{await db(`/boards/${day}/scores?documentId=${me.id}`,json({fields:{s:int(s),a:int(me.a),b:int(me.b),h:{stringValue:h}}}))}catch(e){if(e.status!==409)throw e}me.sent.push(day);save()},
 async read(day){await auth();const mine=await db(`/boards/${day}/scores/${me.id}`),s=+mine.fields.s.integerValue;
 const [total,above,below,rows]=await Promise.all([count(day),count(day,by('GREATER_THAN',s)),count(day,by('LESS_THAN',s)),db(`/boards/${day}:runQuery`,json({structuredQuery:{from:scores,orderBy:[{field:{fieldPath:'s'},direction:'DESCENDING'}],limit:20}}))]);
 return{s,total,above,below,rows:rows.filter(r=>r.document).map(({document:d})=>({id:d.name.split('/').pop(),s:+d.fields.s?.integerValue,a:+d.fields.a?.integerValue,b:+d.fields.b?.integerValue,h:d.fields.h?.stringValue||''})).filter(r=>A[r.a]&&B[r.b])}},
-async rename(day){const a=dice(),b=dice();await db(`/boards/${day}/scores/${me.id}?updateMask.fieldPaths=a&updateMask.fieldPaths=b&currentDocument.exists=true`,{...json({fields:{a:int(a),b:int(b)}}),method:'PATCH'});me.a=a;me.b=b;save()},
-async leave(){await auth();for(const d of [...me.sent]){await db(`/boards/${d}/scores/${me.id}`,{method:'DELETE'});me.sent=me.sent.filter(x=>x!==d);save()}
-await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:token})).catch(()=>{});me=null;token='';save()}}})();
+async rename(day){const a=dice(),b=dice();await db(`/boards/${day}/scores/${me.id}?updateMask.fieldPaths=a&updateMask.fieldPaths=b&currentDocument.exists=true`,{...json({fields:{a:int(a),b:int(b)}}),method:'PATCH'});await db(`/players/${me.id}?updateMask.fieldPaths=a&updateMask.fieldPaths=b&currentDocument.exists=true`,{...json({fields:{a:int(a),b:int(b)}}),method:'PATCH'});me.a=a;me.b=b;save()},
+// Deletes every score from every device, then the sign-in record. Google insists on a recent sign-in for that last part
+async leave(){if(me.old){const u=await signIn();if(u.id!==me.id){token='';throw fail('other-account')}me.r=u.r;delete me.old}
+const f=(await db('/players/'+me.id).catch(e=>{if(e.status!==404)throw e;return{}})).fields,days=new Set([...me.sent,...(f?.d?.arrayValue?.values||[]).map(v=>+v.integerValue)]);
+await Promise.all([...days].map(d=>db(`/boards/${d}/scores/${me.id}`,{method:'DELETE'})));me.sent=[];save();await db('/players/'+me.id,{method:'DELETE'});
+try{await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:await auth()}))}catch(e){if(!/CREDENTIAL_TOO_OLD/.test(e.message))throw e;me.old=1;save();ready().catch(()=>{});throw fail('sign-in-again')}
+me=null;token='';save()}}})();

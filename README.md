@@ -10,4 +10,4 @@ Plain HTML, CSS and JavaScript with no build step. `index.html` is the game and 
 
 When any script changes, raise the `?v=` number on the script tags in `index.html` so players don't get a mix of old and new files.
 
-`board.js` is the shared scoreboard, on Firebase. `firestore.rules` holds its access rules: after changing them, paste them into Firestore's Rules tab. The "Try any theme" picker only shows on localhost.
+`board.js` is the shared scoreboard, on Firebase. Players join by signing in with Google and get a made-up name. `firestore.rules` holds its access rules: after changing them, paste them into Firestore's Rules tab. The "Try any theme" picker only shows on localhost.

@@ -8,7 +8,7 @@ function game(){const any=new Proxy(function(){},{get:(_,k)=>k===Symbol.toPrimit
 const store={getItem:()=>null,setItem(){},removeItem(){}},box={document:any,localStorage:store,navigator:{},location:{hostname:''},addEventListener(){},matchMedia:()=>({matches:false}),setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},scrollTo(){},requestAnimationFrame(){},innerWidth:1200,console,performance,Image:any};box.window=box;vm.createContext(box);
 vm.runInContext(fs.readFileSync(path.join(ROOT,'themes.js'),'utf8'),box);
 const js=fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/<script>\{([\s\S]*)\}<\/script>/)[1];
-vm.runInContext('{'+js+';window.G={get S(){return S},get L(){return L},judge,settle,D,TW,Y,LAY,open,room,SEAT,FIRE,LOW}}',box);return box.G}
+vm.runInContext('{'+js+';window.G={get S(){return S},get L(){return L},judge,settle,D,TW,Y,LAY,open:build,room,SEAT,FIRE,LOW}}',box);return box.G}
 const G=game(),D=G.D,special=new Set(G.Y.list.flatMap(t=>t.items));
 const key=(th,l,tw)=>G.Y.list[th].id+l+tw;
 function jobs(){const o=[];G.Y.list.forEach((t,th)=>G.LAY.forEach((_,l)=>['',...G.TW.map(t=>t.id).filter(i=>i!=='hurry')].forEach(tw=>{const ban=G.TW.find(x=>x.id===tw)?.ban;if(!ban||t.wish.every(w=>w.some(i=>!ban.includes(i))))o.push([th,l,tw])})));return o}
