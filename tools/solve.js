@@ -14,7 +14,7 @@ const key=(th,l,tw)=>G.Y.list[th].id+l+tw;
 function jobs(){const o=[];G.Y.list.forEach((t,th)=>G.LAY.forEach((_,l)=>['',...G.TW.map(t=>t.id).filter(i=>i!=='hurry')].forEach(tw=>{const ban=G.TW.find(x=>x.id===tw)?.ban;if(!ban||t.wish.every(w=>w.some(i=>!ban.includes(i))))o.push([th,l,tw])})));return o}
 const start=(th,l,tw)=>G.open(th,1,1,G.TW.find(t=>t.id===tw)||null,l);
 // How odd a house looks. 0 is a room someone would really put together
-const SURF=['table','coffee','desk','dresser','counter','piano','barrel','fireplace','bookcase'],LAZE=['cat','teddy'],GROUND=['cat','yarn','pumpkin'];
+const SURF=['table','coffee','desk','dresser','counter','piano','barrel','fireplace','bookcase','trunk','oven','cooler'],LAZE=['cat','teddy'],GROUND=['cat','yarn','pumpkin','foraged'];
 function mess(P){const seat=i=>G.SEAT.includes(i),B=P.map(p=>{const d=D[p.i];return{p,d,k:d.k,r:G.room(p),x0:p.x-d.w/2,x1:p.x+d.w/2,y0:d.k==='ceil'?p.y:p.y-(p.i==='stove'?90:d.h),y1:d.k==='ceil'?p.y+d.h:p.y}});let m=0;
 const rooms=G.L.rooms,near=(a,b,d)=>a.r===b.r&&Math.abs(a.p.x-b.p.x)<=d,by=f=>B.filter(f),seats=by(b=>seat(b.p.i));
 for(let i=0;i<B.length;i++){const a=B[i],id=a.p.i,fy=rooms[a.r][2];

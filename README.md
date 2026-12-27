@@ -10,4 +10,6 @@ Plain HTML, CSS and JavaScript with no build step. `index.html` is the game and 
 
 When any script changes, raise the `?v=` number on the script tags in `index.html` so players don't get a mix of old and new files.
 
-`board.js` is the shared scoreboard, on Firebase. Players join by signing in with Google and get a made-up name. `firestore.rules` holds its access rules: after changing them, paste them into Firestore's Rules tab. The "Try any theme" picker only shows on localhost.
+`board.js` is the shared scoreboard and account sync, on Firebase. Players join by signing in with Google and get a made-up name. `firestore.rules` holds its access rules: after changing them, paste them into Firestore's Rules tab. The "Try any theme" picker only shows on localhost.
+
+The contact address is `FEEDBACK` near the top of the script in `index.html`. The game is for everyone, kids included, but accounts start at 13: Google's sign-in code must never load before the age question. `fonts/` holds Grandstander and Nunito, both under the SIL Open Font License.

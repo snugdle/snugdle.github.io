@@ -19,6 +19,13 @@ service cloud.firestore {
       allow update: if mine() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['a', 'b']) && name(request.resource.data);
       allow delete: if mine();
     }
+    // A player's saved houses, so their streak follows them between devices. Only they can see it.
+    match /saves/{player} {
+      function own() { return request.auth != null && request.auth.uid == player; }
+      allow get, delete: if own();
+      allow create, update: if own() && request.auth.token.firebase.sign_in_provider == 'google.com'
+        && request.resource.data.w is int && request.resource.data.keys().size() <= 4000;
+    }
     // A player's made-up name and the days they have shared. Only they can see it.
     match /players/{player} {
       function own() { return request.auth != null && request.auth.uid == player; }

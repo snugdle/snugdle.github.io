@@ -2,12 +2,15 @@
 // Only the sign-in itself uses Firebase's library, loaded when joining is on offer. Only the email is asked for, not the name or photo, and it is never shown or put on the board.
 // One document per player per day: boards/<day>/scores/<id> = {s: score, a, b: made-up name, h: house}.
 // players/<id> = {a, b, d: days shared}, readable only by its owner: keeps the name and lets Delete account find every score. Access rules: firestore.rules
+// saves/<id> = {w: times wiped, d<day>: house}, readable only by its owner: the houses and streak that follow a player between devices.
 // This key only names the project. It is meant to be public; the rules decide what anyone may do.
 window.cozyBoard=(()=>{
 const KEY='AIzaSyBTrYZAizPu9TQS5r9L14PXwRYR1O4Iz4A',DOCS='projects/snugdle/databases/(default)/documents',API='https://firestore.googleapis.com/v1/';
 const A=['Sleepy','Toasty','Fuzzy','Gentle','Drowsy','Snug','Mellow','Woolly','Rosy','Quiet','Merry','Dozy','Velvet','Maple','Honey','Tiny','Plump','Sunny','Misty','Cocoa','Dreamy','Cuddly','Happy','Humble','Jolly','Mossy','Nutty','Peachy','Silky','Tidy','Warm','Wooden'];
 const B=['Badger','Bear','Otter','Hedgehog','Owl','Fox','Rabbit','Mouse','Robin','Mole','Squirrel','Penguin','Frog','Goose','Duckling','Lamb','Pony','Kitten','Puppy','Turtle','Wren','Moose','Beaver','Panda','Koala','Seal','Sparrow','Dormouse','Raccoon','Puffin','Llama','Snail'];
-let me=null,token='',until=0;try{me=JSON.parse(localStorage.getItem('cozy-board'))}catch{}
+let me=null,syn=null,token='',until=0;try{syn=JSON.parse(localStorage.getItem('cozy-sync'))}catch{}
+// syn = {id, w, s: days this device knows are in that account}. Tells houses deleted elsewhere apart from houses not sent yet
+const mark=v=>{syn=v;try{v?localStorage.setItem('cozy-sync',JSON.stringify(v)):localStorage.removeItem('cozy-sync')}catch{}};try{me=JSON.parse(localStorage.getItem('cozy-board'))}catch{}
 const save=()=>{try{me?localStorage.setItem('cozy-board',JSON.stringify(me)):localStorage.removeItem('cozy-board')}catch{}},dice=()=>Math.random()*32|0;
 async function call(url,opt={}){const r=await fetch(url,{...opt,signal:AbortSignal.timeout(10000)}),j=await r.json().catch(()=>({}));if(!r.ok){const e=Error(j.error?.message||'HTTP '+r.status);e.status=r.status;throw e}return j}
 const json=o=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
@@ -21,12 +24,17 @@ const fail=code=>Object.assign(Error(code),{code});
 const renew=r=>call('https://securetoken.googleapis.com/v1/token?key='+KEY,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(r)});
 async function auth(){if(!me?.g)throw fail('signed-out');if(token&&Date.now()<until)return token;
 try{const j=await renew(me.r);token=j.id_token;until=Date.now()+(j.expires_in-120)*1000;me.r=j.refresh_token}
-catch(e){if(e.status!==400)throw e;me=null;token='';save();throw fail('signed-out')}
+catch(e){if(e.status!==400)throw e;me=null;token='';save();mark(null);throw fail('signed-out')}
 save();return token}
 // Players from before Google sign-in had a random ID: take those entries down so nobody is listed twice
 async function tidy(old){try{const h={Authorization:'Bearer '+(await renew(old.r)).id_token};for(const d of old.sent||[])await call(`${API+DOCS}/boards/${d}/scores/${old.id}`,{method:'DELETE',headers:h});await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:h.Authorization.slice(7)}))}catch(e){console.warn('Old scoreboard entry:',e.message)}}
 const db=async(path,opt={})=>call(API+DOCS+path,{...opt,headers:{...opt.headers,Authorization:'Bearer '+await auth()}});
 const int=v=>({integerValue:String(v)}),scores=[{collectionId:'scores'}],by=(op,v)=>({fieldFilter:{field:{fieldPath:'s'},op,value:int(v)}});
+// The saved houses, and a write that only goes through if nobody else saved since they were read
+const saved=async id=>{let d=null;try{d=await db('/saves/'+id)}catch(e){if(e.status!==404)throw e}const f=d?.fields||{},days={};for(const k in f)if(/^d\d+$/.test(k)&&f[k].stringValue)days[k.slice(1)]=f[k].stringValue;
+return{days,w:+(f.w?.integerValue||0),put:(fields,mask)=>db(':commit',json({writes:[{update:{name:`${DOCS}/saves/${id}`,fields},...(mask?{updateMask:{fieldPaths:Object.keys(fields)}}:{}),currentDocument:d?{updateTime:d.updateTime}:{exists:false}}]}))}};
+const twice=async go=>{try{return await go()}catch(e){if(e.status!==400&&e.status!==409)throw e;if(!me)throw e;return go()}};
+const late=v=>v.split('|')[3]==='1';
 const count=async(day,where)=>{const r=await db(`/boards/${day}:runAggregationQuery`,json({structuredAggregationQuery:{structuredQuery:{from:scores,...(where?{where}:{})},aggregations:[{alias:'n',count:{}}]}}));return+r[0].result.aggregateFields.n.integerValue};
 return{
 ready,joined:()=>!!me?.g,id:()=>me?.id,name:(a=me?.a,b=me?.b)=>`${A[a]} ${B[b]}`,
@@ -42,10 +50,18 @@ const [total,above,below,rows]=await Promise.all([count(day),count(day,by('GREAT
 return{s,total,above,below,rows:rows.filter(r=>r.document).map(({document:d})=>({id:d.name.split('/').pop(),s:+d.fields.s?.integerValue,a:+d.fields.a?.integerValue,b:+d.fields.b?.integerValue,h:d.fields.h?.stringValue||''})).filter(r=>A[r.a]&&B[r.b])}},
 async rename(day){const a=dice(),b=dice(),put=()=>({...json({fields:{a:int(a),b:int(b)}}),method:'PATCH'}),q='?updateMask.fieldPaths=a&updateMask.fieldPaths=b&currentDocument.exists=true';
 await db(`/players/${me.id}${q}`,put());me.a=a;me.b=b;save();if(me.sent.includes(day))await db(`/boards/${day}/scores/${me.id}${q}`,put())},
+// Joins this device's houses with the account's. local = {day: 'score|combos|shape|late|house'}. The account's copy wins, except that a house built on its own day beats one from the archive.
+// Returns every house, and the days to forget here: deleted on another device, or left by someone else's account
+sync:local=>twice(async()=>{const id=me.id,c=await saved(id),gone=syn&&(syn.id!==id||syn.w!==c.w)?syn.s:[],days={...c.days},up={};
+for(const d in local)if(!gone.includes(+d)&&(!days[d]||late(days[d])&&!late(local[d])))up['d'+d]={stringValue:days[d]=local[d]};
+if(me?.id!==id)throw fail('signed-out');if(Object.keys(up).length)await c.put({w:int(c.w),...up},1);if(me?.id!==id)throw fail('signed-out');
+mark({id,w:c.w,s:Object.keys(days).map(Number)});return{days,drop:gone.filter(d=>!days[d])}}),
+// Deletes the saved houses. Other devices see the new count and drop theirs too
+wipe:()=>twice(async()=>{const id=me.id,c=await saved(id);await c.put({w:int(c.w+1)});mark({id,w:c.w+1,s:[]})}),
 // Forgets the account on this device only. Scores stay on the board
 signOut(){me=null;token='';save()},
 // Deletes every score from every device, then the sign-in record. Always confirmed with a fresh Google sign-in, which Firebase requires too
-async remove(){const u=await signIn();if(u.id!==me.id){token='';throw fail('other-account')}me.r=u.r;
+async remove(){const u=await signIn();if(u.id!==me.id){token='';throw fail('other-account')}me.r=u.r;await db('/saves/'+me.id,{method:'DELETE'});
 const f=(await db('/players/'+me.id).catch(e=>{if(e.status!==404)throw e;return{}})).fields,days=new Set([...me.sent,...(f?.d?.arrayValue?.values||[]).map(v=>+v.integerValue)]);
 await Promise.all([...days].map(d=>db(`/boards/${d}/scores/${me.id}`,{method:'DELETE'})));me.sent=[];save();await db('/players/'+me.id,{method:'DELETE'});
-await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:await auth()}));me=null;token='';save()}}})();
+await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:await auth()}));me=null;token='';save();mark(null)}}})();
