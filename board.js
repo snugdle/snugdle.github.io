@@ -1,7 +1,7 @@
 // Shared scoreboard on Firebase, using its plain web API. Players join by signing in with Google and get a made-up name.
 // Only the sign-in itself uses Firebase's library, loaded when joining is on offer. The Google name, email and photo are never shown or put on the board.
 // One document per player per day: boards/<day>/scores/<id> = {s: score, a, b: made-up name, h: house}.
-// players/<id> = {a, b, d: days shared}, readable only by its owner: keeps the name and lets Leave find every score. Access rules: firestore.rules
+// players/<id> = {a, b, d: days shared}, readable only by its owner: keeps the name and lets Delete account find every score. Access rules: firestore.rules
 // This key only names the project. It is meant to be public; the rules decide what anyone may do.
 window.cozyBoard=(()=>{
 const KEY='AIzaSyBTrYZAizPu9TQS5r9L14PXwRYR1O4Iz4A',DOCS='projects/snugdle/databases/(default)/documents',API='https://firestore.googleapis.com/v1/';
@@ -39,10 +39,12 @@ async send(day,s,h){if(me.sent.includes(day))return;await db(':commit',json({wri
 async read(day){await auth();const mine=await db(`/boards/${day}/scores/${me.id}`),s=+mine.fields.s.integerValue;
 const [total,above,below,rows]=await Promise.all([count(day),count(day,by('GREATER_THAN',s)),count(day,by('LESS_THAN',s)),db(`/boards/${day}:runQuery`,json({structuredQuery:{from:scores,orderBy:[{field:{fieldPath:'s'},direction:'DESCENDING'}],limit:20}}))]);
 return{s,total,above,below,rows:rows.filter(r=>r.document).map(({document:d})=>({id:d.name.split('/').pop(),s:+d.fields.s?.integerValue,a:+d.fields.a?.integerValue,b:+d.fields.b?.integerValue,h:d.fields.h?.stringValue||''})).filter(r=>A[r.a]&&B[r.b])}},
-async rename(day){const a=dice(),b=dice();await db(`/boards/${day}/scores/${me.id}?updateMask.fieldPaths=a&updateMask.fieldPaths=b&currentDocument.exists=true`,{...json({fields:{a:int(a),b:int(b)}}),method:'PATCH'});await db(`/players/${me.id}?updateMask.fieldPaths=a&updateMask.fieldPaths=b&currentDocument.exists=true`,{...json({fields:{a:int(a),b:int(b)}}),method:'PATCH'});me.a=a;me.b=b;save()},
-// Deletes every score from every device, then the sign-in record. Google insists on a recent sign-in for that last part
-async leave(){if(me.old){const u=await signIn();if(u.id!==me.id){token='';throw fail('other-account')}me.r=u.r;delete me.old}
+async rename(day){const a=dice(),b=dice(),put=()=>({...json({fields:{a:int(a),b:int(b)}}),method:'PATCH'}),q='?updateMask.fieldPaths=a&updateMask.fieldPaths=b&currentDocument.exists=true';
+await db(`/players/${me.id}${q}`,put());me.a=a;me.b=b;save();if(me.sent.includes(day))await db(`/boards/${day}/scores/${me.id}${q}`,put())},
+// Forgets the account on this device only. Scores stay on the board
+signOut(){me=null;token='';save()},
+// Deletes every score from every device, then the sign-in record. Always confirmed with a fresh Google sign-in, which Firebase requires too
+async remove(){const u=await signIn();if(u.id!==me.id){token='';throw fail('other-account')}me.r=u.r;
 const f=(await db('/players/'+me.id).catch(e=>{if(e.status!==404)throw e;return{}})).fields,days=new Set([...me.sent,...(f?.d?.arrayValue?.values||[]).map(v=>+v.integerValue)]);
 await Promise.all([...days].map(d=>db(`/boards/${d}/scores/${me.id}`,{method:'DELETE'})));me.sent=[];save();await db('/players/'+me.id,{method:'DELETE'});
-try{await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:await auth()}))}catch(e){if(!/CREDENTIAL_TOO_OLD/.test(e.message))throw e;me.old=1;save();ready().catch(()=>{});throw fail('sign-in-again')}
-me=null;token='';save()}}})();
+await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:await auth()}));me=null;token='';save()}}})();
