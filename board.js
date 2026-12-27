@@ -1,5 +1,5 @@
 // Shared scoreboard on Firebase, using its plain web API. Players join by signing in with Google and get a made-up name.
-// Only the sign-in itself uses Firebase's library, loaded when joining is on offer. The Google name, email and photo are never shown or put on the board.
+// Only the sign-in itself uses Firebase's library, loaded when joining is on offer. Only the email is asked for, not the name or photo, and it is never shown or put on the board.
 // One document per player per day: boards/<day>/scores/<id> = {s: score, a, b: made-up name, h: house}.
 // players/<id> = {a, b, d: days shared}, readable only by its owner: keeps the name and lets Delete account find every score. Access rules: firestore.rules
 // This key only names the project. It is meant to be public; the rules decide what anyone may do.
@@ -13,7 +13,8 @@ async function call(url,opt={}){const r=await fetch(url,{...opt,signal:AbortSign
 const json=o=>({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(o)});
 const LIB='https://www.gstatic.com/firebasejs/12.7.0/';let google=null,loading=null;
 // Loaded ahead of the tap: browsers block the Google window if it opens too long after one
-const ready=()=>loading||=Promise.all([import(LIB+'firebase-app.js'),import(LIB+'firebase-auth.js')]).then(([{initializeApp},f])=>{const au=f.initializeAuth(initializeApp({apiKey:KEY,authDomain:'snugdle.firebaseapp.com',projectId:'snugdle'}),{persistence:f.inMemoryPersistence,popupRedirectResolver:f.browserPopupRedirectResolver}),p=new f.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
+// OAuthProvider rather than GoogleAuthProvider, which also asks for the person's name and photo
+const ready=()=>loading||=Promise.all([import(LIB+'firebase-app.js'),import(LIB+'firebase-auth.js')]).then(([{initializeApp},f])=>{const au=f.initializeAuth(initializeApp({apiKey:KEY,authDomain:'snugdle.firebaseapp.com',projectId:'snugdle'}),{persistence:f.inMemoryPersistence,popupRedirectResolver:f.browserPopupRedirectResolver}),p=new f.OAuthProvider('google.com');p.setCustomParameters({prompt:'select_account'});
 google=async()=>{const{user}=await f.signInWithPopup(au,p),t=await user.getIdTokenResult();token=t.token;until=Date.parse(t.expirationTime)-120000;return{id:user.uid,r:user.refreshToken}}}).catch(e=>{loading=null;throw e});
 const signIn=()=>google?google():ready().then(()=>google());
 const fail=code=>Object.assign(Error(code),{code});
