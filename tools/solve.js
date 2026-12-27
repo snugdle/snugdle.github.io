@@ -5,7 +5,7 @@
 const fs=require('fs'),path=require('path'),os=require('os'),vm=require('vm'),{Worker,isMainThread,parentPort,workerData}=require('worker_threads');
 const ROOT=path.join(__dirname,'..'),OUT=path.join(ROOT,'best.js');
 function game(){const any=new Proxy(function(){},{get:(_,k)=>k===Symbol.toPrimitive?()=>'':k===Symbol.iterator?function*(){}:k==='then'?undefined:any,set:()=>true,apply:()=>any,construct:()=>any});
-const store={getItem:()=>null,setItem(){},removeItem(){}},box={document:any,localStorage:store,navigator:{},addEventListener(){},matchMedia:()=>({matches:false}),setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},scrollTo(){},requestAnimationFrame(){},innerWidth:1200,console,performance,Image:any};box.window=box;vm.createContext(box);
+const store={getItem:()=>null,setItem(){},removeItem(){}},box={document:any,localStorage:store,navigator:{},location:{hostname:''},addEventListener(){},matchMedia:()=>({matches:false}),setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},scrollTo(){},requestAnimationFrame(){},innerWidth:1200,console,performance,Image:any};box.window=box;vm.createContext(box);
 vm.runInContext(fs.readFileSync(path.join(ROOT,'themes.js'),'utf8'),box);
 const js=fs.readFileSync(path.join(ROOT,'index.html'),'utf8').match(/<script>\{([\s\S]*)\}<\/script>/)[1];
 vm.runInContext('{'+js+';window.G={get S(){return S},get L(){return L},judge,settle,D,TW,Y,LAY,open,room}}',box);return box.G}
