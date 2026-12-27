@@ -6,6 +6,8 @@ Play: https://snugdle.github.io/
 
 Plain HTML, CSS and JavaScript with no build step. `index.html` is the game and `themes.js` holds the daily themes.
 
-`best.js` holds a 100-point house for every day. After changing items, themes, twists or scoring, run `node tools/solve.js` until nothing is missing, then `node tools/solve.js --check`.
+`best.js` holds a 100-point house for every day. It stays hidden in the game until the day is over. After changing items, themes, house shapes, twists or scoring, run `node tools/solve.js --all` once, then `node tools/solve.js` until nothing is missing and the oddness is low, then `node tools/solve.js --check`.
+
+When any script changes, raise the `?v=` number on the script tags in `index.html` so players don't get a mix of old and new files.
 
 `board.js` is the shared scoreboard, on Firebase. `firestore.rules` holds its access rules: after changing them, paste them into Firestore's Rules tab. The "Try any theme" picker only shows on localhost.
