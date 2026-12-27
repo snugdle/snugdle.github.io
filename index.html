@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Snugdle</title>
-<meta name="claude:search" content="Snugdle, a cozy house-building game prototype. Drag up to 12 pieces of furniture into a cutaway house on a rainy night, then switch on the lights and watch the bear move in to get a cozy score and find hidden combos. A new theme each day, seven in rotation, from a rainy bookshop with a bear to a haunted house with a ghost. Pieces make sounds and react, and you can share a picture of your house. A start screen opens today's house or an archive of past days. A daily-challenge decorating game in the spirit of Wordle.">
+<meta name="claude:search" content="Snugdle, a cozy house-building game prototype. Drag up to 12 items of furniture into a cutaway house on a rainy night, then switch on the lights and watch the bear move in to get a cozy score and find hidden combos. A new theme each day, seven in rotation, from a rainy bookshop with a bear to a haunted house with a ghost. Items make sounds and react, and you can share a picture of your house. A start screen opens today's house or an archive of past days. A daily-challenge decorating game in the spirit of Wordle.">
 <meta name="description" content="A tiny house to decorate, every day. Make it as cozy as you can in three minutes.">
 <meta property="og:title" content="Snugdle">
 <meta property="og:description" content="A tiny house to decorate, every day. Make it as cozy as you can in three minutes.">
@@ -24,7 +24,8 @@ header p{max-width:60ch;margin-top:4px}
 .pc{touch-action:none;cursor:grab;outline:none}.pc.snap{transition:transform .16s ease-out}
 .pc .hit{fill:transparent}.pc.sel .hit{stroke:#fff;stroke-width:2.5;stroke-dasharray:7 5}
 #hint{position:absolute;inset:auto 0 10%;text-align:center;pointer-events:none}
-#hint span{background:var(--paper);color:var(--dark);font-weight:800;padding:10px 16px;border-radius:99px;display:inline-block}
+#bin{position:absolute;inset:12px 0 auto;text-align:center;pointer-events:none}.pc.off{opacity:.4}
+#hint span,#bin span{background:var(--paper);color:var(--dark);font-weight:800;padding:10px 16px;border-radius:99px;display:inline-block}
 #tools{display:flex;flex-wrap:wrap;gap:8px}
 button{font:800 16px Nunito,system-ui,sans-serif;min-height:44px;border:0;border-radius:12px;padding:8px 14px;background:var(--berry);color:var(--ink);cursor:pointer}
 button:hover{filter:brightness(1.12)}button:disabled{opacity:.4;cursor:default;filter:none}
@@ -32,6 +33,7 @@ button:focus-visible,.pc:focus-visible .hit{outline:3px solid #fff;outline-offse
 .go{background:var(--hot);color:#2a0b10;margin-left:auto}
 #side{background:var(--berry);border-radius:18px;padding:14px}
 #pick>p{font-size:14px;margin:4px 0 10px}
+#cats{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:4px;scrollbar-width:none}#cats button{flex:none;min-height:36px;padding:4px 12px;font-size:14px;border-radius:99px;background:var(--deep)}#cats button[aria-pressed=true]{background:var(--paper);color:var(--dark)}
 #tray{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
 #tray button{flex:none;width:96px;padding:6px 4px;background:var(--paper);color:var(--dark);font-size:13px;line-height:1.15;touch-action:pan-x;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:4px}
 #tray svg{width:78px;height:62px;pointer-events:none}
@@ -93,7 +95,7 @@ button:focus-visible,.pc:focus-visible .hit{outline:3px solid #fff;outline-offse
 #all{background:#122b31;border-radius:14px;padding:6px 14px}#all summary{min-height:44px;display:flex;align-items:center;font-weight:800;cursor:pointer}#all p{font-size:14px}
 #themes{display:flex;flex-wrap:wrap;gap:8px;padding:10px 0}#themes button{font-size:14px}#themes button[aria-pressed=true]{background:var(--paper);color:var(--dark)}
 dialog{border:0;border-radius:18px;padding:14px;background:var(--berry);color:var(--ink);width:min(440px,94vw);max-height:96dvh;overflow:auto}dialog::backdrop{background:rgba(10,24,28,.82)}
-#img{display:block;width:100%;max-height:70dvh;object-fit:contain;border-radius:10px;-webkit-touch-callout:default}#how{font-size:14px;margin:10px 0}#shut{margin-left:auto}
+#topI{display:block;width:100%;border-radius:12px;border:1.5px solid var(--line)}#topL{font-size:15px}#top{width:min(560px,94vw)}#img{display:block;width:100%;max-height:70dvh;object-fit:contain;border-radius:10px;-webkit-touch-callout:default}#how{font-size:14px;margin:10px 0}#shut{margin-left:auto}
 .snow{animation:snow 9s linear infinite}@keyframes snow{to{transform:translate(-30px,350px)}}.leaves{animation:snow 11s linear infinite}
 .tw{animation:tw 2.6s ease-in-out infinite alternate}@keyframes tw{from{opacity:.15}to{opacity:1}}.fly{animation:tw 1.7s ease-in-out infinite alternate}
 .fog{animation:fog 16s ease-in-out infinite alternate}@keyframes fog{from{transform:translateX(-60px)}to{transform:translateX(60px)}}
@@ -104,7 +106,7 @@ dialog{border:0;border-radius:18px;padding:14px;background:var(--berry);color:va
 @media(min-width:900px){main{grid-template-columns:minmax(0,1fr) 370px;grid-template-rows:auto minmax(0,1fr);height:max(100dvh,620px)}header{grid-column:1/-1}#left{display:grid;gap:12px;align-content:start;min-height:0;grid-template-rows:minmax(0,max-content) auto}#stage{min-height:0}
 #scene{max-height:100%}#side{min-height:0;overflow-y:auto}
 .done #side{overflow:hidden}.done #res{height:100%;display:flex;flex-direction:column}#more{flex:1;min-height:0;overflow-y:auto;padding-bottom:16px;-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}#res .acts{flex:none;margin-top:6px}
-#tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}#tray button{width:auto;touch-action:pan-y}}
+#cats{flex-wrap:wrap;overflow:visible}#tray{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}#tray button{width:auto;touch-action:pan-y}}
 @media(min-width:900px) and (max-height:900px){#score{font-size:54px}#rank{font-size:22px}#vs{margin-top:4px}#say{margin:8px 0;padding:7px 12px;font-size:15px}.bar{margin-top:3px}#ch{margin-top:10px!important;font-size:22px}}
 @media(max-width:899px){main{gap:10px}#left{display:contents}#stage{order:1}#side{order:2;scroll-margin-top:min(46vh,300px)}#tools{order:3}#pick>p{display:none}#pick h2{font-size:20px;margin-bottom:8px}header{order:0}}
 @media(max-width:480px){main{padding:12px 16px}header p{font-size:15px;line-height:1.35}.num{font-size:23px}.stats div{font-size:13px}#side{padding:10px 12px}#hint span{font-size:14px;padding:7px 12px}#tools{gap:6px}#tools button{padding:8px 11px;font-size:15px}}
@@ -118,23 +120,23 @@ html.calm *,html.calm *::before{animation:none!important;transition:none!importa
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style></head><body>
 <section id="home"><div id="bar"><b id="brand"></b><nav><button data-open="help">How to play</button><button data-open="prefs">Settings</button></nav></div><div id="hero"></div><div id="front"><h1>A tiny house to decorate, every day</h1><button id="play" class="go"></button><button id="archive">Archive</button><p id="line"></p><p id="todayT" hidden></p></div>
-<footer><p id="about">Snugdle is a daily decorating game. Everyone gets the same theme, pieces and twist each day, and three minutes to build the coziest house they can.</p><nav><button data-open="feed">Send feedback</button><button data-open="priv">Privacy</button></nav><p id="legal"></p></footer></section>
+<footer><p id="about">Snugdle is a daily decorating game. Everyone gets the same theme, items and twist each day, and three minutes to build the coziest house they can.</p><nav><button data-open="feed">Send feedback</button><button data-open="priv">Privacy</button></nav><p id="legal"></p></footer></section>
 <section id="shelfs" hidden><div class="top"><button class="home" aria-label="Back to the start screen">←</button><h1>Archive</h1></div><p>Missed one? Build it now. Archive houses keep their score, but don’t count toward your streak.</p><div id="cards"></div><button id="older">Show older days</button>
 <details id="all"><summary>Try any theme</summary><p>For testing. These are practice houses, so they never change your daily result.</p><div class="try"><label>House <select id="tryH"></select></label><label>Twist <select id="tryT"></select></label></div><div id="themes"></div></details></section>
 <main id="app" hidden>
-<header><div><div class="top"><button class="home" aria-label="Back to the start screen">←</button><h1 id="name">Rainy bookshop</h1></div><p><b id="day"></b> Make it cozy with up to <span id="cap">12</span> pieces. <span id="intro"></span></p><p id="twist" hidden></p></div>
-<div class="stats"><div id="clock"><span class="num" id="time">3:00</span>time left</div><div><span class="num" id="count">0/12</span>pieces</div><div><span class="num" id="best">0</span>day streak</div><button id="mute" aria-pressed="false">Sound on</button></div></header>
-<div id="left"><div id="stage"><svg id="scene" viewBox="0 0 760 700" role="group" aria-label="Cutaway house with two floors"></svg><div id="hint"><span>Drag something in to start the clock</span></div><div id="talk" role="status"></div></div>
+<header><div><div class="top"><button class="home" aria-label="Back to the start screen">←</button><h1 id="name">Rainy bookshop</h1></div><p><b id="day"></b> Make it cozy with up to <span id="cap">12</span> items. <span id="intro"></span></p><p id="twist" hidden></p></div>
+<div class="stats"><div id="clock"><span class="num" id="time">3:00</span>time left</div><div><span class="num" id="count">0/12</span>items</div><div><span class="num" id="best">0</span>day streak</div><button id="mute" aria-pressed="false">Sound on</button></div></header>
+<div id="left"><div id="stage"><svg id="scene" viewBox="0 0 760 700" role="group" aria-label="Cutaway house with two floors"></svg><div id="hint"><span>Drag something in to start the clock</span></div><div id="bin" hidden><span>Let go to remove</span></div><div id="talk" role="status"></div></div>
 <div id="tools"><button id="undo">Undo</button><button id="flip">Flip</button><button id="del">Remove</button><button id="go" class="go">Light it up</button></div></div>
-<section id="side" aria-live="polite"><div id="pick"><h2>Pieces</h2><p>Drag into the house, or tap to drop one in. Small things sit on furniture. Pieces near each other can make hidden combos. Once the lights are on, tap anything.</p><div id="tray"></div></div>
+<section id="side" aria-live="polite"><div id="pick"><h2>Items</h2><p>Drag into the house, or tap to drop one in. Small items sit on furniture. Drag an item out of the house to remove it.</p><div id="cats" role="group" aria-label="Show items by type"></div><div id="tray"></div></div>
 <div id="res"><div id="more"><div class="num" id="score"></div><h2 id="rank"></h2><div id="vs" hidden><p id="vsT" role="status"></p><button id="vsB">Compare with other players</button></div><p id="say"></p><div id="bars"></div><h2 style="margin-top:16px" id="ch"></h2><ul id="combos" class="cl"></ul><p id="note"></p></div>
-<div class="acts"><button id="every">See all combos</button><button id="shot" class="go">Get the picture</button><button id="copy">Copy result</button><button id="tweak">Keep tweaking</button><button id="again">Start fresh</button></div></div></section>
+<div class="acts"><button id="every">See all combos</button><button id="shot" class="go">Get the picture</button><button id="ideal">See best lineup</button><button id="tweak">Keep tweaking</button><button id="again">Start fresh</button></div></div></section>
 </main>
 <dialog id="help" class="pop" aria-labelledby="hh"><div class="top"><h2 id="hh">How to play</h2><button data-close>Close</button></div>
-<ol><li><b>Fill the house.</b> Drag in up to 12 pieces, or tap one to drop it in. The three-minute clock starts with your first piece.</li><li><b>Make every floor cozy.</b> Lamps and fires add glow. Beds, rugs and blankets add softness. Each floor counts separately.</li><li><b>Please the resident.</b> Pick pieces that suit the theme, and grant both of the resident’s wishes.</li><li><b>Find combos.</b> Pieces that belong together score extra when they’re close. There are 18 to find in each theme.</li><li><b>Mind the twist.</b> Most days have one special rule, like a power cut or a smaller moving van.</li><li><b>Light it up.</b> You get a score out of 100. Crowded furniture, treadmills and office lights cost points.</li></ol>
+<ol><li><b>Fill the house.</b> Drag in up to 12 items, or tap one to drop it in. Drag it back out to remove it. The three-minute clock starts with your first item.</li><li><b>Make every floor cozy.</b> Lamps and fires add glow. Beds, rugs and blankets add softness. Each floor counts separately.</li><li><b>Please the resident.</b> Pick items that suit the theme, and grant both of the resident’s wishes.</li><li><b>Find combos.</b> Items that belong together score extra when they’re close. There are 22 to find in each theme.</li><li><b>Mind the twist.</b> Most days have one special rule, like a power cut or a smaller moving van.</li><li><b>Light it up.</b> You get a score out of 100. Crowded furniture, treadmills and office lights cost points.</li></ol>
 <p>Your first house each day is the one that counts. A new house and theme open at midnight, and past days are in the archive.</p></dialog>
 <dialog id="prefs" class="pop" aria-labelledby="ph"><div class="top"><h2 id="ph">Settings</h2><button data-close>Close</button></div>
-<label class="row"><span><b>Sound</b>Music, weather and piece noises</span><input type="checkbox" role="switch" id="setS"></label>
+<label class="row"><span><b>Sound</b>Music, weather and item noises</span><input type="checkbox" role="switch" id="setS"></label>
 <label class="row"><span><b>Less motion</b>Stops the weather and wiggles</span><input type="checkbox" role="switch" id="setM"></label>
 <label class="row" id="vsRow" hidden><span><b>Compare scores</b><span id="vsS">Shares your daily score, without your name</span></span><input type="checkbox" role="switch" id="setC"></label>
 <div class="row"><span><b>Saved houses</b><span id="wipeT">Scores, houses and streak on this device</span></span><button id="wipe">Delete</button></div></dialog>
@@ -143,8 +145,9 @@ html.calm *,html.calm *::before{animation:none!important;transition:none!importa
 <dialog id="priv" class="pop" aria-labelledby="vh"><div class="top"><h2 id="vh">Privacy</h2><button data-close>Close</button></div>
 <p>Snugdle has no accounts, ads or trackers.</p><p>Your scores, houses, streak and settings are saved only in this browser. Delete them any time in Settings, or by clearing your browser data.</p><p id="vsP" hidden>If you choose to compare scores, your score for each day is also saved online, where other players’ games can read it. It’s stored under a player ID linked to your Claude account, and the game never shows your name. Turn it off in Settings to delete it.</p><p>Fonts load from Google, and the site hosting this page delivers it to you. Like any website, both can see basic connection details, such as your IP address.</p><p>If you send feedback, we get only what you choose to write and the address you send it from.</p><p>Last updated December 27, 2026.</p></dialog>
 <dialog id="list" aria-labelledby="lh"><div class="top"><h2 id="lh">All combos</h2><button id="lshut">Close</button></div><p id="lp"></p><ul id="lall" class="cl"></ul></dialog>
+<dialog id="top" class="pop" aria-labelledby="th"><div class="top"><h2 id="th">Best lineup</h2><button data-close>Close</button></div><p id="topT"></p><img id="topI" alt=""><div id="topL"></div></dialog>
 <dialog id="pic" aria-label="Picture of your house"><img id="img" alt="Your finished house with its cozy score"><p id="how">Press and hold the picture, or right-click it, to save or share it.</p><div class="acts"><button id="send" class="go">Share picture</button><button id="save" hidden>Save picture</button><button id="shut">Close</button></div></dialog>
-<script src="themes.js"></script>
+<script src="themes.js"></script><script src="best.js"></script>
 <script>{
 const $=i=>document.getElementById(i),MAX=12;
 const NAME='Snugdle'; // the name shown on the start screen, shared pictures and text
@@ -179,6 +182,24 @@ painting:{n:'Haunted painting',w:74,h:88,k:'wall',s:1,d:R(-37,-88,74,88,'#c98a4a
 clock:{n:'Cuckoo clock',w:52,h:86,k:'wall',s:2,d:P('M-26-56L0-84L26-56Z',WD)+R(-20,-58,40,36,W)+C(0,-40,13,'#fff1df')+P('M0-40V-49M0-40L6-37','none','#3a1624',2.5)+R(-6,-70,12,11,'#2a1218')+C(1,-64,4,'#f0a26c')+'<g class="pd">'+P('M-8-22V-4M8-22V-9','none','#3a1624',2)+E(-8,-4,4,6,WD)+E(8,-8,4,6,WD)+'</g>'},
 table:{n:'Side table',w:78,h:54,k:'floor',s:1,top:54,d:R(-39,-54,78,9,WL,4)+R(-31,-45,7,45,W)+R(24,-45,7,45,W)+R(-29,-20,58,5,W)},
 counter:{n:'Shop counter',w:150,h:74,k:'floor',top:74,d:R(-70,-66,140,66,'#3f7f86',3)+[0,1,2].map(i=>R(-62+i*44,-56,36,46,'#326a71',3)).join('')+R(-75,-74,150,11,WL,4)},
+sofa:{n:'Squishy sofa',w:180,h:86,k:'floor',s:5,top:44,d:R(-78,-10,12,10,WD)+R(66,-10,12,10,WD)+R(-80,-86,160,70,'#3f7f86',22)+R(-68,-76,66,42,'#5b9a9f',12)+R(2,-76,66,42,'#5b9a9f',12)+R(-74,-46,148,32,'#7fb3b0',10)+P('M0-44V-16','none','#5b9a9f',3)+R(-90,-60,28,54,'#326a71',13)+R(62,-60,28,54,'#326a71',13)+`<g transform="rotate(12 -44 -58)">${R(-60,-74,32,30,'#f0a26c',7)}</g>`},
+footstool:{n:'Tufted footstool',w:72,h:36,k:'floor',s:3,top:36,d:R(-28,-12,8,12,WD,3)+R(20,-12,8,12,WD,3)+R(-36,-36,72,27,'#b8466a',11)+R(-36,-18,72,6,'#93345a',3)+[-18,0,18].map(x=>C(x,-28,2.6,'#e58fa8')).join('')},
+coffee:{n:'Coffee table',w:132,h:42,k:'floor',s:1,top:42,d:R(-66,-42,132,10,WL,5)+P('M-52-32L-58 0M52-32L58 0','none',W,8)+R(-52,-18,104,6,W,2)+R(-22,-26,40,8,'#3f7f86',2)},
+desk:{n:'Writing desk',w:134,h:76,k:'floor',s:1,top:76,d:R(-60,-68,8,68,W)+R(16,-68,46,60,W,3)+R(22,-60,34,20,WD,3)+R(22,-35,34,20,WD,3)+C(39,-50,3,'#e6ab5e')+C(39,-25,3,'#e6ab5e')+R(18,-8,8,8,WD)+R(52,-8,8,8,WD)+R(-67,-76,134,10,WL,4)+R(-48,-66,58,14,WD,3)+C(-19,-59,2.6,'#e6ab5e')},
+dresser:{n:'Chest of drawers',w:106,h:88,k:'floor',s:1,top:88,d:R(-44,-10,10,10,WD)+R(34,-10,10,10,WD)+R(-49,-82,98,74,'#d98a62',4)+[-76,-53,-30].map(y=>R(-43,y,86,19,'#c0734e',3)+C(-20,y+9.5,3,'#fbe3cf')+C(20,y+9.5,3,'#fbe3cf')).join('')+R(-53,-88,106,9,'#e6a27c',4)},
+fireplace:{n:'Brick fireplace',w:152,h:134,k:'floor',g:9,l:48,top:134,d:R(-68,-124,136,124,'#a9534a',3)+[0,1,2,3,4,5,6].map(j=>[0,1,2,3].map(i=>R(-64+i*34-(j&1)*0+(j&1?-2:0),-116+j*17,29,12,'#bd6757',2)).join('')).join('')+P('M-42 0V-54Q-42-86 0-86Q42-86 42-54V0Z','#2a1218')+R(-30,-10,60,8,W,4)+'<g class="fl">'+P('M-22-9Q-30-34-12-50Q-9-36 0-60Q12-44 12-36Q18-40 19-47Q31-28 20-9Z','#f0604a')+P('M-11-9Q-13-24 0-36Q13-24 10-9Z','#ffc46b')+'</g>'+R(-76,-134,152,13,WL,4)+R(-76,-5,152,5,'#7c3b36',2)},
+dog:{n:'Snoozing dog',w:104,h:56,k:'floor',s:4,d:E(0,-13,52,13,'#7a4a5e')+E(8,-26,33,17,'#d9a066')+P('M34-22Q50-26 46-38','none','#d9a066',8)+C(-25,-30,16,'#d9a066')+E(-37,-24,9,7,'#f3d3ac')+C(-44,-27,3.6,'#3a1624')+E(-16,-31,7,13,'#8a4f36')+P('M-32-33q3 3 6 0','none','#3a1624',2.2)+P('M-52-16Q0 6 52-16L46-2H-46Z','#93345a')},
+runner:{n:'Striped runner',w:236,h:16,k:'rug',s:4,d:P('M-108-10H108L118 3H-118Z','#e6ab5e')+[-84,-42,0,42,84].map((x,i)=>P(`M${x-9}-10H${x+9}L${x*1.09+10} 3H${x*1.09-10}Z`,i%2?'#3f7f86':'#c4475a')).join('')},
+mirror:{n:'Gilded mirror',w:72,h:104,k:'wall',g:2,s:1,d:E(0,-52,36,52,'#e6ab5e')+E(0,-52,28,44,'#a9cfd3')+P('M-14-66L6-88M-14-44L16-76','none','#e4f4f4',4)+C(0,-102,6,'#f3c677')},
+tapestry:{n:'Woven tapestry',w:134,h:96,k:'wall',s:4,d:P('M-66-90H66','none',WD,6)+R(-58,-90,116,76,'#c4475a')+P('M-58-70H58M-58-34H58','none','#f3c9a5',5)+P('M-40-52l12-11 12 11-12 11ZM-12-52l12-11 12 11-12 11ZM16-52l12-11 12 11-12 11Z','#ffd08a')+Array.from({length:12},(_,i)=>P(`M${-55+i*10}-14V-2`,'none','#f3c9a5',3)).join('')},
+photos:{n:'Family photos',w:124,h:78,k:'wall',s:2,d:[[-60,-78,40,50,'#c98a4a','#7fb3b0'],[-12,-64,34,34,'#fbe3cf','#e58d86'],[28,-76,34,46,'#8a4f36','#a5c98f'],[-48,-22,30,22,'#fbe3cf','#f0a26c'],[-8,-24,44,24,'#c98a4a','#9d8bc4']].map(([x,y,w,h,a,b])=>R(x,y,w,h,a,2)+R(x+4,y+4,w-8,h-8,b)+C(x+w/2,y+h/2-1,5,'#fff1df')+P(`M${x+w/2-8} ${y+h-4}q8-11 16 0Z`,'#fff1df')).join('')},
+chandelier:{n:'Little chandelier',w:124,h:88,k:'ceil',g:6,l:-52,d:R(-1.5,0,3,40,'#3a1624')+P('M-50 58Q-50 80 0 78Q50 80 50 58M-24 58Q-22 74 0 76Q22 74 24 58','none','#e6ab5e',5)+C(0,42,7,'#e6ab5e')+R(-3,42,6,38,'#e6ab5e')+[-50,-24,24,50].map(x=>R(x-4,44,8,15,'#fff1df',2)+P(`M${x} 30q7 8 0 13q-7-5 0-13`,'#ffd08a')).join('')+C(0,83,4.5,'#bfe0e0')},
+lava:{n:'Lava lamp',w:34,h:66,k:'small',g:4,l:36,d:P('M-9-54H9L14-18H-14Z','#ffb3c4')+E(-2,-28,8,9,'#f0604a')+C(3,-43,5,'#f0604a')+C(-3,-50,3,'#f0604a')+P('M-7-64H7L9-54H-9Z','#8d9aa0')+P('M-14-18H14L8-9L15 0H-15L-8-9Z','#8d9aa0')},
+teddy:{n:'Old teddy',w:46,h:54,k:'small',s:4,d:E(-13,-5,9,6,'#b57b4e')+E(13,-5,9,6,'#b57b4e')+E(0,-17,15,16,'#c98f5f')+E(0,-15,9,10,'#e6bd92')+C(-11,-48,6,'#b57b4e')+C(11,-48,6,'#b57b4e')+C(0,-38,14,'#c98f5f')+E(0,-34,6,5,'#f0d5b3')+C(-5,-41,2,'#3a1624')+C(5,-41,2,'#3a1624')+C(0,-36,2,'#3a1624')+E(-17,-20,5,10,'#b57b4e')+E(17,-20,5,10,'#b57b4e')+P('M-8-25L0-22L8-25V-18L0-22L-8-18Z','#d8344a')},
+cocoa:{n:'Mug of cocoa',w:42,h:40,k:'small',s:3,d:P('M12-22Q24-23 22-13Q20-6 11-8','none','#d8344a',5)+R(-16,-28,30,28,'#e8533f',6)+E(-1,-28,15,4,'#6b3a28')+R(-9,-34,9,7,'#fff7ee',2)+R(1,-33,8,7,'#fff7ee',2)+P('M-16-15H14','none','#fff1df',4)},
+flowers:{n:'Vase of flowers',w:48,h:66,k:'small',s:2,d:P('M0-24L-13-48M0-24V-54M0-24L13-46','none','#5d9a63',3.5)+[[-14,-50,'#e58fa8'],[0,-57,'#ffd08a'],[14,-48,'#e8705a']].map(([x,y,c])=>[0,72,144,216,288].map(a=>C(x+6*Math.sin(a/57.3),y-6*Math.cos(a/57.3),4.6,c)).join('')+C(x,y,3.6,'#fff1df')).join('')+P('M-9-28H9Q18-12 9 0H-9Q-18-12-9-28Z','#7fb3b0')},
+radio:{n:'Old radio',w:62,h:50,k:'small',s:2,d:P('M18-40L28-54','none','#8d9aa0',2.5)+R(-31,-42,62,40,W,10)+R(-25,-36,28,28,'#f3c9a5',14)+P('M-19-28H-3M-21-22H-1M-19-16H-3','none',WD,2.5)+R(9,-35,16,10,'#ffe3ae',2)+C(13,-15,4,'#e6ab5e')+C(23,-15,4,'#e6ab5e')+R(-24,-4,8,4,WD)+R(16,-4,8,4,WD)},
+fishbowl:{n:'Goldfish bowl',w:54,h:48,k:'small',s:2,d:C(0,-23,24,'#cfe8ea')+P('M-23-28H23Q24-4 10-1H-10Q-24-4-23-28Z','#74c0c0')+E(0,-45,15,3.5,'#eefafa')+P('M-9-17Q0-26 9-17L16-23V-11L9-17Q0-8-9-17Z','#f0803a')+C(-4,-18,1.6,'#3a1624')+P('M12-4Q18-12 13-20','none','#4d8856',3)},
 fern:{n:'Little fern',w:56,h:52,k:'small',s:2,d:P('M0-18Q-8-44-26-34M0-18Q-4-50-10-50M0-18Q8-44 26-34M0-18Q4-50 12-50M0-18Q-16-28-27-20M0-18Q16-28 27-20','none','#5d9a63',6)+P('M-13-20H13L9 0H-9Z','#e8705a')},
 plant:{n:'Leafy plant',w:86,h:122,k:'floor',s:2,d:P('M0-34Q-4-80-20-96M0-34Q4-84 22-104M0-34Q-20-60-34-62M0-34Q18-56 34-66','none','#3e7348',4)+E(-22,-98,19,15,'#5d9a63')+E(22,-106,19,15,'#74ad72')+E(-32,-66,15,12,'#74ad72')+E(32,-70,15,13,'#5d9a63')+E(0,-80,15,14,'#4d8856')+P('M-22-36H22L16 0H-16Z','#f3c9a5')},
 cat:{n:'Sleepy cat',w:66,h:38,k:'small',s:4,d:'<g class="tail">'+P('M22-8Q38-2 14-2','none','#e58d4e',9)+'</g>'+E(4,-14,28,14,'#f0a26c')+C(-18,-18,13,'#f0a26c')+P('M-29-24L-28-37L-19-30ZM-8-24L-8-37L-17-30Z','#f0a26c')+P('M-24-18q3 3 5 0M-16-18q3 3 5 0','none','#3a1624',2)+P('M4-27V-20M13-26V-19','none','#d97f41',4)},
@@ -187,24 +208,24 @@ umbrella:{n:'Umbrella stand',w:46,h:86,k:'floor',d:P('M-8-30L-12-76Q-12-86-3-83'
 stool:{n:'Library ladder',w:62,h:130,k:'floor',d:P('M-24 0L-14-128M24 0L14-128','none',WL,7)+P('M-21-20H21M-19-46H19M-17-72H17M-15-98H15','none',W,7)},
 treadmill:{n:'Treadmill',w:136,h:96,k:'floor',bad:1,d:R(-64,-16,122,14,'#33272f',5)+R(-54,-19,98,6,'#6c7a80',3)+P('M50-14L62-84','none','#8d9aa0',8)+P('M66-86H34','none','#33272f',8)+R(50,-96,18,18,'#7fe0e0',3)},
 office:{n:'Office light',w:130,h:30,k:'ceil',bad:1,g:1,l:-20,d:R(-52,0,3,12,'#8d9aa0')+R(49,0,3,12,'#8d9aa0')+R(-65,10,130,18,'#c3cdd0',3)+R(-58,16,116,9,'#f2ffff',4)}};
-const SEAT=['rocker','armchair','bench','bed','beanbag'],LIGHT=['floorlamp','lamp','candles','stove','lantern','strings','cauldron','crystal','pumpkin'],BOOK=['shelf','bookcase','stack'];
-// One special rule a day, from day 2. ban: pieces left out. max: piece limit. time: seconds. bright: glow counts double. pen: points lost at the end
+const SEAT=['rocker','armchair','sofa','bench','bed','beanbag'],FIRE=['stove','fireplace'],LIGHT=['floorlamp','lamp','candles','stove','fireplace','lantern','strings','chandelier','lava','cauldron','crystal','pumpkin'],BOOK=['shelf','bookcase','stack'];
+// One special rule a day, from day 2. ban: items left out. max: item limit. time: seconds. bright: glow counts double. pen: points lost at the end
 const TW=[
-{id:'power',n:'Power cut',t:'No electric lights. Candles and fires glow twice as bright.',ban:['floorlamp','lamp','strings','lantern','office'],bright:['candles','stove','cauldron','pumpkin']},
-{id:'van',n:'Small moving van',t:l=>`Only ${l===2?11:10} pieces fit today.`,max:l=>l===2?11:10},
+{id:'power',n:'Power cut',t:'No electric lights. Candles and fires glow twice as bright.',ban:['floorlamp','lamp','strings','lantern','chandelier','lava','office'],bright:['candles','stove','fireplace','cauldron','pumpkin']},
+{id:'van',n:'Small moving van',t:'Only 11 items fit today.',max:11},
 {id:'cat',n:'The cat has opinions',t:'The cat must sleep upstairs, or you lose 10 points.',pen:()=>get('cat')&&!ground(get('cat'))?0:10},
 {id:'hurry',n:'Guests at the door',t:'You have 90 seconds, not three minutes.',time:90},
 {id:'movie',n:'Movie night',t:'Put out at least three places to sit, or lose 10 points.',pen:()=>S.p.filter(p=>SEAT.includes(p.i)).length>2?0:10},
-{id:'boards',n:'Creaky floorboards',t:'Each floor upstairs holds 4 pieces. Every extra one costs 5 points.',pen:()=>L.rooms.slice(0,-1).reduce((t,_,r)=>t+Math.max(0,S.p.filter(p=>room(p)===r).length-4)*5,0)},
-{id:'moths',n:'Moth trouble',t:'No round rug and no blanket basket today.',ban:['rug','quilt']},
+{id:'boards',n:'Creaky floorboards',t:'Each floor upstairs holds 4 items. Every extra one costs 5 points.',pen:()=>L.rooms.slice(0,-1).reduce((t,_,r)=>t+Math.max(0,S.p.filter(p=>room(p)===r).length-4)*5,0)},
+{id:'moths',n:'Moth trouble',t:'No rugs and no blanket basket today.',ban:['rug','runner','quilt']},
 {id:'paint',n:'The painting insists',t:'Hang the haunted painting near a seat, or lose 10 points.',pen:()=>anyNear(['painting'],SEAT,130)?0:10}];
-const twist=()=>TW.find(t=>t.id===S.tw),cap=()=>twist()?.max?.(S.lay)||MAX;
+const twist=()=>TW.find(t=>t.id===S.tw),cap=()=>twist()?.max||MAX;
 // Skips a twist that would take away something the day's resident wished for
 const twistOf=d=>{if(d<1)return null;const w=Y.list[themeOf(d)].wish;for(let i=0;i<TW.length;i++){const t=TW[(d-1+i*3)%TW.length];if(!t.ban||w.every(o=>o.some(x=>!t.ban.includes(x))))return t}return null};
 const fresh=(th,day,prac,tw,lay=0)=>({v:3,th,day,prac,lay,tw:tw?.id||'',p:[],left:tw?.time||180,on:0,done:0,free:0});
 let S=fresh(0,0,0),hist=[],sel=null,drag=null,timer=0;
 // Houses. rooms run top to bottom, the last one is the ground floor: [left, right, floor y, ceiling]. inner: outline of all rooms
-// view: stage area. pic: area for the shared picture. box: dropping outside this puts a piece back. ch: chimney top. out: where the resident waits
+// view: stage area. pic: area for the shared picture.  ch: chimney top. out: where the resident waits
 const slope=(top,k)=>(x,h)=>top+(Math.abs(x-380)+h)*k,flat=y=>()=>y;
 const stripes=(a,b,t,h)=>Array.from({length:Math.ceil((b-a)/40)},(_,i)=>R(a+12+i*40,t,9,h,T.up[1])).join(''),dots=(a,b,t,n)=>Array.from({length:n},(_,j)=>Array.from({length:Math.floor((b-a-24)/41)},(_,i)=>C(a+24+i*41+(j&1)*20,t+j*42,4,T.dn[1])).join('')).join('');
 const blend=(a,b)=>'#'+[1,3,5].map(i=>Math.round((parseInt(a.slice(i,i+2),16)+parseInt(b.slice(i,i+2),16))/2).toString(16).padStart(2,'0')).join('');
@@ -213,17 +234,17 @@ const stairs=(x0,y0,x1,y1,n=10)=>{const w=(x1-x0)/n,h=(y1-y0)/n,c=blend(T.dn[0],
 for(let i=0;i<n;i++){const x=x0+w*i,y=y0+h*(i+1);d+=`V${y}H${x+w}`;tr+=`M${x-Math.sign(w)*3} ${y}H${x+w}`;b+=`M${x+w/2} ${y}V${y-46+h/2}`}
 return'<g class="stairs" pointer-events="none">'+P(b,'none',rail,2.5)+P(d+`V${y1+34}L${x0+w*1.5} ${y0}Z`,c)+P(tr,'none',lt,4)+P(`M${x0+w/2} ${y0+h-46+h/2}L${x1-w/2} ${y1-46+h/2}`,'none',rail,6)+P(`M${x0+w/2} ${y0}V${y0+h-52+h/2}`,'none',rail,7)+'</g>'};
 const LAY=[
-{id:'cottage',n:'Cottage',rooms:[[72,688,410,slope(88,.54)],[72,688,640,flat(424)]],find:(x,y)=>y<=417?0:1,inner:'M72 240L380 77L688 240V410H72ZM72 424H688V640H72Z',view:'0 0 760 700',pic:'-60 -150 880 1100',box:[30,40,730,690],ch:[582,42],out:722,
+{id:'cottage',n:'Cottage',rooms:[[72,688,410,slope(88,.54)],[72,688,640,flat(424)]],find:(x,y)=>y<=417?0:1,inner:'M72 240L380 77L688 240V410H72ZM72 424H688V640H72Z',view:'0 0 760 700',pic:'-60 -150 880 1100',ch:[582,42],out:722,
 walls:()=>P('M58 236H702V652H58Z','#5c2333')+P('M72 240L380 77L688 240V410H72Z',T.up[0])+P('M72 424H688V640H72Z',T.dn[0]),
 deco:()=>stripes(72,688,70,340)+dots(72,688,452,4)+R(72,396,616,14,'#fbe3cf')+R(72,622,616,18,'#6a2a3b')+stairs(436,640,654,410),
 beams:()=>R(58,410,644,14,WL)+R(58,640,644,14,WL),
 roof:()=>P('M380 40L28 226L46 256L380 78L714 256L732 226Z',T.roof[0])+P('M380 40L28 226L34 236L380 53L726 236L732 226Z',T.roof[1])},
-{id:'loft',n:'Loft',rooms:[[72,390,410,slope(88,.54)],[72,688,640,(x,h)=>x-h<399?424:88+(x-380+h)*.54]],find:(x,y)=>y<=417&&x<397?0:1,edge:400,inner:'M72 240L380 77L390 82.300V410H72ZM404 90L688 240V640H72V424H404Z',view:'0 0 760 700',pic:'-60 -150 880 1100',box:[30,40,730,690],ch:[582,42],out:722,
+{id:'loft',n:'Loft',rooms:[[72,390,410,slope(88,.54)],[72,688,640,(x,h)=>x-h<399?424:88+(x-380+h)*.54]],find:(x,y)=>y<=417&&x<397?0:1,edge:400,inner:'M72 240L380 77L390 82.300V410H72ZM404 90L688 240V640H72V424H404Z',view:'0 0 760 700',pic:'-60 -150 880 1100',ch:[582,42],out:722,
 walls:()=>P('M58 236H702V652H58Z','#5c2333')+P('M72 240L380 77L404 90V410H72Z',T.up[0])+P('M404 90L688 240V640H72V424H404Z',T.dn[0]),
 deco:()=>stripes(72,390,70,340)+dots(72,688,452,4)+dots(404,688,284,4)+R(72,396,332,14,'#fbe3cf')+R(72,622,616,18,'#6a2a3b')+stairs(622,640,404,410),
 beams:()=>R(58,410,346,14,WL)+R(58,640,644,14,WL),
 roof:()=>LAY[0].roof()},
-{id:'tower',n:'Tower',rooms:[[160,600,236,slope(-57,.7)],[160,600,438,flat(250)],[160,600,640,flat(452)]],find:(x,y)=>y<=243?0:y<=445?1:2,inner:'M160 86L380 -68L600 86V236H160ZM160 250H600V438H160ZM160 452H600V640H160Z',view:'-76 -140 912 840',pic:'-170 -347 1100 1375',box:[110,-110,650,690],ch:[504,-88],out:650,
+{id:'tower',n:'Tower',rooms:[[160,600,236,slope(-57,.7)],[160,600,438,flat(250)],[160,600,640,flat(452)]],find:(x,y)=>y<=243?0:y<=445?1:2,inner:'M160 86L380 -68L600 86V236H160ZM160 250H600V438H160ZM160 452H600V640H160Z',view:'-76 -140 912 840',pic:'-170 -347 1100 1375',ch:[504,-88],out:650,
 walls:()=>P('M146 82H614V652H146Z','#5c2333')+P('M160 86L380 -68L600 86V236H160Z',T.up[0])+R(160,250,440,188,blend(T.up[0],T.dn[0]))+R(160,452,440,188,T.dn[0]),
 deco:()=>stripes(160,600,-75,312)+dots(160,600,480,4)+R(160,222,440,14,'#fbe3cf')+R(160,424,440,14,'#fbe3cf')+R(160,622,440,18,'#6a2a3b')+stairs(372,640,566,438,9)+stairs(388,438,194,236,9),
 beams:()=>[236,438,640].map(y=>R(146,y,468,14,WL)).join(''),
@@ -236,9 +257,9 @@ const anyNear=(A,B,d)=>A.some(a=>B.some(b=>near(a,b,d)));
 // Combos that exist every day. Each theme adds four of its own.
 const COMMON=[
 ['Reading nook',6,'A seat, a light and something to read, all in reach',()=>SEAT.some(s=>LIGHT.some(l=>near(s,l,165))&&BOOK.some(b=>near(s,b,165)))],
-['Maximum cat',5,'The cat knows the warmest spot in the house',()=>near('cat','stove',130)],
+['Maximum cat',5,'The cat knows the warmest spot in the house',()=>anyNear(['cat'],FIRE,130)],
 ['Weather watcher',5,'Somewhere to sit and look outside',()=>anyNear(SEAT,['window'],90)],
-['Warm toes',5,'Something soft in front of the fire',()=>near('rug','stove',140)],
+['Warm toes',5,'Something soft in front of the fire',()=>anyNear(['rug','runner'],FIRE,140)],
 ['Afternoon tea',5,'Two treats that belong on the same table',()=>{const a=get('tea'),b=get('cake');return !!(a&&b&&a.on&&a.on===b.on)}],
 ['Tucked in',6,'Bedtime, with extra blankets and a light',()=>near('bed','quilt',170)&&LIGHT.some(l=>near('bed',l,170))],
 ['Sleeping under stars',5,'Something twinkly above the pillow',()=>near('strings','bed',120)],
@@ -248,8 +269,12 @@ const COMMON=[
 ['Tea o’clock',4,'The bird announces it, someone pours',()=>near('tea','clock',120)],
 ['Moonlit library',4,'A soft round glow over the books',()=>anyNear(['lantern'],BOOK,120)],
 ['It watches you sleep',4,'A questionable place for that painting',()=>near('painting','bed',110)],
-['Indoor jungle',4,'Plants like company',()=>near('fern','plant',120)]];
-const Y=window.cozyThemes({R,C,E,P,W,WD,WL,near,anyNear,get,SEAT,BOOK});Object.assign(D,Y.items);
+['Indoor jungle',4,'Plants like company',()=>near('fern','plant',120)],
+['Cocoa weather',7,'A hot drink, a warm fire',()=>anyNear(['cocoa'],FIRE,130)],
+['Not allowed on the sofa',6,'He is only near it. Technically.',()=>near('dog','sofa',150)],
+['Bedtime buddy',6,'Everyone needs someone to hold at night',()=>near('teddy','bed',110)],
+['Dear diary',6,'Somewhere to write, with a light on',()=>LIGHT.some(l=>near('desk',l,110))]];
+const Y=window.cozyThemes({R,C,E,P,W,WD,WL,near,anyNear,get,SEAT,BOOK,FIRE});Object.assign(D,Y.items);
 let T=Y.list[0],COM=[];
 const wished=()=>T.wish.map(w=>w.some(i=>!!get(i)));
 // Glow and softness fill up per floor, so one great room is only half a cozy house
@@ -314,7 +339,10 @@ shelf:['wood','hop','dust','So many books. So little time.'],bookcase:['paper','
 candles:['click','hop','spark','Careful with those. Lovely, though.'],strings:['clink','swing','spark','Tiny stars. Indoors!'],lantern:['paper','swing','spark','It looks like a moon.'],stove:['metal','hop','fire','WARM. Yes. Thank you.'],tea:['clink','hop','steam','Two sugars, please.'],honey:['glug','hop','heart','HONEY.'],
 cake:['soft','puff','heart','Is it somebody’s birthday? Mine?'],rug:['soft','puff','dust','My feet are so happy.'],quilt:['soft','puff','z','I want to live in that basket.'],window:['wood','tilt','drop','I can see me from there!'],painting:['spook','tilt','eek','Did that painting just look at me?'],
 clock:['cuckoo','tilt','note','A tiny bird works here.'],table:['wood','hop','dust','A place for snacks. Smart.'],counter:['wood','hop','spark','Can I be the shopkeeper?'],fern:['leaf','hop','leaf','Hello, little fern.'],plant:['leaf','hop','leaf','Smells like home.'],cat:['meow','hop','heart','A cat! Does she like me?'],
-gramophone:['tune','shake','note','Oh, I LOVE this song.'],umbrella:['wood','shake','drop','Mine is getting rather tired, actually.'],stool:['wood','hop','dust','I promise not to climb it. Much.'],treadmill:['beep','shake','eek','Is that… exercise?'],office:['buzz','swing','eek','I feel a meeting coming on.']};
+gramophone:['tune','shake','note','Oh, I LOVE this song.'],umbrella:['wood','shake','drop','Mine is getting rather tired, actually.'],stool:['wood','hop','dust','I promise not to climb it. Much.'],sofa:['soft','puff','dust','Room for me AND my snacks.'],footstool:['soft','puff','dust','Feet up. That’s an order.'],coffee:['wood','hop','dust','Coasters, please.'],desk:['wood','hop','dust','I shall write my memoirs.'],dresser:['wood','hop','dust','Finally, a home for my socks.'],fireplace:['metal','hop','fire','A real fire! I may never move.'],dog:['soft','puff','z','Shh. He’s chasing something.'],
+runner:['soft','puff','dust','Very soft underfoot.'],mirror:['clink','tilt','spark','Well, hello there.'],tapestry:['soft','swing','dust','That took someone all winter.'],photos:['wood','tilt','heart','Look how small I was!'],chandelier:['clink','swing','spark','Fancy! I should dress for dinner.'],lava:['glug','hop','spark','I could watch this for hours.'],teddy:['soft','puff','heart','He’s seen things. Good things.'],
+cocoa:['glug','hop','steam','Extra marshmallows? You shouldn’t have.'],flowers:['leaf','hop','leaf','They smell like Sunday.'],radio:['tune','shake','note','Ooh, turn it up.'],fishbowl:['glug','hop','drop','Hello, little swimmer.'],
+treadmill:['beep','shake','eek','Is that… exercise?'],office:['buzz','swing','eek','I feel a meeting coming on.']};
 Object.assign(RE,Y.react);
 const PT={heart:()=>P('M0 6Q-14-5-7-11Q-2-14 0-8Q2-14 7-11Q14-5 0 6Z','#f0604a'),note:()=>E(-3,3,5,4,'#fdeee0')+P('M1 3V-14Q8-12 9-6','none','#fdeee0',2.5),z:()=>P('M-6-7H6L-6 7H6','none','#fdeee0',3),dust:()=>C(0,0,5,'#f9e4d4'),spark:()=>P('M0-10L2.5-2.5L10 0L2.5 2.5L0 10L-2.5 2.5L-10 0L-2.5-2.5Z','#ffd58c'),fire:()=>C(0,0,3.5,'#ffb14f'),steam:()=>P('M0 8Q-7 2 0-3T0-14','none','#fdeee0',3.5),drop:()=>P('M0-9Q8 2 0 6Q-8 2 0-9Z','#bfe0e0'),leaf:()=>E(0,0,8,4,'#74ad72'),eek:()=>P('M0-13V-1','none','#fdeee0',4.5)+C(0,6,2.8,'#fdeee0')};
 function fx(k,x,y,n=4){const L=$('fx');for(let i=0;i<n;i++){const g=document.createElementNS('http://www.w3.org/2000/svg','g'),sx=(i-(n-1)/2)*18;g.setAttribute('class','pt');g.setAttribute('transform',`translate(${x+sx*.5} ${y})`);g.innerHTML=`<g style="--x:${sx*1.6}px;--y:${k==='dust'?-14-Math.random()*12:-44-Math.random()*26}px;animation-delay:${i*.09}s">${PT[k]()}</g>`;L.append(g);setTimeout(()=>g.remove(),1500+i*90)}}
@@ -326,7 +354,7 @@ const BT=[['wave','huh'],['hug','laugh'],['nod','yum'],['page','paper']];let bi=
 function pokeBear(){const b=$('b');if(!b)return;const cold=judge().t<30,n=bi++%4,[c,sn]=cold?['nod','huh']:BT[n],t=cold?'Brr. Could we have one more lamp?':T.pokes[n];anim(b,c,1500);play(sn);talk(t);const m=$('bear').firstElementChild;if(!cold)fx('heart',+m.dataset.x,+m.dataset.y-125,3)}
 // Once the lights are on: music box, fire crackle, and the bear finds things to do
 const TUNE=[392,0,523,0,659,587,523,0,440,0,523,0,587,0,0,0,392,0,523,0,659,784,659,0,587,0,494,0,523,0,0,0],BASS=[131,175,147,131];
-function evening(){clearInterval(loop);let n=0;const gr=!!get('gramophone'),fire=!!get('stove'),hon=wished().every(Boolean);
+function evening(){clearInterval(loop);let n=0;const gr=!!get('gramophone'),fire=FIRE.some(get),hon=wished().every(Boolean);
 if(rainF){rainF.frequency.setTargetAtTime(T.amb[0]*.4,A.currentTime,.6);rainG.gain.setTargetAtTime(T.amb[1]*.75,A.currentTime,.6)}
 loop=setInterval(()=>{if(document.hidden)return;if(A&&!mute){const f=TUNE[n%32];if(n<128||gr){if(f)tone(f*(gr?1:2),0,gr?.5:1.1,gr?.05:.028,gr?'triangle':'sine');if(n%8===0)tone(BASS[(n/8|0)%4]*(gr?1:2),0,1.6,.035)}if(fire&&Math.random()<.45)hiss(1300+Math.random()*1800,Math.random()*.2,.03,.13,'bandpass')}
 n++;const b=$('b');if(n>16&&n%20===0&&b){const o=hon&&n%40===0?'lick':n%60===0?'nod':'page';anim(b,o,o==='lick'?2200:1500);if(o==='lick'&&!mute&&A)SFX.yum()}
@@ -347,20 +375,26 @@ function place(p){const ox=p.x,oy=p.y,k=kids(p.i);settle(p);const dx=p.x-ox,dy=p
 const pt=e=>{const m=$('scene').getScreenCTM().inverse();return{x:e.clientX*m.a+m.e,y:e.clientY*m.d+m.f}};
 addEventListener('pointermove',e=>{if(!get('painting')||drag)return;const p=get('painting'),q=pt(e),y=document.querySelector('#p-painting .ey');if(y){const a=Math.atan2(q.y-p.y+49,(q.x-p.x)*(p.f?-1:1));y.setAttribute('transform',`translate(${Math.cos(a)*2.6} ${Math.sin(a)*2.6})`)}});
 const EXTRA=new Set(Y.list.flatMap(t=>t.items));
-function tray(){$('tray').innerHTML=[...T.items,...Object.keys(D).filter(i=>!EXTRA.has(i))].filter(i=>!twist()?.ban?.includes(i)).map(i=>[i,D[i]]).map(([i,d])=>{const w=d.w+8,h=d.h+8;return`<button data-i="${i}" id="t-${i}"><svg viewBox="${-w/2} ${d.k==='ceil'?-4:-h+4} ${w} ${h}" aria-hidden="true">${d.d}</svg>${d.n}</button>`}).join('');$('tray').scrollLeft=0}
+const CATS=[['All',()=>1],['Theme',i=>T.items.includes(i)],['Seats',i=>SEAT.includes(i)||i==='footstool'],['Lights',i=>LIGHT.includes(i)||i==='office'],['Soft',i=>D[i].s>2],['Furniture',i=>D[i].k==='floor'],['Walls',i=>D[i].k==='wall'],['Small',i=>D[i].k==='small']];let cat=0;
+function cats(){$('cats').innerHTML=CATS.map(([n],i)=>`<button data-c="${i}" aria-pressed="${i===cat}">${n}</button>`).join('');for(const b of $('tray').children)b.hidden=!CATS[cat][1](b.dataset.i);$('tray').scrollLeft=0}
+$('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('cats').scrollLeft;cat=+b.dataset.c;cats();$('cats').scrollLeft=x;$('cats').children[cat].focus({preventScroll:true})};
+function tray(){cat=0;$('tray').innerHTML=[...T.items,...Object.keys(D).filter(i=>!EXTRA.has(i))].filter(i=>!twist()?.ban?.includes(i)).map(i=>[i,D[i]]).map(([i,d])=>{const w=d.w+8,h=d.h+8;return`<button data-i="${i}" id="t-${i}"><svg viewBox="${-w/2} ${d.k==='ceil'?-4:-h+4} ${w} ${h}" aria-hidden="true">${d.d}</svg>${d.n}</button>`}).join('');cats()}
 $('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||S.done||e.button)return;drag={i:b.dataset.i,nu:1,sx:e.clientX,sy:e.clientY,id:e.pointerId}});
 let skip=0;
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(skip){skip=0;return}if(!b||b.disabled||S.done)return;const i=b.dataset.i,d=D[i];keep();start();
 let bx=380,bs=1e9,r=L.rooms.length-1;const most=r>1?4:6;while(r&&S.p.filter(p=>room(p)===r).length>most)r--;const [ra,rb,fy]=L.rooms[r];for(let x=ra+58;x<=rb-58;x+=25){const c=S.p.filter(q=>room(q)===r&&D[q.i].k===d.k).reduce((t,q)=>t+Math.max(0,(D[q.i].w+d.w)/2-Math.abs(q.x-x)),0);if(c<bs){bs=c;bx=x}}
-const p={i,x:bx,y:d.k==='wall'?fy-85:d.k==='ceil'?fy-180:fy,f:0,on:''};if(d.k==='small'){let best=null,room1=0;for(const q of S.p){const Q=D[q.i];if(!Q.top||q.i==='armchair')continue;for(const o of[-.3,0,.3]){const x=q.x+Q.w*o,g=Math.min(Q.w/2,...kids(q.i).map(c=>Math.abs(c.x-x)));if(g>room1&&g>=22){room1=g;best={x,y:q.y-Q.top}}}}if(best)Object.assign(p,best)}
+const p={i,x:bx,y:d.k==='wall'?fy-85:d.k==='ceil'?fy-180:fy,f:0,on:''};if(d.k==='small'){let best=null,room1=0;for(const q of S.p){const Q=D[q.i];if(!Q.top||q.i==='armchair'||q.i==='sofa')continue;for(const o of[-.3,0,.3]){const x=q.x+Q.w*o,g=Math.min(Q.w/2,...kids(q.i).map(c=>Math.abs(c.x-x)));if(g>room1&&g>=22){room1=g;best={x,y:q.y-Q.top}}}}if(best)Object.assign(p,best)}
 S.p.push(p);settle(p);sel=i;draw();react(i,1)});
 $('scene').addEventListener('pointerdown',e=>{if(e.button)return;const g=e.target.closest('.pc');if(S.done){if(e.target.closest('#bear'))pokeBear();else if(g)react(g.dataset.i);return}if(e.target.closest('#peek')){play('huh');talk(S.p.length?'Don’t mind me. Just waiting.':'Hello! Is it ready yet?');return}if(!g){sel=null;draw();return}
 const p=get(g.dataset.i),q=pt(e);sel=p.i;document.querySelectorAll('.pc').forEach(x=>x.classList.toggle('sel',x===g));$('flip').disabled=$('del').disabled=false;drag={i:p.i,id:e.pointerId,dx:p.x-q.x,dy:p.y-q.y,live:0,sx:e.clientX,sy:e.clientY}});
-addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const far=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7,q=pt(e);
-if(!drag.live){if(!far)return;keep();start();drag.live=1;play('lift');if(drag.nu){const d=D[drag.i];drag.dx=0;drag.dy=d.k==='ceil'?-d.h/2:d.h/2;S.p.push({i:drag.i,x:q.x,y:q.y,f:0,on:''});sel=drag.i;draw()}}
-e.preventDefault();const p=get(drag.i);if(!p)return;const nx=q.x+drag.dx,ny=q.y+drag.dy;kids(p.i).forEach(c=>{c.x+=nx-p.x;c.y+=ny-p.y});p.x=nx;p.y=ny;pos()},{passive:false});
-function drop(e){if(!drag||e.pointerId!==drag.id)return;const g=drag;drag=null;if(!g.live)return;if(g.nu){skip=1;setTimeout(()=>skip=0,50)}
-const p=get(g.i),q=pt(e);if(!p)return;if(q.x<L.box[0]||q.x>L.box[2]||q.y<L.box[1]||q.y>L.box[3]||e.type==='pointercancel'&&g.nu){rm(p.i);draw();if(e.type!=='pointercancel')bye(p.i)}else{place(p);draw();react(p.i,g.nu)}}
+addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(drag.live&&e.pointerType==='mouse'&&!e.buttons){drop(e);return}const far=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7,q=pt(e);
+if(!drag.live){if(!far)return;keep();start();drag.live=1;play('lift');try{$('scene').setPointerCapture(e.pointerId)}catch{}if(drag.nu){const d=D[drag.i];drag.dx=0;drag.dy=d.k==='ceil'?-d.h/2:d.h/2;S.p.push({i:drag.i,x:q.x,y:q.y,f:0,on:''});sel=drag.i;draw()}}
+e.preventDefault();const p=get(drag.i);if(!p)return;const nx=q.x+drag.dx,ny=q.y+drag.dy;kids(p.i).forEach(c=>{c.x+=nx-p.x;c.y+=ny-p.y});p.x=nx;p.y=ny;pos();const ok=inside(q);if(ok)drag.was=1;bin(!ok&&(!drag.nu||drag.was))},{passive:false});
+function drop(e){if(!drag||e.pointerId!==drag.id)return;const g=drag;bin(0);drag=null;if(!g.live)return;if(g.nu){skip=1;setTimeout(()=>skip=0,50)}
+const p=get(g.i),q=pt(e);if(!p)return;if(e.type==='pointercancel'?g.nu:!inside(q)){rm(p.i);draw();if(e.type!=='pointercancel')bye(p.i)}else{place(p);draw();react(p.i,g.nu)}}
+// Letting go outside the walls (a little roof and wall overhang is forgiven) removes the item
+const inside=q=>{const [a,b]=L.rooms[L.rooms.length-1];return q.x>a-34&&q.x<b+34&&q.y<684&&q.y>L.rooms[0][3](q.x,0)-50};
+const bin=v=>{$('bin').hidden=!v;if(drag)$('p-'+drag.i)?.classList.toggle('off',!!v)};
 const bye=i=>{play('away');talk('Goodbye, '+D[i].n.toLowerCase()+'.',1800)};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 function rm(i){const k=kids(i);S.p=S.p.filter(p=>p.i!==i);k.forEach(settle);if(sel===i)sel=null}
@@ -370,12 +404,13 @@ $('scene').addEventListener('focusin',e=>{const g=e.target.closest('.pc');if(g&&
 $('scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.pc');if(e.target.closest('#bear')){e.preventDefault();pokeBear()}else if(g){e.preventDefault();react(g.dataset.i,!S.done)}return}const p=get(sel);if(!p||S.done)return;const m={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
 if(m){e.preventDefault();keep();const k=D[p.i].k,oy=p.y,ks=kids(p.i),ox=p.x;p.x+=m[0];let to;if(m[1]){const r=room(p),n=r+m[1],N=L.rooms[n];if(k==='wall'){p.y+=m[1]*15;settle(p,r);if(p.y===oy&&N){to=n;p.y=m[1]<0?N[2]-14:0}else to=r}else if(N)to=n}settle(p,to);ks.forEach(c=>{c.x+=p.x-ox;c.y+=p.y-oy});draw();play('tick');$('p-'+p.i).focus()}
 else if(/^f$/i.test(e.key)){act.flip();$('p-'+sel).focus()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();act.del()}});
-function lights(){const G=S.p.filter(p=>D[p.i].l!==undefined);$('glows').innerHTML=G.map((p,i)=>`<circle class="glow" style="transition-delay:${.25+i*.22}s" cx="${p.x}" cy="${p.y-D[p.i].l}" r="${70+D[p.i].g*19}" fill="url(#gl)"/>`).join('');
-const s=S.p.filter(p=>SEAT.includes(p.i)),c=T.wish.flat().map(get).find(p=>p&&SEAT.includes(p.i)&&p.i!=='bed')||get('armchair')||s[0];let b=c?{x:c.x,y:c.y-({rocker:36,armchair:32,bench:42,bed:44,beanbag:26}[c.i])}:{x:380,y:640};const tm=get('treadmill'),jog=!c&&tm;if(jog)b={x:tm.x,y:tm.y-16};const fl=L.rooms[room(c||b)][2];
+function paint(){const G=S.p.filter(p=>D[p.i].l!==undefined);$('glows').innerHTML=G.map((p,i)=>`<circle class="glow" style="transition-delay:${.25+i*.22}s" cx="${p.x}" cy="${p.y-D[p.i].l}" r="${70+D[p.i].g*19}" fill="url(#gl)"/>`).join('');
+const s=S.p.filter(p=>SEAT.includes(p.i)),c=T.wish.flat().map(get).find(p=>p&&SEAT.includes(p.i)&&p.i!=='bed')||get('armchair')||s[0];let b=c?{x:c.x,y:c.y-({rocker:36,armchair:32,sofa:32,bench:42,bed:44,beanbag:26}[c.i])}:{x:380,y:640};const tm=get('treadmill'),jog=!c&&tm;if(jog)b={x:tm.x,y:tm.y-16};const fl=L.rooms[room(c||b)][2];
 $('bear').innerHTML=`<g data-x="${b.x}" data-y="${b.y}" transform="translate(${b.x} ${b.y})" tabindex="0" role="button" aria-label="Poke the bear"><g class="walk" style="--dx:${L.out+18-b.x}px;--dy:${fl-b.y}px"><g class="wad">${bear()}</g></g></g>`;
-G.forEach((p,i)=>setTimeout(()=>{if(S.done)play('click')},250+i*220));setTimeout(()=>{if(!S.done||!$('b'))return;const t=judge().t;$('b').classList.add(jog?'jog':t<30?'shiver':get('gramophone')?'bop':'calm');fx(t<30?'drop':'heart',b.x,b.y-125,3);play(t<30?'huh':'yum');evening()},2900);
-document.querySelectorAll('.smoke').forEach(x=>x.classList.toggle('on',!!get('stove')));void $('scene').getBoundingClientRect();requestAnimationFrame(()=>{$('scene').classList.add('lit');$('shade').setAttribute('opacity',Math.max(0,.5-judge().g*.025))})}
-function finish(now){if(S.done||!S.p.length&&S.left>0)return;if(drag){const p=get(drag.i);if(p&&drag.live)place(p);drag=null}clearInterval(timer);S.on=0;S.done=1;sel=null;draw();lights();setTimeout(report,now?0:3700)}
+document.querySelectorAll('.smoke').forEach(x=>x.classList.toggle('on',FIRE.some(get)));return{G,b,jog}}
+function lights(){const{G,b,jog}=paint();G.forEach((p,i)=>setTimeout(()=>{if(S.done)play('click')},250+i*220));setTimeout(()=>{if(!S.done||!$('b'))return;const t=judge().t;$('b').classList.add(jog?'jog':t<30?'shiver':get('gramophone')?'bop':'calm');fx(t<30?'drop':'heart',b.x,b.y-125,3);play(t<30?'huh':'yum');evening()},2900);
+void $('scene').getBoundingClientRect();requestAnimationFrame(()=>{$('scene').classList.add('lit');$('shade').setAttribute('opacity',Math.max(0,.5-judge().g*.025))})}
+function finish(now){if(S.done||!S.p.length&&S.left>0)return;if(drag){const p=get(drag.i);if(p&&drag.live)place(p);bin(0);drag=null}clearInterval(timer);S.on=0;S.done=1;sel=null;draw();lights();setTimeout(report,now?0:3700)}
 let shareText='',quote='',last=null,days={};try{days=JSON.parse(localStorage.getItem('cozy-days'))||{}}catch{}
 // Day 1 is 27 December 2026, in the player's own time zone
 const today=()=>{const d=new Date();return Math.round((Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())-Date.UTC(2026,11,27))/864e5)},themeOf=d=>((d%7)+7)%7;
@@ -390,7 +425,7 @@ $('ch').textContent=`${n} of ${COM.length} combos`;const row=([f,c],i)=>f?`<li s
 $('combos').innerHTML=all.filter(x=>x[0]).map(row).join('')||'<li class="no"><span>None this time. Try putting things that go together close by.</span></li>';
 $('lall').innerHTML=all.map(row).join('');$('lp').textContent=`You found ${n} of ${COM.length} for ${T.name}. The rest are hints.${twist()?.ban?' Today’s twist rules a few out.':''}`;
 if(!S.prac&&!days[S.day]){days[S.day]={t,n,l:S.lay||0,p:S.p,...(S.arch?{late:1}:{})};try{localStorage.setItem('cozy-days',JSON.stringify(days))}catch{}}
-versus();stats();const tm=Y.list[themeOf(today()+1)];$('note').textContent=S.prac?'Practice house. Your daily result hasn’t changed.':`That’s your result for day ${S.day+1}. Changes from here are just for fun.${S.arch?'':` Tomorrow: ${tm.name}. Twist: ${twistOf(today()+1).n}.`}`;
+$('ideal').hidden=!ideal().length;versus();stats();const tm=Y.list[themeOf(today()+1)];$('note').textContent=S.prac?'Practice house. Your daily result hasn’t changed.':`That’s your result for day ${S.day+1}. Changes from here are just for fun.${S.arch?'':` Tomorrow: ${tm.name}. Twist: ${twistOf(today()+1).n}.`}`;
 const day=S.prac?'practice':`day ${S.day+1}`;shareText=`${NAME} ${day}: ${T.name} ${T.emoji}\n${twist()?`Twist: ${twist().n}\n`:''}${t}/100 · ${$('rank').textContent}\n${'🟧'.repeat(Math.round(t/10))}${'⬛'.repeat(10-Math.round(t/10))}\n${n}/${COM.length} combos${j.f[1]?' · Maximum cat 🐈':''}`;
 last={t,n,day,rank:$('rank').textContent};
 $('app').classList.add('done');$('side').scrollTop=$('more').scrollTop=0;if(innerWidth<900)$('side').scrollIntoView({block:'start',behavior:'smooth'})}
@@ -398,8 +433,8 @@ $('go').onclick=()=>finish();
 function reopen(){$('app').classList.remove('done');$('scene').classList.remove('lit');$('shade').setAttribute('opacity',.34);$('glows').innerHTML='';$('bear').innerHTML='';$('fx').innerHTML='';$('peek').classList.remove('cold','up');$('talk').classList.remove('on');dayAgain();S.done=0;draw()}
 $('tweak').onclick=()=>{S.free=1;S.prac=1;reopen();label()};$('again').onclick=()=>open(S.th,1,today(),twist(),S.lay);
 function label(){$('day').textContent=(S.prac?'Practice':S.arch?`Day ${S.day+1} from the archive`:`Day ${S.day+1}`)+` · ${L.n}.`;for(const b of $('themes').children)b.setAttribute('aria-pressed',+b.dataset.t===S.th)}
-function twistLine(e,t,pre,lay){e.hidden=!t;e.textContent='';if(t){const b=document.createElement('b');b.textContent=pre+t.n+'. ';e.append(b,typeof t.t==='function'?t.t(lay):t.t)}}
-function dress(){T=Y.list[S.th];L=LAY[S.lay||0];COM=[...COMMON,...T.combos];D.window.d=winArt();$('name').textContent=T.name;$('intro').textContent=T.intro;$('cap').textContent=cap();twistLine($('twist'),twist(),'Twist: ',S.lay);world();tray();label();stats();document.documentElement.style.setProperty('--bg',mix(T.sky[0]))}
+function twistLine(e,t,pre){e.hidden=!t;e.textContent='';if(t){const b=document.createElement('b');b.textContent=pre+t.n+'. ';e.append(b,t.t)}}
+function dress(){T=Y.list[S.th];L=LAY[S.lay||0];COM=[...COMMON,...T.combos];D.window.d=winArt();$('name').textContent=T.name;$('intro').textContent=T.intro;$('cap').textContent=cap();twistLine($('twist'),twist(),'Twist: ');world();tray();label();stats();document.documentElement.style.setProperty('--bg',mix(T.sky[0]))}
 // The page behind the house is the theme's sky, darkened until white text is readable
 const mix=h=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(T.id==='cabin'||T.id==='grandma'?.52:.8)).toString(16).padStart(2,'0')).join('');
 function open(th,prac,day=today(),tw=null,lay=0){clearInterval(timer);S=fresh(th,day,prac,tw,lay);S.arch=day<today()?1:0;show('app');hist=[];sel=null;drag=null;dress();reopen();scrollTo({top:0})}
@@ -426,7 +461,7 @@ let shown=12;
 function home(){const d=today(),t=Y.list[themeOf(d)],h=days[d],n=stats(),going=S.day===d&&!S.prac&&!S.arch&&!S.done&&S.p.length;show('home');dayAgain();
 document.title=NAME;$('brand').textContent=NAME;$('hero').innerHTML=mini(t,'hm',1,layOf(d));const e=document.documentElement.style;e.setProperty('--ground',t.id==='grandma'?'#3d5680':t.ground);e.setProperty('--bg',t.sky[0]);
 $('play').textContent=h?'See today’s house':going?`Keep building ${t.name}`:`Play today’s ${t.name}`;
-$('line').textContent=`Day ${d+1} · ${LAY[layOf(d)].n}`+(h?` · you scored ${+h.t}`:'')+(n?` · ${n} day streak`:'');twistLine($('todayT'),twistOf(d),'Today’s twist: ',layOf(d));scrollTo({top:0})}
+$('line').textContent=`Day ${d+1} · ${LAY[layOf(d)].n}`+(h?` · you scored ${+h.t}`:'')+(n?` · ${n} day streak`:'');twistLine($('todayT'),twistOf(d),'Today’s twist: ');scrollTo({top:0})}
 $('play').onclick=()=>{const d=today();if(S.day===d&&!S.prac&&!S.arch&&!S.done&&S.p.length){show('app');dress();draw();if(S.on)run()}else daily()};
 function archive(){const d=today();show('shelfs');dayAgain();const tm=Y.list[themeOf(d+1)];document.documentElement.style.setProperty('--bg','#17363d');
 $('cards').innerHTML=`<div class="shut">${mini(tm,'tm',0,layOf(d+1))}<span><b>Tomorrow</b>Opens at midnight</span></div>`+Array.from({length:Math.min(shown,d+1)},(_,i)=>{const k=d-i,t=Y.list[themeOf(k)],h=days[k];return`<button data-d="${k}">${mini(t,'a'+k,0,h?.l??layOf(k))}<span><b>${t.name}</b>${i?`Day ${k+1}`:'Today'} · ${LAY[h?.l??layOf(k)].n}${twistOf(k)?` · ${twistOf(k).n}`:''}<br>${h?+h.t+'/100':'not built yet'}</span></button>`}).join('');$('older').hidden=shown>d;scrollTo({top:0})}
@@ -435,10 +470,10 @@ document.querySelectorAll('.home').forEach(b=>b.onclick=home);
 function daily(d=today()){const h=days[d];open(themeOf(d),0,d,twistOf(d),h?.l??layOf(d));if(h){S.p=h.p;S.done=1;draw();lights();report()}}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(!$('home').hidden)home();else if(!$('app').hidden&&!S.prac&&!S.arch&&!S.on&&S.day!==today())home()});
 // Picture: the scene redrawn as a still, with the score painted underneath
-async function picture(){const g=$('scene').cloneNode(true);g.querySelectorAll('#peek,#fx,.hit').forEach(e=>e.remove());g.querySelectorAll('.smoke').forEach((e,i)=>e.classList.contains('on')?(e.setAttribute('cx',L.ch[0]+i*12),e.setAttribute('cy',L.ch[1]-4-i*26),e.setAttribute('opacity',.6-i*.15)):e.remove());
-g.setAttribute('xmlns','http://www.w3.org/2000/svg');g.setAttribute('viewBox',L.pic);g.setAttribute('width',1080);g.setAttribute('height',1350);g.removeAttribute('class');
-g.insertAdjacentHTML('afterbegin','<style>.lid,.jar,.pg{opacity:0}</style>');
-const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g));await im.decode();
+function still(box,w,h){const g=$('scene').cloneNode(true);g.querySelectorAll('#peek,#fx,.hit').forEach(e=>e.remove());g.querySelectorAll('.smoke').forEach((e,i)=>e.classList.contains('on')?(e.setAttribute('cx',L.ch[0]+i*12),e.setAttribute('cy',L.ch[1]-4-i*26),e.setAttribute('opacity',.6-i*.15)):e.remove());
+g.setAttribute('xmlns','http://www.w3.org/2000/svg');g.setAttribute('viewBox',box);g.setAttribute('width',w);g.setAttribute('height',h);g.removeAttribute('class');
+g.insertAdjacentHTML('afterbegin','<style>.lid,.jar,.pg{opacity:0}</style>');return'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(g))}
+async function picture(){const im=new Image();im.src=still(L.pic,1080,1350);await im.decode();
 await Promise.all([document.fonts.load('800 80px Grandstander'),document.fonts.load('700 36px Nunito')]).catch(()=>{});
 const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');x.drawImage(im,0,0,1080,1350);
 const F='Grandstander,Nunito,sans-serif',light=T.id==='grandma',ink=light?'#3a1624':'#fdeee0';
@@ -488,7 +523,14 @@ if(saver)try{await saver.save({filename:name,data:shotBlob});say('Your picture i
 try{await navigator.clipboard.write([new ClipboardItem({'image/png':shotBlob})]);say('Picture copied. Paste it into a message.')}catch{say('This browser won’t share pictures directly. Press and hold the picture, or right-click it, to share or copy it.')}};
 $('save').onclick=async()=>{try{await saver.save({filename:`cozy-${T.id}-${last.t}.png`,data:shotBlob});$('save').textContent='Saved'}catch(e){if(e?.code==='declined')return;$('how').textContent='Saving isn’t available here. Press and hold the picture, or right-click it, instead.';$('save').hidden=true}};
 window.claude?.use?.('downloads').then(d=>{if(d){saver=d;$('save').hidden=false}}).catch(()=>{});
-$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText(shareText);b.textContent='Copied'}catch{$('say').textContent=shareText;b.textContent='Select the text above'}setTimeout(()=>b.textContent='Copy result',1800)};
+// Best lineup: a house that scores 100 for this theme, house and twist, found ahead of time by tools/solve.js
+const ideal=()=>(window.cozyBest?.[T.id+S.lay+(S.tw==='hurry'?'':S.tw)]||'').split(';').filter(Boolean).map(r=>{const [i,x,y,on='']=r.split(',');return{i,x:+x,y:+y,f:0,on}});
+$('ideal').onclick=()=>{const best=ideal();if(!best.length||!S.done)return;const mine=S.p,you=judge().t,shade=$('shade').getAttribute('opacity');let j;
+try{S.p=best;j=judge();draw();paint();$('shade').setAttribute('opacity',0);const v=L.view.split(' ');$('topI').src=still(L.view,v[2]*1.5,v[3]*1.5)}finally{S.p=mine;draw();paint();$('shade').setAttribute('opacity',shade);$('b')?.classList.add('calm')}
+$('topT').textContent=`This house scores ${j.t}/100. Yours scored ${you}. It isn’t the only way to get there.`;$('topI').alt='The best lineup, with the lights on';
+const N=L.rooms.length,fl=N>2?['Top floor','Middle floor','Ground floor']:['Upstairs','Downstairs'];
+$('topL').innerHTML=fl.map((n,r)=>`<p><b>${n}:</b> ${best.filter(p=>room(p)===r).sort((a,b)=>a.x-b.x).map(p=>D[p.i].n).join(', ')||'empty'}</p>`).join('')+`<p><b>Combos:</b> ${COM.filter((_,i)=>j.f[i]).map(c=>`${c[0]} +${c[1]}`).join(', ')}</p>`;
+$('top').showModal();$('top').scrollTop=0};
 function boot(d){const o=d?.S;if(o?.v===3&&Y.list[o.th]&&(o.prac||o.arch||o.day===today())&&d.view){S=o;show('app');dress();draw();if(S.on)run();if(S.done){lights();report()}}else{if(o?.v===3&&o.day===today())S=o;home()}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,view:!$('app').hidden}));hot?.ready?hot.ready(boot):boot(hot?.data);
 }</script></body></html>
