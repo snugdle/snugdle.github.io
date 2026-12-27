@@ -1,6 +1,6 @@
 # Snugdle
 
-A tiny house to decorate, every day. Drag in up to 12 items, light it up, and see how cozy you made it.
+Make a tiny house feel like home. There's a new one every day. Drag in up to 12 items, light it up, and see how cozy you made it.
 
 Play: https://snugdle.github.io/
 
