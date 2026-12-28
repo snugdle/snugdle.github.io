@@ -4,7 +4,7 @@ Make a tiny house feel like home. There's a new one every day. Drag in up to 12 
 
 Play: https://snugdle.github.io/
 
-Plain HTML, CSS and JavaScript with no build step. `index.html` is the game and `themes.js` holds the daily themes. Themes with a `date`, such as New Year's Eve, replace the normal theme on that date and stay out of the rotation.
+Plain HTML, CSS and JavaScript with no build step. `index.html` is the game and `themes.js` holds the daily themes. `items.js` holds 40 of the everyday items with their combos; the rest are in `index.html`. Each day offers 24 items, picked by `poolOf()` from the theme, house shape and twist, so everyone gets the same ones. Themes with a `date`, such as New Year's Eve, replace the normal theme on that date and stay out of the rotation.
 
 `best.js` holds a 100-point house for every day. It stays hidden in the game until the day is over. After changing items, themes, house shapes, twists or scoring, run `node tools/solve.js --all` once, then `node tools/solve.js` until nothing is missing and the oddness is low, then `node tools/solve.js --check`.
 
