@@ -1,5 +1,5 @@
-// Shared scoreboard on Firebase, using its plain web API. Players join by signing in with Google and get a made-up name.
-// Only the sign-in itself uses Firebase's library, loaded when joining is on offer. Only the email is asked for, not the name or photo, and it is never shown or put on the board.
+// Shared scores on Firebase, shown as a curve of the day, using its plain web API. Players join by signing in with Google and get a made-up name.
+// Only the sign-in itself uses Firebase's library, loaded when joining is on offer. Only the email is asked for, not the name or photo, and it is never shown or stored with the scores.
 // One document per player per day: boards/<day>/scores/<id> = {s: score, a, b: made-up name, h: house}.
 // players/<id> = {a, b, d: days shared}, readable only by its owner: keeps the name and lets Delete account find every score. Access rules: firestore.rules
 // saves/<id> = {w: times wiped, d<day>: house}, readable only by its owner: the houses and streak that follow a player between devices.
@@ -35,6 +35,7 @@ const saved=async id=>{let d=null;try{d=await db('/saves/'+id)}catch(e){if(e.sta
 return{days,w:+(f.w?.integerValue||0),put:(fields,mask)=>db(':commit',json({writes:[{update:{name:`${DOCS}/saves/${id}`,fields},...(mask?{updateMask:{fieldPaths:Object.keys(fields)}}:{}),currentDocument:d?{updateTime:d.updateTime}:{exists:false}}]}))}};
 const twice=async go=>{try{return await go()}catch(e){if(e.status!==400&&e.status!==409)throw e;if(!me)throw e;return go()}};
 const late=v=>v.split('|')[3]==='1';
+const between=(a,b)=>({compositeFilter:{op:'AND',filters:[by('GREATER_THAN_OR_EQUAL',a),by('LESS_THAN_OR_EQUAL',b)]}});
 const count=async(day,where)=>{const r=await db(`/boards/${day}:runAggregationQuery`,json({structuredAggregationQuery:{structuredQuery:{from:scores,...(where?{where}:{})},aggregations:[{alias:'n',count:{}}]}}));return+r[0].result.aggregateFields.n.integerValue};
 return{
 ready,joined:()=>!!me?.g,id:()=>me?.id,name:(a=me?.a,b=me?.b)=>`${A[a]} ${B[b]}`,
@@ -46,8 +47,9 @@ save();if(old)await tidy(old)},
 // The first house of the day is final: sending a second one is refused, which is fine
 async send(day,s,h){if(me.sent.includes(day))return;await db(':commit',json({writes:[{transform:{document:`${DOCS}/players/${me.id}`,fieldTransforms:[{fieldPath:'d',appendMissingElements:{values:[int(day)]}}]}}]}));try{await db(`/boards/${day}/scores?documentId=${me.id}`,json({fields:{s:int(s),a:int(me.a),b:int(me.b),h:{stringValue:h}}}))}catch(e){if(e.status!==409)throw e}me.sent.push(day);save()},
 async read(day){await auth();const mine=await db(`/boards/${day}/scores/${me.id}`),s=+mine.fields.s.integerValue;
-const [total,above,below,rows]=await Promise.all([count(day),count(day,by('GREATER_THAN',s)),count(day,by('LESS_THAN',s)),db(`/boards/${day}:runQuery`,json({structuredQuery:{from:scores,orderBy:[{field:{fieldPath:'s'},direction:'DESCENDING'}],limit:20}}))]);
-return{s,total,above,below,rows:rows.filter(r=>r.document).map(({document:d})=>({id:d.name.split('/').pop(),s:+d.fields.s?.integerValue,a:+d.fields.a?.integerValue,b:+d.fields.b?.integerValue,h:d.fields.h?.stringValue||''})).filter(r=>A[r.a]&&B[r.b])}},
+// bins: players per ten points, the last one 90 to 100. rows: the highest scores, so the game can leave out faked ones
+const [bins,above,below,rows]=await Promise.all([Promise.all(Array.from({length:10},(_,i)=>count(day,between(i*10,i===9?100:i*10+9)))),count(day,by('GREATER_THAN',s)),count(day,by('LESS_THAN',s)),db(`/boards/${day}:runQuery`,json({structuredQuery:{from:scores,orderBy:[{field:{fieldPath:'s'},direction:'DESCENDING'}],limit:10}}))]);
+return{s,bins,total:bins.reduce((a,b)=>a+b,0),above,below,rows:rows.filter(r=>r.document).map(({document:d})=>({id:d.name.split('/').pop(),s:+d.fields.s?.integerValue,a:+d.fields.a?.integerValue,b:+d.fields.b?.integerValue,h:d.fields.h?.stringValue||''})).filter(r=>A[r.a]&&B[r.b])}},
 async rename(day){const a=dice(),b=dice(),put=()=>({...json({fields:{a:int(a),b:int(b)}}),method:'PATCH'}),q='?updateMask.fieldPaths=a&updateMask.fieldPaths=b&currentDocument.exists=true';
 await db(`/players/${me.id}${q}`,put());me.a=a;me.b=b;save();if(me.sent.includes(day))await db(`/boards/${day}/scores/${me.id}${q}`,put())},
 // Joins this device's houses with the account's. local = {day: 'score|combos|shape|late|house'}. The account's copy wins, except that a house built on its own day beats one from the archive.
