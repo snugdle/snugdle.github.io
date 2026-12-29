@@ -532,7 +532,7 @@ const inside=q=>{const [a,b]=L.rooms[L.rooms.length-1];return q.x>a-34&&q.x<b+34
 const bin=v=>{$('bin').hidden=!v;if(drag)$('p-'+drag.i)?.classList.toggle('off',!!v)};
 const bye=i=>{play('away');talk('Goodbye, '+D[i].n.toLowerCase()+'.',1800)};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
-function rm(i){const k=kids(i);S.p=S.p.filter(p=>p.i!==i);k.forEach(settle);if(sel===i)sel=null}
+function rm(i){const k=kids(i);S.p=S.p.filter(p=>p.i!==i);k.forEach(p=>settle(p));if(sel===i)sel=null}
 const act={flip(){const p=get(sel);if(p){keep();p.f=+!p.f;draw();play('lift');anim($('p-'+p.i).querySelector('.bod'),'r-hop',500)}},del(){const i=sel;if(get(i)){keep();rm(i);draw();bye(i)}}};
 // Sends an item behind the others, together with what it sits on and everything on top of that
 act.back=()=>{const p=get(sel);if(!p)return;keep();const base=get(p.on)||p,set=[base,...kids(base.i)];S.p=[...set,...S.p.filter(x=>!set.includes(x))];draw();play('lift')};
