@@ -166,6 +166,9 @@ iPhone Safari's toolbar is see-through and the page carries on beneath it, so it
 @media(max-width:899px){.tgo:not(.done) #scene{height:min(calc((100vw - 32px)*.77),max(150px,calc(100svh - var(--over,0px))))}}@media(max-width:360px){.tgo .stats div{font-size:11px;gap:4px;white-space:nowrap}.tgo .num{font-size:17px}}
 @media(max-width:899px){.done .stats{display:none}.done #ran{display:inline}}
 @media(max-width:520px){#front button:not(#play){flex:1 1 calc(50% - 4px);margin:0}}
+/* No accidental zooming. Double taps never zoom. Two fingers don't zoom the house or the items during play, unless the page is already zoomed, so nobody gets stuck. Everywhere else pinching still works. iPhones zoom in on menus with text under 16px */
+html{touch-action:manipulation}html:not(.zoomed) main:not(.done) :is(#left,#pick){touch-action:pan-x pan-y}
+@media(pointer:coarse){#shape select,.try select,.pop select,#msg{font-size:16px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="inks">
 <pattern id="shingle" width="26" height="18" patternUnits="userSpaceOnUse"><path d="M0 3a6.500 6.500 0 0 0 13 0a6.500 6.500 0 0 0 13 0M-6.500 12a6.500 6.500 0 0 0 13 0a6.500 6.500 0 0 0 13 0a6.500 6.500 0 0 0 13 0" fill="none" stroke="#2a0c18" stroke-opacity=".2" stroke-width="1.700"/></pattern>
@@ -245,6 +248,7 @@ iPhone Safari's toolbar is see-through and the page carries on beneath it, so it
 <dialog id="pic" aria-label="Picture of your house"><img id="img" alt="Your finished house with its cozy score"><p id="how">Press and hold the picture, or right-click it, to save or share it.</p><div class="acts"><button id="send" class="go">Share picture</button><button id="save" hidden>Save picture</button><button id="shut">Close</button></div></dialog>
 <script src="themes.js?v=15"></script><script src="items.js?v=1"></script><script src="best.js?v=15"></script><script src="board.js?v=17"></script><script src="rooms.js?v=3"></script>
 <script>{
+if(window.visualViewport){const z=()=>document.documentElement.classList.toggle('zoomed',visualViewport.scale>1.01);visualViewport.addEventListener('resize',z);z()}
 const $=i=>document.getElementById(i),MAX=12,TMAX=15; // items each, in the daily house and in a friends' house
 let TG=null; // the friends' house being played, if any. Everything about it is at the end of this script
 const NAME='Snugdle'; // the name shown on the start screen, shared pictures and text
