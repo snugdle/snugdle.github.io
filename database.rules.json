@@ -75,7 +75,7 @@
       ".validate": "root.child('houses').child($code).child('start').exists() && $n.matches(/^[0-3]$/)",
       "$k": {
        ".write": "auth != null && root.child('houses').child($code).child('who').child(auth.uid).val() === $n && (root.child('houses').child($code).child('start').exists() && !root.child('houses').child($code).child('end').exists() && now < root.child('houses').child($code).child('start').val() + 603000)",
-       ".validate": "$k.matches(/^([0-9]|1[01])$/) && newData.hasChildren(['i','x','y','f','z'])",
+       ".validate": "$k.matches(/^([0-9]|1[0-4])$/) && newData.hasChildren(['i','x','y','f','z'])",
        "i": {
         ".validate": "newData.isString() && newData.val().matches(/^[a-zA-Z0-9]{2,20}$/)"
        },

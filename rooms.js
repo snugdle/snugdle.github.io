@@ -2,7 +2,7 @@
 // Nobody signs up: Firebase gives each player a guest number, which is deleted once they have no houses left.
 // Firebase's library loads only when someone makes or joins a house.
 window.cozyRooms=(()=>{
-const LIB='https://www.gstatic.com/firebasejs/12.7.0/',V=1;
+const LIB='https://www.gstatic.com/firebasejs/12.7.0/',V=2;
 // On this Mac (localhost), a test version of Firebase, unless the address has ?real
 const LOCAL=['localhost','127.0.0.1'].includes(location.hostname),REAL=!LOCAL||/[?&]real\b/.test(location.search),CONF=REAL?{apiKey:'AIzaSyBTrYZAizPu9TQS5r9L14PXwRYR1O4Iz4A',authDomain:'snugdle.firebaseapp.com',projectId:'snugdle',databaseURL:'https://snugdle-default-rtdb.firebaseio.com'}:{apiKey:'local',projectId:'demo-snugdle',databaseURL:'http://127.0.0.1:9000/?ns=demo-snugdle-default-rtdb'};
 const PLAY=600000,GRACE=3000;let F,db,au,me=null,off=[],room=null,skew=0;const win=random(10),fail=code=>Object.assign(Error(code),{code});
@@ -41,7 +41,7 @@ off.push(F.onValue(at(H(c)),s=>{const h=s.val();if(over)return;if(!h)return end(
 seat=+h.who[me];const on=h.seats[seat].on;
 if(claimed&&on&&on!==win){F.onDisconnect(mark()).cancel().catch(()=>{});return end('elsewhere')}
 if(!past(h)&&(!claimed||!on))claim(); // also when an older window of ours closes, which marks the seat empty
-const seats=list(h),host=seats[0]?.on?0:seats.findIndex(x=>x?.on);room.last={state:h.end?'finished':h.start?'started':'open',seats,me:seat,maker:seat===0,host:host===seat,start:h.start||0,g:h.g||'',items:h.items||null,hi:h.hi||null,next:h.next||'',up};ring(h);if(past(h)&&up)goodbye(room.last);tell(room.last)},
+const seats=list(h),host=seats[0]?.on?0:seats.findIndex(x=>x?.on);room.last={state:h.end?'finished':h.start?'started':'open',seats,me:seat,maker:seat===0,host:host===seat,start:h.start||0,d:h.d||0,g:h.g||'',items:h.items||null,hi:h.hi||null,next:h.next||'',up};ring(h);if(past(h)&&up)goodbye(room.last);tell(room.last)},
 ()=>end('removed')))}
 function stop(){off.splice(0).forEach(f=>f());room=null}
 // Leaving before the start frees the seat. The maker leaving closes the house
