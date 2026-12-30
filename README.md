@@ -10,6 +10,10 @@ Plain HTML, CSS and JavaScript with no build step. `index.html` is the game and 
 
 When any script changes, raise the `?v=` number on the script tags in `index.html` so players don't get a mix of old and new files.
 
-`board.js` is the shared scores (shown as a curve of the day, never as a list) and account sync, on Firebase. Players join by signing in with Google and get a made-up name. `firestore.rules` holds its access rules: after changing them, paste them into Firestore's Rules tab. The "Try any theme" picker only shows on localhost.
+`board.js` is the shared scores (shown as a curve of the day, never as a list) and account sync, on Firebase. Players join by signing in with Google and get a made-up name. `firestore.rules` holds its access rules: after changing them, paste them into Firestore's Rules tab.
 
-The contact address is `FEEDBACK` near the top of the script in `index.html`. The game is for everyone, kids included, but accounts start at 13: Google's sign-in code must never load before the age question. `fonts/` holds Grandstander and Nunito, both under the SIL Open Font License.
+**Play with friends:** up to four people decorate one giant house, live, for ten minutes. Nobody signs up: each player is a Firebase guest, deleted once they have no houses left. `rooms.js` is the connection (Firebase Realtime Database), and the screens, scoring and live updates are the last part of the script in `index.html`. `database.rules.json` holds the access rules: after changing them, paste them into the Realtime Database's Rules tab. On localhost it looks for a local Firebase emulator, unless the address has `?real`.
+
+The "Try any theme" picker only shows on localhost.
+
+The contact address is `FEEDBACK` near the top of the script in `index.html`. The game is for everyone, kids included, but accounts start at 13: Google's sign-in code must never load before the age question. Friends mode has no sign-in, so it only loads Firebase when someone makes or joins a house. `fonts/` holds Grandstander and Nunito, both under the SIL Open Font License.

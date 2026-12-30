@@ -37,7 +37,7 @@ const twice=async go=>{try{return await go()}catch(e){if(e.status!==400&&e.statu
 const late=v=>v.split('|')[3]==='1';
 const between=(a,b)=>({compositeFilter:{op:'AND',filters:[by('GREATER_THAN_OR_EQUAL',a),by('LESS_THAN_OR_EQUAL',b)]}});
 const count=async(day,where)=>{const r=await db(`/boards/${day}:runAggregationQuery`,json({structuredAggregationQuery:{structuredQuery:{from:scores,...(where?{where}:{})},aggregations:[{alias:'n',count:{}}]}}));return+r[0].result.aggregateFields.n.integerValue};
-return{
+return{words:[A,B],
 ready,joined:()=>!!me?.g,id:()=>me?.id,name:(a=me?.a,b=me?.b)=>`${A[a]} ${B[b]}`,
 async join(){const old=me&&!me.g?me:null,u=await signIn(),was=me;me={...u,g:1,a:0,b:0,sent:[]};
 try{let f=null;try{f=(await db('/players/'+me.id)).fields}catch(e){if(e.status!==404)throw e}

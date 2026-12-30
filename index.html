@@ -137,6 +137,20 @@ button,.cl li,#say,#all{border:1.5px solid var(--line)}button,#say{box-shadow:va
 .pop button.ln{all:unset;cursor:pointer;text-decoration:underline;font-weight:700}.pop button.ln:focus-visible{outline:3px solid #ffd58c;border-radius:4px}.pop a{color:#ffd9a8;overflow-wrap:anywhere}#priv li,#terms li{font-size:inherit}dialog{border:2px solid var(--line2);box-shadow:var(--sh3)}#img{border:1.5px solid var(--line)}
 html.calm *,html.calm *::before{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+
+/* Friends mode: only what the regular game has no style for */
+#wait{max-width:560px;margin:auto;padding:16px;display:grid;gap:14px}#wait h1{font-size:clamp(24px,5vw,36px)}#seats{background:var(--berry);border:1.5px solid var(--line);box-shadow:var(--sh2);border-radius:18px;padding:14px;display:grid;gap:8px}
+#seats>div{display:flex;gap:12px;align-items:center;background:var(--deep);border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;min-height:62px;font-size:14px}#seats b{display:block;font-size:16px}#seats .open{background:none;border:1.5px dashed var(--line2)}
+.face{width:44px;height:44px;border-radius:50%;background:var(--c);border:2px solid #fff7ee;flex:none}
+#mates{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:8px}#mates .face,#map .face{width:28px;height:28px;border-width:1.5px}#mates .w{padding:3px 12px 3px 4px}
+#map{display:none}#emo{position:absolute;right:10px;top:10px;display:flex;gap:6px}#emo button{width:44px;padding:0;display:grid;place-items:center}#emo svg{width:26px;height:26px}.done #emo{display:none}
+.tag{pointer-events:none;animation:tag 2.6s both}@keyframes tag{0%{opacity:0}8%,78%{opacity:1}100%{opacity:0}}
+#scene.tg{touch-action:pan-y}#scene.tg .pc.pal{cursor:default}#tweak.go{margin:0;background:var(--hot)}
+@media(max-width:899px){#mates{display:none}#map{display:grid;grid-template-columns:1fr 64px 1fr;gap:5px;order:0}#map button{min-height:40px;padding:3px;display:grid;place-items:center;background:var(--deep);font-size:14px}#map button.here{border-color:#ffd58c;background:var(--berry)}#map button.ok{background:#3f6b4a}#map button.buzz{background:#9a5a3c}.done #map{display:none}#emo{position:static;flex:0 0 auto}#emo button{width:42px;flex:none!important}
+.tgo #tools #go{flex:1 1 0}.tgo header{gap:6px}.tgo header p:has(#day){display:none}.tgo #wish{margin-top:0;gap:5px 6px;display:grid;grid-template-columns:auto minmax(0,1fr);justify-items:start}.tgo #wish>b{font-size:15px}.tgo #wish .w{font-size:13.5px;padding:1px 10px 1px 6px}.tgo #wish .w svg{width:22px;height:22px;flex:none}
+.tgo .stats{padding:4px 6px 2px}.tgo .stats div{display:flex;justify-content:center;align-items:baseline;gap:5px;font-size:12.5px}.tgo .num{font-size:20px}.tgo #score{font-size:54px}.tgo #map button{min-height:36px;padding:1px}.tgo{gap:8px!important;padding-top:8px!important}}
+#wA .go{margin:0;flex:1;min-height:54px;font-size:19px}#wA button{min-height:54px}#wA .go:disabled{opacity:.55}#seats>div button{margin-left:auto;background:var(--berry)}#seats .away{opacity:.6}#seats[hidden]{display:none}
+#net{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:3}#net[hidden]{display:none}#net span{display:block;background:var(--paper);color:var(--dark);border-radius:99px;padding:6px 16px;font-weight:800}#mates .away{opacity:.6}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="inks">
 <pattern id="shingle" width="26" height="18" patternUnits="userSpaceOnUse"><path d="M0 3a6.500 6.500 0 0 0 13 0a6.500 6.500 0 0 0 13 0M-6.500 12a6.500 6.500 0 0 0 13 0a6.500 6.500 0 0 0 13 0a6.500 6.500 0 0 0 13 0" fill="none" stroke="#2a0c18" stroke-opacity=".2" stroke-width="1.700"/></pattern>
@@ -146,8 +160,9 @@ html.calm *,html.calm *::before{animation:none!important;transition:none!importa
 <pattern id="panel" width="44" height="80" patternUnits="userSpaceOnUse" y="548"><path d="M6 14H38V66H6Z" fill="#fff" fill-opacity=".05" stroke="#1a0a14" stroke-opacity=".2" stroke-width="2"/></pattern>
 </defs></svg>
 <div id="cd" role="status" hidden></div>
-<section id="home"><div id="fold"><div id="bar"><b id="brand"></b><nav><button data-open="help">How to play</button><button data-open="prefs">Settings</button><button id="gin" hidden>Sign in</button><button id="acc" aria-label="My account" hidden><span class="wide">My account</span><span class="slim">Account</span></button></nav></div><div id="hero"></div><div id="front"><h1 id="motto">Make a tiny house feel like home</h1><div id="ask"></div><button id="play" class="go"></button><button id="archive">Archive</button><button id="last">Last result</button><button data-open="st">Your stats</button><i class="br"></i><p id="ginT" role="status" hidden></p><p id="line"></p><p id="todayT" hidden></p></div></div>
+<section id="home"><div id="fold"><div id="bar"><b id="brand"></b><nav><button data-open="help">How to play</button><button data-open="prefs">Settings</button><button id="gin" hidden>Sign in</button><button id="acc" aria-label="My account" hidden><span class="wide">My account</span><span class="slim">Account</span></button></nav></div><div id="hero"></div><div id="front"><h1 id="motto">Make a tiny house feel like home</h1><div id="ask"></div><button id="play" class="go"></button><button id="mates0">Play with friends</button> <button id="archive">Archive</button><button id="last">Last result</button><button data-open="st">Your stats</button><i class="br"></i><p id="ginT" role="status" hidden></p><p id="line"></p><p id="todayT" hidden></p></div></div>
 <footer><p id="about">Snugdle is a daily decorating game. Everyone gets the same theme, items and twist each day, and three minutes to build the coziest house they can.</p><nav><button data-open="feed">Send feedback</button><button data-open="priv">Privacy</button><button data-open="terms">Terms and Conditions</button></nav><p id="legal"></p></footer></section>
+<section id="wait" hidden></section>
 <section id="shelfs" hidden><div class="top"><button class="home" aria-label="Back to the start screen">←</button><h1>Archive</h1></div><p>Missed one? Build it now. Archive houses keep their score, but don’t count toward your streak.</p><div id="cards"></div><button id="older">Show older days</button>
 <details id="all"><summary>Try any theme</summary><p>For testing. These are practice houses, so they never change your daily result.</p><div class="try"><label>House <select id="tryH"></select></label><label>Twist <select id="tryT"></select></label></div><div id="themes"></div></details></section>
 <main id="app" hidden>
@@ -194,13 +209,15 @@ html.calm *,html.calm *::before{animation:none!important;transition:none!importa
 <p>Snugdle has no ads and no trackers. You can play all of it without an account.</p>
 <h3>On your device</h3><p>Your scores, houses, streak and settings are saved in your browser. Delete your houses in My account (or Settings if you’re signed out), or clear your browser data. Today’s finished house stays when you delete, so nobody can replay a day.</p>
 <div id="vsP" hidden><h3>If you sign in</h3><p>Accounts are optional and for ages 13 and up. We ask for a birth month and year first, use it once on your device, and never send it anywhere. We only remember whether you can sign in.</p><p>Google Firebase then stores:</p><ul class="tips"><li>Your email address and an account ID, only to sign you in.</li><li>A made-up name, with your score and house for each day. The game shows other players only the day’s curve, without names or houses, but these records aren’t private.</li><li>A copy of your houses and results, so they follow you between devices. Other players can’t open it.</li></ul><p>We don’t ask for your real name or photo, and other players never see your email. We don’t sell your information or use it for ads.</p><p>We keep this until you delete it. Delete account, in My account, removes all of it.</p></div>
-<h3>Children</h3><p>Kids are welcome to play. Under 13, there’s no account: we don’t ask for a name, email or anything else about them, and their houses stay on their device. If you think a child under 13 has an account, tell us and we’ll delete it.</p>
-<h3>Who else is involved</h3><p>GitHub hosts the game, and Google handles sign-in and accounts. Google’s sign-in code only loads after the age question. Like any website, they can see basic connection details, such as an IP address, and may handle them in other countries, including the United States.</p>
+<h3>If you play with friends</h3><p>You don’t need an account, and we don’t ask for your name, age or email. While you play, Google Firebase stores a guest number, your made-up name, the items you place, and any hearts or waves you send. Until the house starts, anyone with its link can see who’s in it. After that, only its players can.</p><p>There’s no chat, and we don’t keep finished houses. A house is deleted when the last player leaves it. If everyone leaves early, it’s deleted when one of them next plays with friends, and it can stay if nobody does. Your guest number is saved in your browser and deleted once you have no houses left. If you never come back, it can stay too. Ask us to delete anything left behind.</p>
+<h3>Children</h3><p>Kids are welcome to play. Under 13, there’s no account: we don’t ask for a name, email or anything else about them, and the houses they build alone stay on their device. If they play with friends, we store only what’s listed under “If you play with friends”. If you think a child under 13 has an account, tell us and we’ll delete it.</p>
+<h3>Who else is involved</h3><p>GitHub hosts the game, and Google handles sign-in, accounts and houses built with friends. Google’s code only loads when you play with friends, or after the age question when you sign in. Like any website, they can see basic connection details, such as an IP address, and may handle them in other countries, including the United States.</p>
 <h3>Questions and requests</h3><p>Ask to see, fix or delete your information: <span class="mailto"></span>. If you write to us, we use your address only to reply.</p><p>If this policy changes, we’ll update it here. Last updated December 29, 2026.</p></dialog>
 <dialog id="terms" class="pop" aria-labelledby="tmh"><div class="top"><h2 id="tmh">Terms and Conditions</h2><button data-close>Close</button></div><p>The short version: have fun, play fair, be kind to other players.</p>
 <h3>Playing</h3><p>Snugdle is free to play for personal fun. By playing, you agree to these terms and conditions. If you’re under 18, check them with a parent or guardian.</p>
 <h3>Accounts</h3><p>Accounts are optional and for ages 13 and up. Your country may set a higher age, or need a parent’s permission.</p>
 <h3>Playing fair</h3><p>Don’t fake scores, use bots, break into other accounts, or try to disrupt the game. We may remove scores or accounts that do.</p>
+<h3>Playing with friends</h3><p>Only send a house link to people you want in that house, because anyone who has it can join until it starts. Whoever made the house can remove players before then. If you’re under 13, ask a parent or guardian before you play with friends.</p>
 <h3>What’s yours, what’s ours</h3><p>Share pictures of your houses anywhere you like. The game itself, including its name, art and code, belongs to its maker. If you sign in, you let us count your score in the curve other players see.</p>
 <h3>No guarantees</h3><p>Snugdle is provided as it is. It may change, break, lose saved houses or stop at any time. As far as the law allows, we aren’t responsible for losses that come from using it. Nothing here takes away rights the law gives you.</p>
 <h3>Contact</h3><p>Questions, or think something here belongs to you? Contact: <span class="mailto"></span>.</p><p>If these terms change, we’ll update them here. Last updated December 29, 2026.</p></dialog>
@@ -211,9 +228,10 @@ html.calm *,html.calm *::before{animation:none!important;transition:none!importa
 <dialog id="list" aria-labelledby="lh"><div class="top"><h2 id="lh">All combos</h2><button id="lshut">Close</button></div><p id="lp"></p><ul id="lall" class="cl"></ul></dialog>
 <dialog id="top" class="pop" aria-labelledby="th"><div class="top"><h2 id="th"></h2><button data-close>Close</button></div><div id="topR"></div><div class="two"><figure><img id="cA" alt="Your house"><figcaption><b id="sA"></b><span id="lA"></span></figcaption></figure><figure><img id="cB" alt="The best lineup"><figcaption><b id="sB"></b><span id="lB"></span></figcaption></figure></div><p id="topT"></p></dialog>
 <dialog id="pic" aria-label="Picture of your house"><img id="img" alt="Your finished house with its cozy score"><p id="how">Press and hold the picture, or right-click it, to save or share it.</p><div class="acts"><button id="send" class="go">Share picture</button><button id="save" hidden>Save picture</button><button id="shut">Close</button></div></dialog>
-<script src="themes.js?v=15"></script><script src="items.js?v=1"></script><script src="best.js?v=15"></script><script src="board.js?v=16"></script>
+<script src="themes.js?v=15"></script><script src="items.js?v=1"></script><script src="best.js?v=15"></script><script src="board.js?v=17"></script><script src="rooms.js?v=1"></script>
 <script>{
 const $=i=>document.getElementById(i),MAX=12;
+let TG=null; // the friends' house being played, if any. Everything about it is at the end of this script
 const NAME='Snugdle'; // the name shown on the start screen, shared pictures and text
 const FEEDBACK='support.onwardstudios@gmail.com'; // contact address for feedback, privacy and terms. Change it here and it changes everywhere. Empty: the feedback box copies the message instead
 const OWNER='Snugdle'; // copyright holder, e.g. a company name once there is one
@@ -400,7 +418,7 @@ const tufts=(t,xs,y,s)=>xs.map((x,i)=>['snow','bubbles'].includes(t.weather)||t.
 const clouds=(t,at)=>['rain','snow','leaves'].includes(t.weather)?at.map(([x,y,s])=>`<g fill="${t.fall}" opacity=".13" transform="translate(${x} ${y}) scale(${s})"><ellipse rx="80" ry="22"/><ellipse cx="-28" cy="-18" rx="40" ry="26"/><ellipse cx="24" cy="-24" rx="46" ry="34"/></g>`).join(''):'';
 function winArt(){const c=T.fall,m={rain:P('M-34-98l-6 14M-12-84l-6 14M20-100l-6 14M36-78l-6 14M8-60l-6 14M-28-56l-6 14M34-40l-6 14','none',c,2.5),fog:P('M-40-86H10M-10-74H40M-38-60H0','none',c,4)}[T.weather]||[[-36,-96],[-14,-84],[18,-98],[36,-76],[10,-62],[-28,-62],[30,-46],[-14,-40]].map(([x,y],i)=>C(x,y,T.weather==='snow'?3.5:2.2,c)).join('');
 return R(-56,-116,112,116,'#fbe3cf',6)+R(-47,-107,94,96,T.sky[1])+P('M-40-50Q-10-76 14-52Q34-68 47-50V-11H-47V-40Z',T.hill[1])+m+R(-3,-107,6,96,'#fbe3cf')+R(-47,-64,94,6,'#fbe3cf')+R(-61,-8,122,9,'#fff3e6',3)}
-function world(){const c=T.shine;$('scene').setAttribute('viewBox',L.view);
+function world(){if(TG)return TG.world();const c=T.shine;$('scene').setAttribute('viewBox',L.view);
 $('scene').innerHTML=`<defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="640"><stop stop-color="${T.sky[0]}"/><stop offset="1" stop-color="${T.sky[1]}"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffd58c" stop-opacity=".78"/><stop offset=".35" stop-color="#ffb066" stop-opacity=".36"/><stop offset="1" stop-color="#ff9a55" stop-opacity="0"/></radialGradient><linearGradient id="under" x2="0" y2="1"><stop stop-color="#1a0a14" stop-opacity=".3"/><stop offset="1" stop-color="#1a0a14" stop-opacity="0"/></linearGradient><clipPath id="in"><path d="${L.inner}"/></clipPath></defs>
 ${R(-500,-400,1760,1100,'url(#sky)')}${T.weather==='stars'||T.weather==='fireflies'?sky():''}${clouds(T,[[40,40,1.3],[690,-20,1.1],[250,-190,1.2],[-150,-90,1.5],[880,130,1.2]])}
 ${T.sea?P('M-500 470'+'q30-22 60 0t60 0'.repeat(15)+'V700H-500Z',T.hill[0])+P('M-530 540'+'q35-24 70 0t70 0'.repeat(13)+'V700H-530Z',T.hill[1]):P('M-500 440Q-240 350 0 470Q120 360 250 460T520 430T760 440Q1000 380 1260 460V700H-500Z',T.hill[0])+P('M-500 540Q-240 500 0 560Q160 480 330 560T760 530Q1000 500 1260 560V700H-500Z',T.hill[1])}
@@ -415,20 +433,20 @@ ${L.beams()}
 <g id="things"></g><g id="bear" clip-path="url(#in)"></g><g id="fore"></g>
 <path id="shade" d="${L.inner}" fill="#14303a" opacity=".34" pointer-events="none"/><g id="glows" clip-path="url(#in)" pointer-events="none"></g><g id="fx"></g>
 ${L.roof()}`}
-const tf=p=>`translate(${p.x} ${p.y})`,flip=p=>p.f?'scale(-1 1)':'';
+const own=()=>TG?S.p.filter(p=>!p.o):S.p;const tf=p=>`translate(${p.x} ${p.y})`,flip=p=>p.f?'scale(-1 1)':'';
 const hit=d=>d.k==='ceil'?`<rect class="hit" x="${-d.w/2}" y="0" width="${d.w}" height="${d.h}"/>`:`<rect class="hit" x="${-d.w/2}" y="${-Math.max(d.h,34)}" width="${d.w}" height="${Math.max(d.h,34)}"/>`;
 function pos(){for(const p of S.p){const e=$('p-'+p.i);if(e)e.setAttribute('transform',tf(p))}}
 // Back to front: walls (behind the stairs), rugs, ceiling, then furniture, each followed by whatever sits on it. Later in S.p is further forward
 function order(){const by=k=>S.p.filter(p=>D[p.i].k===k),low=S.p.filter(p=>D[p.i].k==='floor'||D[p.i].k==='small'&&!get(p.on));return[...by('wall'),...by('rug'),...by('ceil'),...low.flatMap(p=>[p,...kids(p.i)])]}
 const cast=(d,p)=>d.k==='rug'?'':`<g pointer-events="none">${d.k==='floor'||d.k==='small'?`<ellipse cx="3" cy="0" rx="${d.w*.5}" ry="${d.k==='floor'?5:3}" fill="#1a0a14" opacity=".3"/>`:''}${d.k==='small'?'':`<g transform="translate(${d.k==='floor'?'7 0':'6 7'})" opacity=".17"><g transform="${flip(p)}">${shadow(d.d)}</g></g>`}</g>`;
 function draw(){const o=order();$('fore').innerHTML='';
-const art=p=>`<g class="pc ${sel===p.i?'sel':''}" id="p-${p.i}" data-i="${p.i}" tabindex="0" role="button" aria-label="${D[p.i].n}. Arrow keys move it, F flips, B sends to back, Delete removes, Enter pokes it" transform="${tf(p)}">${cast(D[p.i],p)}<g transform="${flip(p)}"><g class="bod">${D[p.i].d}</g></g>${hit(D[p.i])}</g>`,wall=p=>D[p.i].k==='wall';$('hang').innerHTML=o.filter(wall).map(art).join('');$('things').innerHTML=o.filter(p=>!wall(p)).map(art).join('');
-for(const b of $('tray').children){const u=!!get(b.dataset.i);b.classList.toggle('used',u);b.disabled=u||S.p.length>=cap()}
-$('count').textContent=S.p.length+(S.free?'':'/'+cap());if(!drag&&!S.done){const now=COM.filter(c=>c[3]());if(got&&!visiting)now.filter(c=>!got.includes(c)).forEach(ping);got=now}
-$('wish').innerHTML=wants(T,wished());$('hint').hidden=!!S.p.length||S.done;$('hint').firstElementChild.textContent=S.on||S.free?'Drag something in':'Drag something in to start the clock';$('hint').style.display=$('hint').hidden?'none':'';
-$('undo').disabled=!hist.length||S.done;$('flip').disabled=$('del').disabled=$('back').disabled=!get(sel)||S.done;$('go').disabled=$('clear').disabled=!S.p.length||S.done;clock()}
+const art=p=>`<g class="pc ${sel===p.i?'sel':''}" id="p-${p.i}" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.o?TG.name(p.o)+'’s item: ':''}${D[p.i].n}. Arrow keys move it, F flips, B sends to back, Delete removes, Enter pokes it" transform="${tf(p)}">${cast(D[p.i],p)}<g transform="${flip(p)}">${TG?TG.rope(p):''}<g class="bod">${D[p.i].d}</g></g>${hit(D[p.i])}</g>`,wall=p=>D[p.i].k==='wall';$('hang').innerHTML=o.filter(wall).map(art).join('');$('things').innerHTML=o.filter(p=>!wall(p)).map(art).join('');
+for(const b of $('tray').children){const u=!!get(b.dataset.i);b.classList.toggle('used',u);b.disabled=u||own().length>=cap()}
+$('count').textContent=own().length+(S.free?'':'/'+cap());if(!drag&&!S.done){const now=COM.filter(c=>c[3]());if(got&&!visiting)now.filter(c=>!got.includes(c)).forEach(ping);got=now}
+$('wish').innerHTML=TG?TG.wants():wants(T,wished());$('hint').hidden=!!own().length||S.done;$('hint').firstElementChild.textContent=S.on||S.free?'Drag something in':'Drag something in to start the clock';$('hint').style.display=$('hint').hidden?'none':'';
+$('undo').disabled=!hist.length||S.done;$('flip').disabled=$('del').disabled=$('back').disabled=!get(sel)||S.done;$('go').disabled=$('clear').disabled=!own().length||S.done;clock()}
 const Cap=t=>t[0].toUpperCase()+t.slice(1),wants=(t,on)=>`<b>${t.label} wants</b>`+t.want.map(([n,i],k)=>{const d=D[i],w=d.w+8,h=d.h+8;return`<span class="w${on?.[k]?' on':''}"><svg viewBox="${-w/2} ${d.k==='ceil'?-4:4-h} ${w} ${h}" aria-hidden="true">${d.d}</svg>${Cap(n)}${on?`<i>${on[k]?'✓':'+5'}</i>`:''}</span>`}).join('');
-let got=null,visiting=0,pingT=0;function ping(c){play('ding');if(!OPT.combo)return;$('ping').firstElementChild.textContent=`Combo: ${c[0]} +${c[1]}`;$('ping').hidden=false;clearTimeout(pingT);pingT=setTimeout(()=>$('ping').hidden=true,2400)}
+let got=null,visiting=0,pingT=0;function ping(c){play('ding');if(!OPT.combo)return;$('ping').firstElementChild.textContent=TG?TG.combo(c):`Combo: ${c[0]} +${c[1]}`;$('ping').hidden=false;clearTimeout(pingT);pingT=setTimeout(()=>$('ping').hidden=true,2400)}
 function clock(){$('time').textContent=S.free?'∞':`${S.left/60|0}:${String(S.left%60).padStart(2,'0')}`;$('clock').className=!S.free&&S.left<=20?'low':''}
 const keep=()=>{hist.push(JSON.stringify(S.p));if(hist.length>60)hist.shift()};
 function start(){if(S.on||S.done||S.free)return;S.on=1;run()}
@@ -509,7 +527,7 @@ const bag=all.map(i=>[rnd(),i]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]),got=new Set(
 const kind=k=>i=>D[i].k===k;for(const [f,n] of[[i=>SEAT.includes(i),tw==='movie'?4:3],[i=>FIRE.includes(i),1],[i=>D[i].g>3,4],[kind('rug'),1],[i=>D[i].top&&!SEAT.includes(i),2],[kind('wall'),3],[kind('ceil'),1],[kind('small'),7]]){let have=[...got].filter(f).length;for(const i of bag)if(have<n&&!got.has(i)&&f(i)&&ok(i)){got.add(i);have++}}
 for(const i of bag)if(got.size<POOL)got.add(i);const P0=[...got].filter(i=>!D[i].bad),sum=(k,m=()=>1)=>P0.reduce((n,i)=>n+(D[i][k]||0)*m(i),0),ease=Math.max(.6,1-go/400);
 if(got.size===POOL&&sum('g',i=>w?.bright?.includes(i)?2:1)>=28*ease&&sum('s')>=36*ease&&P0.map(i=>t.fit[i]||0).sort((a,b)=>b-a).slice(0,5).reduce((a,b)=>a+b)>=18*ease&&doable(P0,[...COMMON,...t.combos]).reduce((n,c)=>n+c[1],0)>=66*ease&&!skip--)return pools[key]=[...t.items.filter(i=>got.has(i)),...Object.keys(D).filter(i=>got.has(i)&&!t.items.includes(i))]}}
-const offer=()=>S.free?[...T.items,...Object.keys(D).filter(i=>!EXTRA.has(i))]:poolOf(S.th,S.lay||0,S.tw);
+const offer=()=>TG?TG.tray():S.free?[...T.items,...Object.keys(D).filter(i=>!EXTRA.has(i))]:poolOf(S.th,S.lay||0,S.tw);
 const CATS=[['All',()=>1],['Theme',i=>T.items.includes(i)],['Seats',i=>SEAT.includes(i)||i==='footstool'],['Lights',i=>LIGHT.includes(i)||i==='office'],['Soft',i=>D[i].s>2],['Furniture',i=>D[i].k==='floor'],['Walls',i=>D[i].k==='wall'],['Small',i=>D[i].k==='small']];let cat=0;
 function cats(){$('cats').innerHTML=CATS.map(([n],i)=>`<button data-c="${i}" aria-pressed="${i===cat}">${n}</button>`).join('');for(const b of $('tray').children)b.hidden=!CATS[cat][1](b.dataset.i);$('tray').scrollLeft=0}
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('cats').scrollLeft;cat=+b.dataset.c;cats();$('cats').scrollLeft=x;$('cats').children[cat].focus({preventScroll:true})};
@@ -517,31 +535,31 @@ function tray(){cat=0;$('tray').innerHTML=offer().map(i=>[i,D[i]]).map(([i,d])=>
 $('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||S.done||e.button)return;drag={i:b.dataset.i,nu:1,sx:e.clientX,sy:e.clientY,id:e.pointerId}});
 let skip=0;
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(skip){skip=0;return}if(!b||b.disabled||S.done)return;const i=b.dataset.i,d=D[i];keep();start();
-let bx=380,bs=1e9,r=L.rooms.length-1;for(let n=r;n>=0;n--){const [ra,rb]=L.rooms[n],h=Math.min(d.w/2,(rb-ra)/2-1);for(let x=ra+h;x<=rb-h;x+=20){const c=(L.rooms.length-1-n)*12+S.p.filter(q=>room(q)===n&&D[q.i].k===d.k).reduce((t,q)=>t+Math.max(0,(D[q.i].w+d.w)/2+6-Math.abs(q.x-x)),0);if(c<bs){bs=c;bx=x;r=n}}}const fy=L.rooms[r][2];
-const p={i,x:bx,y:d.k==='wall'?fy-85:d.k==='ceil'?fy-180:fy,f:0,on:''};if(d.k==='small'){let best=null,room1=0;for(const q of S.p){const Q=D[q.i];if(!Q.top||q.i==='armchair'||q.i==='sofa')continue;for(const o of[-.3,0,.3]){const x=q.x+Q.w*o,g=Math.min(Q.w/2,...kids(q.i).map(c=>Math.abs(c.x-x)));if(g>room1&&g>=22){room1=g;best={x,y:q.y-Q.top}}}}if(best)Object.assign(p,best)}
-S.p.push(p);settle(p);sel=i;draw();react(i,1)});
-$('scene').addEventListener('pointerdown',e=>{if(e.button)return;const g=e.target.closest('.pc');if(S.done){if(e.target.closest('#bear'))pokeBear();else if(g)react(g.dataset.i);return}if(e.target.closest('#peek')){play('huh');talk(S.p.length?'Don’t mind me. Just waiting.':'Hello! Is it ready yet?');return}if(!g){sel=null;draw();return}
+let bx=380,bs=1e9,r=L.rooms.length-1;for(let n=r;n>=0;n--){if(TG&&!TG.here(n))continue;const [ra,rb]=L.rooms[n],h=Math.min(d.w/2,(rb-ra)/2-1);for(let x=ra+h;x<=rb-h;x+=20){const c=(L.rooms.length-1-n)*12+S.p.filter(q=>room(q)===n&&D[q.i].k===d.k).reduce((t,q)=>t+Math.max(0,(D[q.i].w+d.w)/2+6-Math.abs(q.x-x)),0);if(c<bs){bs=c;bx=x;r=n}}}const fy=L.rooms[r][2];
+const p={i,x:bx,y:d.k==='wall'?fy-85:d.k==='ceil'?fy-180:fy,f:0,on:''};if(d.k==='small'){let best=null,room1=0;for(const q of S.p){const Q=D[q.i];if(!Q.top||q.i==='armchair'||q.i==='sofa'||TG&&!TG.here(room(q)))continue;for(const o of[-.3,0,.3]){const x=q.x+Q.w*o,g=Math.min(Q.w/2,...kids(q.i).map(c=>Math.abs(c.x-x)));if(g>room1&&g>=22){room1=g;best={x,y:q.y-Q.top}}}}if(best)Object.assign(p,best)}
+S.p.push(p);settle(p);sel=i;draw();react(i,1);TG?.moved(p)});
+$('scene').addEventListener('pointerdown',e=>{if(e.button)return;const g=e.target.closest('.pc');if(S.done){if(e.target.closest('#bear'))pokeBear();else if(g)react(g.dataset.i);return}if(e.target.closest('#peek')){play('huh');talk(S.p.length?'Don’t mind me. Just waiting.':'Hello! Is it ready yet?');return}if(TG&&(!g||get(g.dataset.i)?.o)){TG.swipe(e);if(g)TG.tag(get(g.dataset.i));sel=null;draw();return}if(!g){sel=null;draw();return}
 const p=get(g.dataset.i),q=pt(e);sel=p.i;document.querySelectorAll('.pc').forEach(x=>x.classList.toggle('sel',x===g));$('flip').disabled=$('del').disabled=$('back').disabled=false;drag={i:p.i,id:e.pointerId,dx:p.x-q.x,dy:p.y-q.y,live:0,sx:e.clientX,sy:e.clientY}});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(drag.live&&e.pointerType==='mouse'&&!e.buttons){drop(e);return}const far=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7,q=pt(e);
 if(!drag.live){if(!far)return;keep();start();drag.live=1;play('lift');try{$('scene').setPointerCapture(e.pointerId)}catch{}if(drag.nu){const d=D[drag.i];drag.dx=0;drag.dy=d.k==='ceil'?-d.h/2:d.h/2;S.p.push({i:drag.i,x:q.x,y:q.y,f:0,on:''});sel=drag.i;draw()}}
 e.preventDefault();const p=get(drag.i);if(!p)return;const nx=q.x+drag.dx,ny=q.y+drag.dy;kids(p.i).forEach(c=>{c.x+=nx-p.x;c.y+=ny-p.y});p.x=nx;p.y=ny;pos();const ok=inside(q);if(ok)drag.was=1;bin(!ok&&(!drag.nu||drag.was))},{passive:false});
 function drop(e){if(!drag||e.pointerId!==drag.id)return;const g=drag;bin(0);drag=null;if(!g.live)return;if(g.nu){skip=1;setTimeout(()=>skip=0,50)}
-const p=get(g.i),q=pt(e);if(!p)return;if(e.type==='pointercancel'?g.nu:!inside(q)){rm(p.i);draw();if(e.type!=='pointercancel')bye(p.i)}else{place(p);draw();react(p.i,g.nu)}}
+const p=get(g.i),q=pt(e);if(!p)return;if(e.type==='pointercancel'?g.nu:!inside(q)){rm(p.i);draw();if(e.type!=='pointercancel')bye(p.i)}else{place(p);draw();react(p.i,g.nu);TG?.moved(p)}}
 // Letting go outside the walls (a little roof and wall overhang is forgiven) removes the item
-const inside=q=>{const [a,b]=L.rooms[L.rooms.length-1];return q.x>a-34&&q.x<b+34&&q.y<684&&q.y>L.rooms[0][3](q.x,0)-50};
+const inside=q=>{if(TG)return TG.inside(q);const [a,b]=L.rooms[L.rooms.length-1];return q.x>a-34&&q.x<b+34&&q.y<684&&q.y>L.rooms[0][3](q.x,0)-50};
 const bin=v=>{$('bin').hidden=!v;if(drag)$('p-'+drag.i)?.classList.toggle('off',!!v)};
 const bye=i=>{play('away');talk('Goodbye, '+D[i].n.toLowerCase()+'.',1800)};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
 function rm(i){const k=kids(i);S.p=S.p.filter(p=>p.i!==i);k.forEach(p=>settle(p));if(sel===i)sel=null}
 const act={flip(){const p=get(sel);if(p){keep();p.f=+!p.f;draw();play('lift');anim($('p-'+p.i).querySelector('.bod'),'r-hop',500)}},del(){const i=sel;if(get(i)){keep();rm(i);draw();bye(i)}}};
 // Sends an item behind the others, together with what it sits on and everything on top of that
-act.back=()=>{const p=get(sel);if(!p)return;keep();const base=get(p.on)||p,set=[base,...kids(base.i)];S.p=[...set,...S.p.filter(x=>!set.includes(x))];draw();play('lift')};
+act.back=()=>{const p=get(sel);if(!p)return;keep();const base=get(p.on)||p,set=[base,...kids(base.i)];S.p=[...set,...S.p.filter(x=>!set.includes(x))];TG?.back(set);draw();play('lift')};
 // No question asked first: Undo brings everything back
-$('clear').onclick=()=>{if(!S.p.length||S.done)return;keep();S.p=[];sel=null;draw();play('lift');talk('All clear. Undo brings it back.')};
-$('back').onclick=act.back;$('flip').onclick=act.flip;$('del').onclick=act.del;$('undo').onclick=()=>{if(hist.length){S.p=JSON.parse(hist.pop());draw()}};
-$('scene').addEventListener('focusin',e=>{const g=e.target.closest('.pc');if(g&&!drag){sel=g.dataset.i;document.querySelectorAll('.pc').forEach(x=>x.classList.toggle('sel',x===g));$('flip').disabled=$('del').disabled=$('back').disabled=!!S.done}});
+$('clear').onclick=()=>{if(!own().length||S.done)return;keep();if(TG)TG.clear();else S.p=[];sel=null;draw();play('lift');talk('All clear. Undo brings it back.')};
+$('back').onclick=act.back;$('flip').onclick=act.flip;$('del').onclick=act.del;$('undo').onclick=()=>{if(hist.length){const was=JSON.parse(hist.pop());if(TG)TG.undo(was);else S.p=was;draw()}};
+$('scene').addEventListener('focusin',e=>{const g=e.target.closest('.pc');if(g&&!drag&&!get(g.dataset.i)?.o){sel=g.dataset.i;document.querySelectorAll('.pc').forEach(x=>x.classList.toggle('sel',x===g));$('flip').disabled=$('del').disabled=$('back').disabled=!!S.done}});
 $('scene').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.pc');if(e.target.closest('#bear')){e.preventDefault();pokeBear()}else if(g){e.preventDefault();react(g.dataset.i,!S.done)}return}const p=get(sel);if(!p||S.done)return;const m={ArrowLeft:[-15,0],ArrowRight:[15,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
-if(m){e.preventDefault();keep();const k=D[p.i].k,oy=p.y,ks=kids(p.i),ox=p.x;p.x+=m[0];let to;if(m[1]){const r=room(p),n=r+m[1],N=L.rooms[n];if(k==='wall'){p.y+=m[1]*15;settle(p,r);if(p.y===oy&&N){to=n;p.y=m[1]<0?N[2]-14:0}else to=r}else if(N)to=n}settle(p,to);ks.forEach(c=>{c.x+=p.x-ox;c.y+=p.y-oy});draw();play('tick');$('p-'+p.i).focus()}
+if(m){e.preventDefault();keep();const k=D[p.i].k,oy=p.y,ks=kids(p.i),ox=p.x;p.x+=m[0];let to;if(TG&&m[0])to=TG.door(p,m[0]);if(m[1]){const r=room(p),n=TG?TG.floor(r,m[1]):r+m[1],N=L.rooms[n];if(k==='wall'){p.y+=m[1]*15;settle(p,r);if(p.y===oy&&N){to=n;p.y=m[1]<0?N[2]-14:0}else to=r}else if(N)to=n}settle(p,to);ks.forEach(c=>{c.x+=p.x-ox;c.y+=p.y-oy});draw();play('tick');$('p-'+p.i).focus()}
 else if(/^f$/i.test(e.key)){act.flip();$('p-'+sel).focus()}else if(/^b$/i.test(e.key)){act.back();$('p-'+sel).focus()}else if(e.key==='Delete'||e.key==='Backspace'){e.preventDefault();act.del()}});
 // To a seat upstairs: along the ground floor, up each flight, then across to the seat. Returns the keyframes and how long it takes
 function climb(b,r){const up=L.flights.slice(0,L.rooms.length-1-r);if(!up.length)return null;const pts=[[L.out+18,640,0]];let y=640;
@@ -579,10 +597,10 @@ $('ideal').hidden=!ideal().length||S.free||!(S.prac?!$('all').hidden:S.day<today
 const day=S.free?'unlimited':S.prac?'practice':`day ${S.day+1}`;shareText=`${NAME} ${day}: ${T.name} ${T.emoji}\n${twist()?`Twist: ${twist().n}\n`:''}${t}/100 · ${$('rank').textContent}\n${'🟧'.repeat(Math.round(t/10))}${'⬛'.repeat(10-Math.round(t/10))}\n${n}/${COM.length} combos${COM.some((c,i)=>j.f[i]&&c[0]==='Maximum cat')?' · Maximum cat 🐈':''}`;
 last={t,n,day,rank:$('rank').textContent};
 $('app').classList.add('done');$('side').scrollTop=$('more').scrollTop=0;if(innerWidth<900)$('side').scrollIntoView({block:'start',behavior:'smooth'})}
-$('go').onclick=()=>finish();
+$('go').onclick=()=>TG?TG.ready():finish();
 function reopen(){$('app').classList.remove('done');$('scene').classList.remove('lit');$('shade').setAttribute('opacity',.34);$('glows').innerHTML='';$('bear').innerHTML='';$('fx').innerHTML='';$('peek').classList.remove('cold','up');$('talk').classList.remove('on');dayAgain();S.done=0;draw()}
 // Unlimited: carry on with the same house, with no clock, item limit or twist. Never saved or shared
-$('tweak').onclick=()=>{const p=S.p.map(p=>({...p}));S={...S,free:1,prac:1,arch:0,tw:'',on:0,p};hist=[];sel=null;dress();reopen();scrollTo({top:0})};
+$('tweak').onclick=()=>{if(TG)return TG.again();const p=S.p.map(p=>({...p}));S={...S,free:1,prac:1,arch:0,tw:'',on:0,p};hist=[];sel=null;dress();reopen();scrollTo({top:0})};
 $('shapeS').innerHTML=LAY.map((l,i)=>`<option value="${i}">${l.n}</option>`).join('');
 // Moves everything into another house shape, keeping floors and spacing roughly as they were
 $('shapeS').onchange=e=>{const from=L,to=LAY[+e.target.value],n=from.rooms.length-1,m=to.rooms.length-1,old=S.p.map(p=>({...p,r:from.find(p.x,p.y)}));S.lay=+e.target.value;L=to;S.p=[];
@@ -603,7 +621,7 @@ $('themes').innerHTML=Y.list.map((t,i)=>`<button data-t="${i}">${t.name}</button
 $('themes').onclick=e=>{const b=e.target.closest('button');if(!b)return;build(+b.dataset.t,1,today(),TW.find(t=>t.id===$('tryT').value),+$('tryH').value)};
 $('tryH').innerHTML=LAY.map((l,i)=>`<option value="${i}">${l.n}</option>`).join('');
 $('tryT').innerHTML='<option value="">No twist</option>'+TW.map(t=>`<option value="${t.id}">${t.n}</option>`).join('');
-function show(v){for(const i of['home','shelfs','app'])$(i).hidden=i!==v;if(v!=='app'){clearInterval(timer);clearInterval(loop)}}
+function show(v){for(const i of['home','shelfs','app','wait'])$(i).hidden=i!==v;if(v!=='app'){clearInterval(timer);clearInterval(loop)}}
 // The house from the street, for the start screen and archive
 // Weather for the start screen. Two copies, one a full loop above the other, so it falls without a jump
 function drift(t,f){const n=t.weather==='rain'?170:t.weather==='snow'?150:['leaves','bubbles'].includes(t.weather)?60:90,H=535,pt=Array.from({length:n},(_,i)=>[(i*.75488%1)*2100-750,(i*.56984%1)*H-300,i]),two=(dx,g)=>pt.map(g).join('')+`<g transform="translate(${dx} ${-H})">${pt.map(g).join('')}</g>`;
@@ -630,7 +648,7 @@ ${R(-900,-600,2200,900,plain(t.sky[0]))}${R(-900,0,2200,300,`url(#${id}s)`)}${mo
 ${[cot,lof,tow,bur,afr][lay]()}${P('M184 257H216L232 300H168Z',plain(blend(t.shine,t.ground)))}${E(200,262,46,5,t.shine)}${tufts(t,big?[-420,-300,-190,-90,-10,60,132,262,372,460,570,690]:[40,96,150,262,366],268,.55)}
 <g transform="translate(312 268) scale(.66)">${Y.creature(t.who,false,id+'c')}</g></svg>`}
 let shown=12;
-function home(quiet){quiet=quiet===1;if(!quiet||!document.querySelector('dialog[open]'))recap();const d=today();$('last').disabled=!days[d-1];$('last').title=days[d-1]?'':'You didn’t build yesterday’s house';const t=Y.list[themeOf(d)],h=days[d],n=stats(),going=S.day===d&&!S.prac&&!S.arch&&!S.done&&S.p.length;show('home');dayAgain();boardUI();
+function home(quiet){TG?.leave();quiet=quiet===1;if(!/^#together=/.test(location.hash)&&(!quiet||!document.querySelector('dialog[open]')))recap();const d=today();$('last').disabled=!days[d-1];$('last').title=days[d-1]?'':'You didn’t build yesterday’s house';const t=Y.list[themeOf(d)],h=days[d],n=stats(),going=S.day===d&&!S.prac&&!S.arch&&!S.done&&S.p.length;show('home');dayAgain();boardUI();
 document.title=NAME;$('brand').textContent=NAME;$('hero').innerHTML=mini(t,'hm',1,layOf(d));const e=document.documentElement.style;e.setProperty('--ground',t.id==='grandma'?'#3d5680':t.ground);e.setProperty('--bg',t.sky[0]);
 $('play').textContent=h?'See today’s house':going?`Keep building ${t.name}`:`Play today’s ${t.name}`;
 $('line').textContent=`Day ${d+1} · ${LAY[layOf(d)].n}`+(h?` · you scored ${+h.t}`:'')+(n?` · ${n} day streak${streak().used===d-1?', saved yesterday':''}`:'');$('ask').innerHTML=wants(t);twistLine($('todayT'),h?null:twistOf(d),'Today’s twist: ');ticker();if(!quiet)scrollTo({top:0})}
@@ -650,7 +668,7 @@ const n=document.querySelector('#note .next');if(n)n.textContent=span(t)}
 let dayAt=today(),party=0,cheered=null;const calmNow=()=>!document.querySelector('dialog[open]')&&($('app').hidden||!S.on);
 function tick(){if(document.hidden||party)return;const d=today(),t=left(),cd=$('cd');
 if(dayAt!==d){if(dayAt!==cheered&&eve(dayAt)&&d===dayAt+1&&t>86385&&calmNow())return cheers();cd.hidden=true;
-if(!$('home').hidden)home(1);else if(!$('shelfs').hidden)archive();else if(S.done&&!S.prac&&!S.arch&&!S.free&&calmNow())home();else return;dayAt=d;return}
+if(!$('home').hidden)home(1);else if(!$('shelfs').hidden)archive();else if($('wait').hidden&&S.done&&!S.prac&&!S.arch&&!S.free&&calmNow())home();else return;dayAt=d;return}
 const last=eve(d)&&t>0&&t<=10&&calmNow();if(last&&cd.textContent!==String(t)){cd.className='';cd.innerHTML=`<b>${t}</b>`;play('ding')}cd.hidden=!last;ticker()}
 function cheers(){party=1;cheered=dayAt;const t=Y.list[themeOf(dayAt)],cd=$('cd'),tall=innerHeight>innerWidth;cd.className='yay';cd.innerHTML=`<svg class="sky" viewBox="${tall?'0 0 200 400':'0 0 400 300'}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${booms(t,tall?[[45,55,26],[150,38,22],[152,96,18],[48,335,24],[150,320,28],[100,372,18]]:[[60,60,42],[335,75,48],[200,38,34],[70,248,34],[320,235,38],[20,150,30],[385,165,30]],'htw')}</svg><svg class="who" viewBox="-60 -180 120 190" aria-hidden="true">${Y.creature(t.who,false,'cdO')}</svg><h2>Happy ${new Date().getFullYear()}!</h2><p>“Happy new yoo-hoo!”</p>`;cd.hidden=false;[0,250,500].forEach(w=>setTimeout(()=>play('ding'),w));
 const end=()=>{clearTimeout(z);cd.onclick=null;cd.hidden=true;party=0;tick()},z=setTimeout(end,7000);cd.onclick=end}
@@ -728,7 +746,7 @@ $('meD').onclick=()=>{account(1);$('meX').focus();$('meA').scrollIntoView({block
 const signedOut=t=>{$('me').close();boardUI();$('ginT').textContent=t};
 $('meO').onclick=()=>{BD.signOut();signedOut('You’re signed out.')};
 $('meR').onclick=async()=>{const b=$('meR');b.disabled=true;try{await BD.rename(today());$('meM').textContent=''}catch(e){console.warn('Scoreboard:',e.message);$('meM').textContent='Couldn’t change your name just now. Try again.'}b.disabled=false;if(!BD.joined())return signedOut('Please sign in again.');$('meN').textContent=BD.name();boardUI()};
-$('meY').onclick=async()=>{const all=['meY','meX','meR','meO'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Waiting for Google…';try{await BD.remove();signedOut('Your account and shared scores are deleted.')}catch(e){console.warn('Scoreboard:',e.message);$('meM').textContent=e.code==='other-account'?'That was a different Google account. Nothing was deleted.':/^auth\/popup|cancelled/.test(e.code||'')?oops(e).replace(' Your score is still saved here.',' Nothing was deleted.'):'Couldn’t delete everything. Try again.'}all.forEach(b=>b.disabled=false)};
+$('meY').onclick=async()=>{const all=['meY','meX','meR','meO'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Waiting for Google…';try{await BD.remove();await window.cozyTogether?.forget().catch(e=>console.warn('Friends:',e.message));signedOut('Your account and shared scores are deleted.')}catch(e){console.warn('Scoreboard:',e.message);$('meM').textContent=e.code==='other-account'?'That was a different Google account. Nothing was deleted.':/^auth\/popup|cancelled/.test(e.code||'')?oops(e).replace(' Your score is still saved here.',' Nothing was deleted.'):'Couldn’t delete everything. Try again.'}all.forEach(b=>b.disabled=false)};
 // Start screen bar, popups and footer
 document.querySelectorAll('.mailto').forEach(e=>e.innerHTML=FEEDBACK?`<a href="mailto:${FEEDBACK}">${FEEDBACK}</a>`:'our contact address is coming soon');
 $('legal').textContent=`© 2026 ${OWNER}`;
@@ -790,4 +808,215 @@ if(!ok)return;$('top').showModal();$('top').scrollTop=0;const run=cmpN;if(!h.lat
 function boot(d){const o=d?.S;if(o?.v===3&&Y.list[o.th]&&(o.prac||o.arch||o.day===today())&&d.view){S=o;show('app');dress();draw();if(S.on)run();if(S.done){lights();report()}}else{if(o?.v===3&&o.day===today())S=o;home()}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,view:!$('app').hidden}));hot?.ready?hot.ready(boot):boot(hot?.data);
 sync();if(BD?.joined()&&!may())askAge(); // accounts from before the age question
+
+// ===== Snugdle Together =====
+// Up to four friends decorate one giant house, live. It shares the regular game's items, drawing, sounds and buttons.
+{
+const TRAY=18,HX=616,HW=388,X0=[0,1020,0,1020],LOW0=[640,640,180,180],OUT=[-62,1682,-112,1732];
+// a: whose colours the wing uses, and which animal lives there
+const CAST=[['bear','You','#f0604a',0],['owl','Toasty Finch','#f3c05a',2],['rabbit','Drowsy Otter','#7fc0b0',1],['penguin','Mellow Badger','#8fc1e6',3]].map(([w,n,c,t])=>({w,n,c,t:Y.list[t]}));let PEOPLE=CAST,rnd=Math.random;
+// The same numbers on every device for the same code
+const dice=code=>{let h=2166136261;for(const c of code)h=Math.imul(h^c.charCodeAt(0),16777619);return()=>{h=h+0x6D2B79F5|0;let x=Math.imul(h^h>>>15,1|h);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296}};
+const pick=a=>a[rnd()*a.length|0],shuffle=a=>{a=[...a];for(let i=a.length;i>1;){const j=rnd()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a},low=i=>D[i].n.toLowerCase();
+let N=4,cid=0;const face=k=>`<svg class="face" style="--c:${PEOPLE[k].c}" viewBox="-60 -176 120 150" aria-hidden="true">${Y.creature(PEOPLE[k].w,false,'fc'+cid++)}</svg>`,allFaces=()=>PEOPLE.map((_,k)=>face(k));let faces=allFaces();
+
+// Extra screen parts, placed inside the regular ones
+$('wish').insertAdjacentHTML('afterend','<div id="mates" hidden></div>');$('stage').insertAdjacentHTML('beforebegin','<nav id="map" aria-label="Rooms" hidden></nav>');
+$('stage').insertAdjacentHTML('beforeend','<div id="net" role="status" hidden><span>Reconnecting…</span></div>');$('stage').insertAdjacentHTML('beforeend',`<div id="emo" hidden><button data-e="heart" aria-label="Send a heart"><svg viewBox="-13 -14 26 26">${PT.heart()}</svg></button><button data-e="wave" aria-label="Wave"><svg viewBox="-12 -12 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M-6 1V-5a1.700 1.700 0 0 1 3.400 0V-7.500a1.700 1.700 0 0 1 3.400 0V-6.500a1.700 1.700 0 0 1 3.400 0V-3a1.700 1.700 0 0 1 3.200 0V3Q7.400 10 .5 10Q-4 10-6 6L-9 1.500Q-9.500-.5-7.700-.5Z"/></svg></button></div>`);
+document.body.insertAdjacentHTML('beforeend',`<dialog id="thelp" class="pop" aria-labelledby="tH"><div class="top"><h2 id="tH">Playing with friends</h2><button data-close>Close</button></div><div class="goal"><b>One giant house, one score</b><span>Everyone decorates at the same time.</span></div><ul class="tips"><li>Place up to 12 of your own 18 items, in any wing or the hall.</li><li>You can only move or remove your own items.</li><li>Each animal wants something from a friend’s items, in its own wing.</li><li>Combos made of two friends’ items score extra.</li><li>The house lights up when everyone is ready, or when time runs out. The clock doesn’t pause.</li></ul><h3>What scores</h3><ul class="pts"><li><b>Combos</b><span>Items that go together</span><i>30</i></li><li><b>Glow</b><span>Lamps and fires in every room</span><i>20</i></li><li><b>Softness</b><span>Beds, rugs and blankets in every room</span><i>20</i></li><li><b>Team combos</b><span>Made with a friend</span><i>20</i></li><li><b>Wishes</b><span>One for each animal</span><i>10</i></li></ul><div class="acts"><button data-close class="go">Got it</button></div></dialog>`);
+$('thelp').onclick=e=>{if(e.target===$('thelp')||e.target.closest('[data-close]'))$('thelp').close()};
+const helpB=document.querySelector('#gb [data-open=help]'),help0=helpB.onclick;helpB.onclick=e=>TG?($('thelp').showModal(),$('thelp').scrollTop=0):help0(e);
+const statB=$('best').parentNode.lastChild,stat0=statB.textContent,tweak0=$('tweak').textContent;
+
+// net: the live house, from open() below. Wings are numbered in seat order. ME is yours
+// An item's o is its owner's wing plus one, or nothing if it's yours
+function mode(net){
+const ME=net.g.indexOf(net.me);N=net.g.length;PEOPLE=net.g.map((seat,k)=>({...CAST[seat],n:k===ME?'You':net.name(seat)}));faces=allFaces();const seatOf=p=>p.o?p.o-1:ME;
+const four=N>2,hallTop=four?-318:142,topOf=s=>N>s+2?-266:194,flat3=fy=>()=>fy-216;
+// Rooms: each wing's upstairs then downstairs, and the hall last
+const rooms=[];for(let k=0;k<N;k++)for(const u of[1,0])rooms.push([X0[k],X0[k]+600,LOW0[k]-u*230,flat3(LOW0[k]-u*230)]);rooms.push([HX,HX+HW,640,()=>200]);
+const HALL=2*N,find=(x,y)=>{if(x>HX-8&&x<HX+HW+8)return HALL;const s=x>=HX+HW/2?1:0,k=y<=200&&s+2<N?s+2:s;return k*2+(y<=LOW0[k]-222?0:1)};
+const wing=r=>r===HALL?N:r>>1,wingOf=p=>wing(room(p));
+const t0=four?-590:-150,box=[-165,t0,1950,715-t0],flights=[[945,640,HX+90,410],[HX+90,410,HX+HW-90,180],[HX+HW-90,180,HX+90,-50]].slice(0,four?3:1);
+const rc=(x,y,w,h)=>`M${x} ${y}H${x+w}V${y+h}H${x}Z`,inner=PEOPLE.slice(0,N).map((_,k)=>rc(X0[k],LOW0[k]-446,600,216)+rc(X0[k],LOW0[k]-216,600,216)).join('')+rc(HX,hallTop,HW,640-hallTop);
+L={id:'together',n:'Giant house',rooms,find,inner,view:box.join(' '),pic:`-165 ${640-1850} 1950 2437`,ch:[HX+HW/2+105,hallTop-212],out:OUT[0],flights};
+let view=ME,pressT=0;const g={trays:[],ready:Array(N).fill(false),wish:[],left:net.length/1000,end:0};
+
+// ---------- the giant house, from the same walls, beams, stairs and roof tiles as the regular ones ----------
+function world(){const c=T.shine,seat=T,wide=o=>`<g>${o}</g><g transform="translate(1400 0)">${o}</g>`,weather=()=>wide(sky());
+const wingArt=k=>{T=PEOPLE[k].t;const x=X0[k],o=R(x,194,600,216,T.up[0])+stripes(x,x+590,194,216)+R(x,396,600,14,'#fbe3cf')+R(x,424,600,216,T.dn[0])+dots(x,x+600,452,4)+R(x,548,600,74,T.dn[1])+R(x,548,600,74,'url(#panel)')+R(x,543,600,7,blend(T.dn[1],'#fbe3cf'),2)+R(x,622,600,18,'#6a2a3b')+R(x,424,600,34,'url(#under)')+R(x,194,600,34,'url(#under)');T=seat;return`<g transform="translate(0 ${LOW0[k]-640})">${o}</g>`};
+const beam=(x,y,w)=>R(x,y,w,14,WL)+R(x,y,w,14,'url(#grain)'),gable=(a,b,y,t)=>{const m=(a+b)/2;return P(`M${m} ${t}L${a} ${y}H${b}Z`,T.roof[0])+P(`M${m} ${t}L${a} ${y}H${b}Z`,'url(#shingle)')+P(`M${m} ${t}L${a} ${y}L${a+7} ${y+11}L${m} ${t+15}L${b-7} ${y+11}L${b} ${y}Z`,T.roof[1])};
+const door=(k,y)=>{const x=k%2?1004:600;return R(x,y-126,16,126,'#e0b890')+R(x-3,y-132,22,8,'#fbe3cf',2)},mate=k=>`<g transform="translate(${OUT[k]} ${k>1?636:643}) scale(${k%2?'-.62':'.62'} .62)"><g class="${k?'':'in'}">${Y.creature(PEOPLE[k].w,true,k?'pb'+k:'pb')}</g></g>`;
+const hallC=blend(T.up[0],'#c98a5e'),win=x=>R(x,-268,76,150,'#fbe3cf',38)+R(x+9,-259,58,132,T.sky[1],29)+R(x+35,-262,6,138,'#fbe3cf')+R(x+6,-196,64,6,'#fbe3cf');
+$('scene').innerHTML=`<defs><linearGradient id="sky" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${t0}" y2="640"><stop stop-color="${T.sky[0]}"/><stop offset="1" stop-color="${T.sky[1]}"/></linearGradient><radialGradient id="gl"><stop stop-color="#ffd58c" stop-opacity=".78"/><stop offset=".35" stop-color="#ffb066" stop-opacity=".36"/><stop offset="1" stop-color="#ff9a55" stop-opacity="0"/></radialGradient><linearGradient id="under" x2="0" y2="1"><stop stop-color="#1a0a14" stop-opacity=".3"/><stop offset="1" stop-color="#1a0a14" stop-opacity="0"/></linearGradient><clipPath id="in"><path d="${inner}"/></clipPath></defs>
+${R(-1500,-1700,4700,2500,'url(#sky)')}${clouds(T,[[40,t0+120,1.5],[690,t0+60,1.3],[1500,t0+150,1.6],[-60,t0+330,1.2],[1750,t0+400,1.3]])}
+${P('M-1500 440Q-240 350 0 470Q120 360 250 460T520 430T760 440Q1000 380 1260 460Q1500 360 1740 450T3200 430V700H-1500Z',T.hill[0])+P('M-1500 540Q-240 500 0 560Q160 480 330 560T760 530Q1000 500 1260 560Q1560 490 1800 545T3200 540V700H-1500Z',T.hill[1])}
+${yard(T,[-560,-440,-330,-235,-140,1770,1860,1950,2060,2170],646,1.05)}${weather()}
+${R(L.ch[0]-22,L.ch[1]+10,44,170,'#8a4038')}${R(L.ch[0]-22,L.ch[1]+16,44,164,'url(#brick)')}${R(L.ch[0]-30,L.ch[1],60,16,'#a9534a',3)}<g id="smk">${[0,1,2].map(i=>`<circle class="smoke" style="animation-delay:${i*1.3}s" cx="${L.ch[0]}" cy="${L.ch[1]-10}" r="${12+i*4}" fill="#e8d8d0"/>`).join('')}</g>
+${P('M-1500 640H3200V2000H-1500Z',T.ground)}${E(120,668,80,7,c)}${E(1310,680,110,8,c)}${tufts(T,[-380,-120,-30,208,470,742,960,1240,1500,1700,1850],676,1)}${tufts(T,[-200,96,560,900,1120,1400,1620],694,1.15)}
+${R(-14,topOf(0),HX,654-topOf(0),'#5c2333')}${R(HX+HW,topOf(1),HX+14,654-topOf(1),'#5c2333')}${R(HX-16,hallTop-14,HW+32,668-hallTop,'#5c2333')}
+<g clip-path="url(#in)">${PEOPLE.slice(0,N).map((_,k)=>wingArt(k)).join('')}${R(HX,hallTop,HW,640-hallTop,hallC)+stripes(HX,HX+HW-10,hallTop,640-hallTop).replace(/fill="[^"]*"/g,'fill="#fbe3cf" fill-opacity=".1"')+(four?win(HX+58)+win(HX+HW-134):'')+R(HX,622,HW,18,'#6a2a3b')+R(HX,hallTop,HW,34,'url(#under)')}${[70,56,44,33,23,14,6].map(w=>P(inner,'none','rgba(26,10,20,.045)',w)).join('')}</g>
+<g clip-path="url(#in)">${flights.map((f,i)=>R(HX,f[3],HW,10,blend(T.dn[0],'#432019'))).join('')}${flights.map(f=>stairs(...f)).join('')}</g>
+<g id="hang"></g>${PEOPLE.slice(0,N).map((_,k)=>door(k,LOW0[k])+door(k,LOW0[k]-230)).join('')}
+${PEOPLE.slice(0,N).map((_,k)=>beam(k%2?1006:-14,LOW0[k]-230,628)+beam(k%2?1006:-14,LOW0[k],628)).join('')}${beam(HX-16,640,HW+32)}
+<g id="things"></g><g id="bear" clip-path="url(#in)"></g><g id="fore"></g>
+<path id="shade" d="${inner}" fill="#14303a" opacity=".34" pointer-events="none"/><g id="glows" clip-path="url(#in)" pointer-events="none"></g>
+${[0,1].map(s=>gable(s?972:-48,s?1668:648,topOf(s)+4,topOf(s)-176)).join('')}${gable(HX-52,HX+HW+52,hallTop-2,hallTop-246)}${C(HX+HW/2,hallTop-92,36,'#fbe3cf')+C(HX+HW/2,hallTop-92,27,'#ffd58c')+R(HX+HW/2-3,hallTop-119,6,54,'#fbe3cf')+R(HX+HW/2-27,hallTop-95,54,6,'#fbe3cf')}
+<g id="peek">${[3,2,1,0].filter(k=>k<N).map(mate).join('')}</g><g id="fx"></g>`;look()}
+const phone=()=>innerWidth<900;
+function look(){const em=$('emo'),to=phone()?$('tools'):$('stage');if(em.parentNode!==to)phone()?to.insertBefore(em,$('go')):to.append(em);const v=phone()&&!S.done?view:null;$('scene').setAttribute('viewBox',v===null?L.view:v===N?`${HX-146} 166 680 524`:`${X0[v]-40} ${LOW0[v]-474} 680 524`);for(const b of $('map').children)b.classList.toggle('here',+b.dataset.v===view)}
+function beside(d){const v=view===N?(d>0?1:0):(view%2===0)===(d>0)?N:view;if(v===view)return;view=v;look()}
+
+// ---------- score ----------
+const granted=k=>{const p=get(g.wish[k].i);return!!p&&wingOf(p)===k};
+const only=(os,f)=>{const all=S.p;S.p=all.filter(p=>os.includes(seatOf(p)));try{return f()}finally{S.p=all}};
+// Whose items make a combo. Empty when one friend's items are enough on their own
+const makers=c=>{const ks=[...Array(N).keys()];if(ks.some(k=>only([k],()=>!!c[3]())))return null;for(const a of ks)for(const b of ks)if(a<b&&only([a,b],()=>!!c[3]()))return[a,b];return ks};
+const made=()=>COM.filter(c=>c[3]()).map(c=>({c,who:makers(c)}));
+function score(){const n=rooms.length,fill=k=>20*rooms.reduce((t,_,r)=>t+Math.min(1,S.p.reduce((s,p)=>s+(room(p)===r?D[p.i][k]||0:0),0)/8),0)/n,m=made(),team=m.filter(x=>x.who).length,o={g:fill('g'),s:fill('s'),c:30*Math.min(1,m.reduce((t,x)=>t+x.c[1],0)/(24*N)),tm:20*Math.min(1,team/(2*N)),h:10*g.wish.filter((_,k)=>granted(k)).length/N,m:judge().m,made:m};o.t=Math.max(0,Math.round(o.g+o.s+o.c+o.tm+o.h-o.m));return o}
+
+// ---------- dealing ----------
+function deal(){const seat=Y.list[0],pool=Object.keys(D).filter(i=>!D[i].bad&&(seat.items.includes(i)||!EXTRA.has(i))),kinds=[i=>SEAT.includes(i),i=>LIGHT.includes(i),i=>D[i].k==='rug',i=>D[i].k==='floor',i=>D[i].k==='wall',i=>D[i].k==='ceil',()=>1],left=new Set(shuffle(pool)),out=Array.from({length:N},()=>[]);
+// One kind at a time, so every tray gets a fair share of seats, lights and so on
+const by=kinds.map(f=>[...left].filter(i=>f(i)&&left.delete(i))),need=N*TRAY,total=by.flat().length;let k=0;
+for(const b of by)for(const i of b.slice(0,Math.round(b.length*need/total))){out[out.reduce((a,t,j)=>t.length<out[a].length?j:a,k%N)].push(i);k++}
+const rest=shuffle(by.flat().filter(i=>!out.flat().includes(i)));for(const t of out){while(t.length<TRAY&&rest.length)t.push(rest.pop());t.length=Math.min(t.length,TRAY)}return out}
+
+// ---------- friends on screen ----------
+function pill(k,t,x,y){const w=t.length*12.5+36,e=document.createElementNS('http://www.w3.org/2000/svg','g');e.setAttribute('class','tag');e.innerHTML=`<g transform="translate(${lim(x,box[0]+w/2,box[0]+box[2]-w/2)} ${y})"><rect x="${-w/2}" y="-38" width="${w}" height="38" rx="19" fill="#f9e4d4" stroke="${PEOPLE[k].c}" stroke-width="4"/><text y="-11" text-anchor="middle" font-family="Nunito" font-size="23" font-weight="800" fill="#3a1624">${t}</text></g>`;$('fx').append(e);setTimeout(()=>e.remove(),2600)}
+const tag=p=>pill(seatOf(p),PEOPLE[seatOf(p)].n,p.x,D[p.i].k==='ceil'?p.y+D[p.i].h+46:p.y-D[p.i].h-6);
+function hello(k,e){if(S.done)return;const x=phone()?X0[k]+300:OUT[k],y=phone()?LOW0[k]-70:525;if(e==='heart')fx('heart',x,y,4);else{anim($(k?'pb'+k:'pb'),'wave',1500);if(phone())pill(k,k===ME?'You wave':`${PEOPLE[k].n} waves`,x,y)}play(e==='heart'?'ding':'huh');if(k!==ME)buzz(k)}
+function buzz(v){const b=[...$('map').children].find(b=>+b.dataset.v===v);if(b){b.classList.add('buzz');setTimeout(()=>b.classList.remove('buzz'),1200)}}
+const chip=(who,i,t,on)=>{const d=D[i],w=d.w+8,h=d.h+8;return`<b>${who}</b><span class="w${on?' on':''}"><svg viewBox="${-w/2} ${d.k==='ceil'?-4:4-h} ${w} ${h}" aria-hidden="true">${d.d}</svg>${t}${on?'<i>✓</i>':''}</span>`};
+
+const me={g,score,made,granted,world,tag,get view(){return view},name:o=>PEOPLE[o-1].n,tray:()=>g.trays[ME],inside:q=>q.x>-34&&q.x<1654&&q.y<684&&q.y>(find(q.x,q.y)===HALL?hallTop:topOf(q.x>800?1:0))-50,
+here:r=>wing(r)===(phone()?view:ME),
+floor(r,d){if(r===HALL)return-1;if(d<0)return r%2?r-1:(r>>1)+2<N?r+5:-1;return r%2?(r>>1)>1?r-5:-1:r+1},
+door(p,d){const r=room(p),[a,b]=rooms[r],h=D[p.i].w/2;if(p.x-h>=a&&p.x+h<=b)return;if(r===HALL){const k=d>0?1:0;p.x=d>0?1020+h:600-h;return k*2+1}if((r>>1)%2===0===(d>0)){p.x=d>0?HX+h:HX+HW-h;return HALL}},
+rope:p=>D[p.i].k==='ceil'&&drag?.i!==p.i&&room(p)===HALL?R(-1.5,hallTop-200,3,202,'#3a1624'):'',
+combo(c){const w=makers(c);return w?`Combo: ${c[0]}, ${w.map(k=>PEOPLE[k].n).join(' + ')}`:`Combo: ${c[0]}`},
+wants(){later();const to=g.wish.findIndex(w=>w.from===ME),a=g.wish[ME],gone=g.away?.filter(Boolean).length||0,n=g.ready.filter(Boolean).length-gone;
+$('mates').innerHTML=PEOPLE.slice(0,N).map((t,k)=>k===ME?'':`<span class="w${g.away?.[k]?' away':g.ready[k]?' on':''}">${faces[k]}${t.n}${g.away?.[k]?'<i>Away</i>':g.ready[k]?'<i>Ready</i>':''}</span>`).join('');for(const b of $('map').children)b.classList.toggle('ok',!!g.ready[b.dataset.v]);
+$('best').textContent=`${n}/${N-gone}`;$('go').textContent=g.ready[ME]&&!S.done?`Waiting for ${N-gone-n}`:'Light it up';
+return chip('You want',a.i,`${PEOPLE[a.from].n}’s ${low(a.i)}`,granted(ME))+chip(`${PEOPLE[to].n} wants`,g.wish[to].i,`Your ${low(g.wish[to].i)}`,granted(to))},
+swipe(e){if(!phone()||S.done)return;const x=e.clientX,y=e.clientY,id=e.pointerId,end=u=>{if(u.pointerId!==id)return;removeEventListener('pointerup',end);removeEventListener('pointercancel',end);const dx=u.clientX-x;if(u.type==='pointerup'&&Math.abs(dx)>45&&Math.abs(dx)>Math.abs(u.clientY-y))beside(-dx)};addEventListener('pointerup',end);addEventListener('pointercancel',end)},
+// Hold an item at the edge of the picture to carry it next door
+carry(e){const r=$('stage').getBoundingClientRect(),s=!phone()||!drag?.live||e.clientY<r.top||e.clientY>r.bottom?0:e.clientX<r.left+26?-1:e.clientX>r.right-26?1:0;if(!s){clearTimeout(pressT);pressT=0}else if(!pressT)pressT=setTimeout(()=>{pressT=0;if(drag?.live&&TG===me)beside(s)},450)},
+moved(p){if(g.ready[ME]){g.ready[ME]=false;draw()}buzz(wingOf(p))},
+clear(){S.p=S.p.filter(p=>p.o);S.p.filter(p=>p.on&&!get(p.on)).forEach(p=>settle(p))},
+// Puts your items back as they were. Anything friends added since then stays
+undo(was){const now=S.p.filter(p=>p.o),had=new Set(was.map(p=>p.i));S.p=[...was.map(p=>p.o?now.find(q=>q.i===p.i):p).filter(Boolean),...now.filter(p=>!had.has(p.i))];rebuild();S.p.filter(p=>p.o&&!had.has(p.i)&&D[p.i].k==='small').forEach(p=>settle(p));if(!get(sel))sel=null},
+ready(){g.ready[ME]=!g.ready[ME];flush();net.ready(g.ready[ME]).catch(e=>console.warn('Ready:',e.message));if(g.ready[ME]){talk(g.ready.every(Boolean)?'Everyone’s ready!':'All set. Waiting for the others.')}draw()},
+look,go(v){view=v;look()},hi(e){if(Date.now()-hiAt<1200)return;hiAt=Date.now();hello(ME,e);net.hi(e).catch(()=>{})},again(){net.again()},back(set){const m=Math.min(0,...S.p.map(p=>p.z??0)),mine=set.filter(p=>!p.o);mine.forEach((p,j)=>p.z=m-mine.length+j)},update,
+leave(quiet){clearTimeout(ft);dead=true;$('net').hidden=true;if(!quiet)net.left(g.over);clearInterval(timer);clearInterval(loop);TG=null;L=LAY[0];S=mineS;hist=[];sel=drag=null;COM=[];got=null;$('app').classList.remove('done','tgo');$('scene').classList.remove('lit','tg');for(const i of['mates','map','emo'])$(i).hidden=true;statB.textContent=stat0;$('tweak').textContent=tweak0;$('tweak').classList.remove('go');$('go').textContent='Light it up';$('ideal').hidden=false;$('glows').innerHTML='';if($('bear'))$('bear').innerHTML=''},
+
+// ---------- light it up ----------
+finish(){if(drag){const p=get(drag.i);if(p&&drag.live)place(p);bin(0);drag=null}clearInterval(timer);S.on=0;S.done=1;sel=null;S.left=Math.max(0,Math.ceil(g.left));draw();look();document.querySelectorAll('dialog[open]').forEach(d=>d.close());scrollTo({top:0});
+const s=score(),G=S.p.filter(p=>D[p.i].l!==undefined),nth={},wait=p=>{const w=wingOf(p);return .25+w*.7+(nth[w]=(nth[w]??-1)+1)*.16};
+$('glows').innerHTML=G.map(p=>{const w=wait(p);setTimeout(()=>TG===me&&play('click'),w*1000);return`<circle class="glow" style="transition-delay:${w}s" cx="${p.x}" cy="${p.y-D[p.i].l}" r="${70+D[p.i].g*19}" fill="url(#gl)"/>`}).join('');
+let css='',ms=0,pets='';for(let k=0;k<N;k++){const seats=S.p.filter(p=>wingOf(p)===k&&SEAT.includes(p.i)),c=seats.find(p=>p.i!=='bed')||seats[0],b=c?{x:c.x,y:c.y-({rocker:36,hammock:22,toadstool:52,armchair:32,sofa:32,bench:42,bed:44,beanbag:26,papasan:34,tent:8}[c.i])}:{x:X0[k]+300,y:LOW0[k]},fl=rooms[room(c||b)][2];
+// In from outside, up the hall stairs if needed, then across to a seat
+const pts=[[k%2?1660:-40,640,0]];for(const[x0,y0,x1,y1]of flights.slice(0,Math.round((640-fl)/230))){const px=pts.at(-1)[0];pts.push([x0,y0,Math.abs(x0-px)/620],[x1,y1,1])}pts.push([b.x,fl,Math.max(.15,Math.abs(b.x-pts.at(-1)[0])/620)],[b.x,b.y-24,.22],[b.x,b.y,.22]);
+const T0=pts.reduce((t,p)=>t+p[2],0);let t=0;ms=Math.max(ms,T0*1000);css+=`@keyframes climb${k}{${pts.map(p=>`${((t+=p[2])/T0*100).toFixed(2)}%{transform:translate(${(p[0]-b.x).toFixed(1)}px,${(p[1]-b.y).toFixed(1)}px)}`).join('')}}`;
+pets+=`<g ${k?'':'data-x="'+b.x+'" data-y="'+b.y+'"'} transform="translate(${b.x} ${b.y})"><g class="walk" style="--wn:climb${k};--wt:${T0.toFixed(2)}s;--wc:${Math.round((T0-.44)/.24)}"><g class="wad">${Y.creature(PEOPLE[k].w,false,k?'b'+k:'b')}</g></g></g>`;
+if(c){const o=order();o.slice(o.indexOf(c)+1).forEach(p=>{const f=D[p.i].k==='floor'?p:get(p.on);if(f&&f!==c&&D[f.i].k==='floor'&&room(f)===room(c)&&Math.abs(f.x-c.x)<(D[f.i].w+70)/2)$('fore').append($('p-'+p.i))})}}
+$('bear').innerHTML=`<style>${css}</style>`+pets;document.querySelectorAll('.smoke').forEach(x=>x.classList.toggle('on',FIRE.some(get)));
+void $('scene').getBoundingClientRect();requestAnimationFrame(()=>{$('scene').classList.add('lit');$('shade').setAttribute('opacity',Math.max(0,.5-s.g*.025))});
+setTimeout(()=>{if(TG!==me)return;for(let k=0;k<N;k++)$(k?'b'+k:'b')?.classList.add(s.t<30?'shiver':get('gramophone')?'bop':'calm');const m=$('bear').querySelector('[data-x]');fx(s.t<30?'drop':'heart',+m.dataset.x,+m.dataset.y-125,3);play(s.t<30?'huh':'yum');evening()},1000+ms);
+setTimeout(()=>TG===me&&report2(s),1800+ms)}};
+
+// ---------- live house ----------
+// Sends your changes a moment after they settle, never while dragging. Everyone else's arrive through update()
+let ft=0,dead=false,ending=false,raw=null,first=true,sent={},pend=Promise.resolve(),hiAt=0,seen={},asked=false;const slots={},r2=v=>Math.round(v*100)/100;
+const later=()=>{if(!S.done){clearTimeout(ft);ft=setTimeout(flush,250)}};
+const cmp=(a,b)=>(a.z??1e9)-(b.z??1e9)||seatOf(a)-seatOf(b)||(a.i<b.i?-1:1);
+function flush(){clearTimeout(ft);if(dead||first||drag?.live)return;const mine=own(),out={},used=new Set();let top=Math.max(0,...S.p.map(p=>p.z??0)),n=0;
+for(const p of mine){p.z??=++top;if(slots[p.i]!==undefined)used.add(slots[p.i])}
+for(const p of mine){if(slots[p.i]===undefined){let k=0;while(used.has(k))k++;slots[p.i]=k;used.add(k)}
+const q=p.on&&get(p.on);p.x=r2(p.x);p.y=r2(p.y);if(q)p.q=r2(p.x-q.x);const v={i:p.i,f:p.f?1:0,z:p.z,x:p.x,y:p.y,...(q?{o:p.on,q:p.q}:{})},key=JSON.stringify(q?[v.i,v.f,v.z,v.o,v.q]:[v.i,v.f,v.z,v.x,v.y]),k=slots[p.i];if(sent[k]!==key){sent[k]=key;out[k]=v;n++}}
+for(const i in slots)if(!mine.some(p=>p.i===i)){const k=slots[i];delete slots[i];if(!used.has(k)&&sent[k]){out[k]=null;n++}if(!used.has(k))delete sent[k]}
+if(!n)return;const un=g.mineReady;if(un)g.ready[ME]=false;
+const job=net.send(out,un).catch(e=>{console.warn('Item:',e.message);if(!dead&&!ending){adopt();draw()}});pend=Promise.all([pend,job])}
+// Items as saved, for one wing. Anything that isn't from that friend's own tray is ignored
+const saved=k=>{const got=new Set(),s=raw?.[net.g[k]],l=[];for(let n=0;n<MAX;n++){const v=s?.[n];if(!v||got.has(v.i)||!g.trays[k].includes(v.i))continue;got.add(v.i);l.push({i:v.i,x:v.x,y:v.y,f:v.f,z:v.z,on:v.o||'',q:v.q||0,n,...(k===ME?{}:{o:k+1})})}return l};
+// Puts everyone's items together the same way on every device. Small things follow what they sit on
+function rebuild(mine){if(!mine){mine=own();for(const p of mine){const q=p.on&&get(p.on);if(q)p.q=r2(p.x-q.x)}}S.p=[...mine,...g.trays.flatMap((_,k)=>k===ME?[]:saved(k))].sort(cmp);const lost=[];
+for(const p of S.p){if(!p.on||drag?.live&&drag.i===p.i)continue;const q=get(p.on);if(q&&D[q.i].top){p.x=q.x+p.q;p.y=q.y-D[q.i].top}else lost.push(p)}for(const p of lost){p.on='';settle(p)}if(!get(sel))sel=null}
+// Your own items as the server has them: when you come back, when a change is refused, and for the final score
+function adopt(){const mine=saved(ME);for(const i in slots)delete slots[i];sent={};for(const p of mine){slots[p.i]=p.n;sent[p.n]=JSON.stringify(p.on?[p.i,p.f,p.z,p.on,p.q]:[p.i,p.f,p.z,p.x,p.y])}rebuild(mine)}
+function update(s){if(dead)return;$('net').hidden=s.up||g.over;if(s.next&&s.next!==g.next){g.next=s.next;if(g.over){$('tweak').textContent='Join again';$('note').textContent='A friend wants to play again. Tap Join again to go with them.'}}if(g.over||S.done&&!ending)return;
+if(s.start)g.end=s.start+net.length;const seat=k=>s.seats[net.g[k]],was=new Map(S.p.filter(p=>p.o).map(p=>[p.i,p.x+','+p.y+','+p.on+','+room(p)])),key=JSON.stringify(s.items);
+g.away=net.g.map((_,k)=>k!==ME&&!seat(k)?.on);g.mineReady=seat(ME)?.r===true;g.ready=net.g.map((_,k)=>g.away[k]||(k===ME?g.mineReady:seat(k).r===true));
+if(key!==g.key){g.key=key;raw=s.items;if(first)adopt();else if(!ending)rebuild()}
+net.g.forEach((n,k)=>{const v=s.hi?.[n];if(k===ME||!v||seen[k]===v.t)return;seen[k]=v.t;if(!first)hello(k,v.e)});
+const news=first?[]:S.p.filter(p=>p.o&&was.get(p.i)!==p.x+','+p.y+','+p.on+','+room(p));first=false;
+if(s.state==='finished'){draw();return close(0)}
+if(!ending)draw();news.filter(p=>!p.on||!news.some(q=>q.i===p.on)).slice(0,3).forEach(p=>{react(p.i,0);tag(p);buzz(wingOf(p))});
+if(g.ready.every(Boolean)&&!asked&&s.up){asked=true;pend.then(()=>net.end()).catch(e=>{asked=false;console.warn('End:',e.message)})}if(!g.ready.every(Boolean))asked=false}
+// No more changes. Waits for the last ones to arrive, then everyone scores the same saved items
+async function close(wait){if(ending)return;ending=true;if(drag){const p=get(drag.i);if(p&&drag.live)place(p);bin(0);drag=null}if(wait)flush();clearTimeout(ft);S.done=1;sel=null;draw();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+if(wait){talk('Time’s up!');await new Promise(r=>setTimeout(r,wait))}await Promise.race([pend,new Promise(r=>setTimeout(r,2000))]);if(dead)return;adopt();me.finish()}
+
+function report2(s){const n=s.made.length,t=s.t,team=s.made.filter(x=>x.who);countUp(t);s.made.slice(0,12).forEach((_,i)=>setTimeout(()=>TG===me&&play('ding'),700+i*160));
+$('rank').textContent=t>=90?'Unreasonably cozy':t>=72?'Blanket-level cozy':t>=50?'Pretty snug':t>=30?'A bit drafty':'Colder than the rain';$('vs').hidden=true;
+quote=T.say[granted(0)?0:3];$('say').textContent=`${T.label} says: “${quote}”`;
+$('bars').innerHTML=[['Glow',s.g,20],['Softness',s.s,20],['Team combos',s.tm,20],['Wishes',s.h,10],['Combos',s.c,30]].map(([a,v,m])=>`<div class="bar"><span>${a}</span><i><b style="width:${v/m*100}%"></b></i><span>${Math.round(v)}/${m}</span></div>`).join('')+(s.m?`<div class="bar"><span>Clutter</span><span>Furniture overlaps</span><span>−${s.m}</span></div>`:'');
+$('ch').textContent=`${n} of ${COM.length} combos`;const row=({c,who},i)=>`<li style="animation-delay:${.7+i*.16}s"><b>${c[0]}</b><span>${who?who.map(k=>PEOPLE[k].n).join(' + '):'+'+c[1]}</span></li>`,all=[...team,...s.made.filter(x=>!x.who)];
+$('combos').innerHTML=all.map(row).join('')||'<li class="no"><span>None this time. Try putting things that go together close by.</span></li>';
+$('lall').innerHTML=all.map(row).join('')+COM.filter(c=>!all.some(x=>x.c===c)).map(c=>`<li class="no"><span>${c[2]}</span></li>`).join('');$('lp').textContent=`You found ${n} of ${COM.length} together. The rest are hints.`;
+$('note').textContent=`Friends’ house. It doesn’t count toward your daily result, streak or curve.`;
+g.over=true;$('ideal').hidden=true;$('tweak').textContent=g.next?'Join again':'Play again';last={t,n,day:'together',rank:$('rank').textContent};$('app').classList.add('done');$('side').scrollTop=$('more').scrollTop=0}
+
+rnd=dice(net.code);g.trays=deal();
+// Each animal wants something that's in another friend's tray
+g.wish=g.trays.map((_,k)=>{const from=(k+1)%N;return{from,i:pick(g.trays[from].filter(i=>D[i].k!=='ceil'))}});
+rnd=Math.random;let mineS=S; // your own house, put back when you leave
+me.start=()=>{TG=me;mineS=S;const sec=g.left;g.end=net.start+net.length;S=fresh(0,-9,1);S.on=1;S.left=sec;hist=[];sel=drag=null;got=null;T=Y.list[0];COM=doable(g.trays.flat(),[...COMMON,...T.combos]);D.window.d=winArt();
+$('app').classList.remove('done');$('scene').classList.remove('lit');$('scene').classList.add('tg');$('app').classList.add('tgo');show('app');$('poolN').textContent=`${TRAY} only you have`;$('name').textContent=T.name;$('cap').textContent='up to '+MAX;$('capX').textContent=' each';$('twist').hidden=true;$('shape').hidden=true;for(const i of['mates','map','emo'])$(i).hidden=false;statB.textContent='ready';
+const cell=v=>v===N?`<button data-v="${v}" style="grid-area:1/2/${four?3:2}/3">Hall</button>`:`<button data-v="${v}" aria-label="${v===ME?'Your':PEOPLE[v].n+'’s'} wing" style="grid-area:${four&&v<2?2:1}/${v%2?3:1}">${faces[v]}</button>`;$('map').innerHTML=[2,3,N,0,1].filter((v,i,a)=>v<=N&&a.indexOf(v)===i).map(cell).join('');
+document.documentElement.style.setProperty('--bg',mix(T.sky[0]));world();tray();$('day').textContent=`Together · ${N} players.`;dayAgain();draw();got=[];fitApp();scrollTo({top:0});
+timer=setInterval(()=>{if(TG!==me)return;g.left=(g.end-net.now())/1000;const l=Math.max(0,Math.ceil(g.left));if(l!==S.left){S.left=l;clock();if(l===60)talk(T.wait[0]);if(l===20)talk(T.wait[1],4000);$('peek').classList.toggle('cold',l<=10);if(l<=10&&l>0)play('tick')}if(g.left<=0&&!ending)close(net.grace+800)},250)};
+return me}
+
+addEventListener('pointermove',e=>TG?.carry(e));addEventListener('resize',()=>TG?.look());
+$('map').onclick=e=>{const b=e.target.closest('button');if(b&&TG)TG.go(+b.dataset.v)};
+$('emo').onclick=e=>{const b=e.target.closest('button');if(b&&TG)TG.hi(b.dataset.e)};
+
+if(!$('all').hidden)window.trial={get TG(){return TG},get S(){return S},get L(){return L},room,own,picture,still};
+
+// ---------- invite and waiting room, using rooms.js. Nobody signs up ----------
+if(!window.cozyRooms||!window.cozyBoard)$('mates0').hidden=true;else{
+const RM=window.cozyRooms,NAMES=window.cozyBoard.words,LOOK=[['bear','#f0604a'],['owl','#f3c05a'],['rabbit','#7fc0b0'],['penguin','#8fc1e6']];let code='',busy=false,run=0;
+const seatFace=n=>`<svg class="face" style="--c:${LOOK[n][1]}" viewBox="-60 -176 120 150" aria-hidden="true">${Y.creature(LOOK[n][0],false,'sf'+n)}</svg>`,called=s=>NAMES[0][s.a]+' '+NAMES[1][s.b];
+const name=(()=>{let v;try{v=JSON.parse(sessionStorage.getItem('together-name'))}catch{}v||={a:Math.random()*32|0,b:Math.random()*32|0};try{sessionStorage.setItem('together-name',JSON.stringify(v))}catch{}return v})();
+const keepCode=c=>{code=c;history.replaceState(null,'',c?RM.link(c):location.pathname+location.search);try{c?sessionStorage.setItem('together',c):sessionStorage.removeItem('together')}catch{}$('mates0').textContent='Play with friends'};
+$('wait').innerHTML='<div class="top"><button class="home" aria-label="Back to the start screen">←</button><h1 id="wH"></h1></div><p id="wT" role="status"></p><div id="seats"></div><div class="acts" id="wA"></div>';
+document.querySelector('#wait .home').onclick=()=>{run++;busy=false;const c=code;keepCode('');home();if(c)RM.leave(c)};
+const button=(t,f,go)=>{const b=document.createElement('button');b.textContent=t;b.className=go?'go':'';b.onclick=()=>f(b);return b};
+function card(h,t,buttons=[],seats=''){if($('wait').hidden){show('wait');dayAgain();document.documentElement.style.setProperty('--bg','#17363d');scrollTo({top:0})}if($('wH').textContent!==h)$('wH').textContent=h;if($('wT').textContent!==t)$('wT').textContent=t;$('seats').hidden=!seats;$('seats').innerHTML=seats;$('wA').replaceChildren(...buttons)}
+const OOPS={missing:['Link not found','This house isn’t there any more. Ask your friend for a new link.'],full:['This house is full','Four friends are already in it.'],closed:['You can’t join this house','It has already started, or you were removed from it.'],finished:['This house is finished','Ask your friend to start a new one.'],version:['Please refresh','You and your friend have different versions of the game. Refresh this page and try again.'],
+removed:['You were removed','The friend who made this house removed you from it.'],gone:['This house is closed','The friend who made it has left.'],elsewhere:['Playing in another window','You opened this house somewhere else, so this window has stopped.'],offline:['Couldn’t connect','Check your connection and try again. It may also be too busy right now.']};
+function oopsy(code2,again){TG?.leave(1);const[h,t]=OOPS[code2]||OOPS.offline,retry=!OOPS[code2]||code2==='offline'||code2==='elsewhere';if(!retry)keepCode('');card(h,t,[...(retry&&again?[button(code2==='elsewhere'?'Play here instead':'Try again',again,1)]:[]),button('Make a new house',make,!retry)])}
+async function go(text,f,again){if(busy)return;busy=true;const n=++run;card('One moment',text);try{await f(n)}catch(e){console.warn('Together:',e.code||'',e.message);RM.rest();if(n===run)oopsy(e.code,again)}if(n===run)busy=false}
+const make=()=>go('Making your house…',async n=>{const c=await RM.create(name);if(n!==run)return RM.rest();keepCode(c);RM.follow(c,s=>room(c,s))},make);
+const enterHouse=c=>go('Finding your seat…',async n=>{await RM.join(c,name);if(n!==run)return RM.rest();keepCode(c);RM.follow(c,s=>room(c,s))},()=>enterHouse(c));
+async function copy(b,c){try{await navigator.clipboard.writeText(RM.link(c));b.textContent='Copied'}catch{prompt('Copy this link',RM.link(c));return}setTimeout(()=>b.textContent='Copy link',1800)}
+// Into the house, for the start and for coming back to one already going
+function open(c,s){const run2=mode({code:c,me:String(s.me),g:[...s.g],start:s.start,length:RM.PLAY,grace:RM.GRACE,now:RM.now,name:n=>s.seats[n]?called(s.seats[n]):'Friend',
+send:(items,un)=>RM.send(c,s.me,items,un),ready:v=>RM.ready(c,s.me,v),end:()=>RM.end(c),hi:e=>RM.hi(c,s.me,e),
+// Leaving in the middle keeps your seat, and the button on the start screen takes you back
+left:over=>{const x=code;if(over)keepCode('');else{code='';$('mates0').textContent='Back to your house'}if(x)RM.leave(x)},again:()=>again(c)});run2.start();run2.update(s)}
+const again=c=>{go('Getting a new house ready…',async n=>{code='';TG?.leave(1);let to=await RM.after(c);if(!to)try{to=await RM.create(name,0,c)}catch(e){to=await RM.after(c)||await RM.create(name)}await RM.leave(c);if(n!==run)return RM.rest();await RM.join(to,name);keepCode(to);RM.follow(to,s=>room(to,s))},make)};
+let last='';function room(c,s){if(c!==code)return;if(TG){if(s.state==='gone'&&TG.g.over)return;if(s.seats)return TG.update(s)}if(s.state==='started')return open(c,s);if(OOPS[s.state])return oopsy(s.state,()=>enterHouse(c));const here=s.seats.filter(x=>x?.on).length;
+const key=JSON.stringify(s);if(key===last&&!$('seats').hidden)return;last=key;
+const rows=s.seats.map((x,n)=>x?`<div class="${x.on?'':'away'}">${seatFace(n)}<span><b>${n===s.me?'You':called(x)}</b>${x.on?n===s.me?called(x):n?'Here':'Made this house':'Away, seat kept'}</span>${s.maker&&n&&s.state==='open'?`<button data-out="${n}" aria-label="Remove ${called(x)}">Remove</button>`:''}</div>`:s.state==='open'?'<div class="open">Free seat</div>':'').join('');
+const b=button(here<2?'Waiting for friends':`Start with ${here}`,async b=>{b.disabled=true;try{await RM.start(c)}catch(e){console.warn('Start:',e.message);last='';$('wT').textContent='Couldn’t start just now. Try again.';b.disabled=false}},1);b.disabled=here<2||!s.up;
+const maker=s.seats[0];card('Waiting room',!s.up?'Reconnecting…':s.host?'Send the link to up to three friends. Start when everyone’s here.':`Waiting for ${called(s.seats.find(x=>x?.on)||maker)} to start.`,[button('Copy link',b=>copy(b,c)),...(s.host?[b]:[])],rows)}
+$('seats').onclick=async e=>{const b=e.target.closest('[data-out]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Yes, remove';return}b.disabled=true;try{await RM.remove(code,+b.dataset.out)}catch(e){console.warn('Remove:',e.message);last='';b.disabled=false;b.textContent='Try again'}};
+function invite(c){card('Decorate a house together','A friend has invited you to decorate one giant house, live. It takes about ten minutes. There’s nothing to sign up for, and you get a made-up name.',[button('Join',()=>enterHouse(c),1)])}
+$('mates0').onclick=()=>{const c=RM.inLink();c?enterHouse(c):make()};
+const arrive=()=>{const c=RM.inLink();if(!c||c===code)return;const old=code;code='';if(old)RM.leave(old);let mine='';try{mine=sessionStorage.getItem('together')}catch{}if(mine===c)enterHouse(c);else invite(c)}; // after a refresh, straight back to your seat
+addEventListener('hashchange',arrive);arrive();if(window.trial)trial.rooms=RM;
+window.cozyTogether={forget(){run++;busy=false;keepCode('');if(TG||!$('wait').hidden)home();return RM.forget()}};
+}}
 }</script></body></html>
