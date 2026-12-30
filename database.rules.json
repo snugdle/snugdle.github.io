@@ -15,6 +15,9 @@
     "t": {
      ".validate": "newData.val() === now"
     },
+    "k": {
+     ".validate": "newData.isString() && newData.val().matches(/^[B-DF-HJKMNP-TV-Z2-9]{5}$/) && newData.parent().parent().parent().child('codes').child(newData.val()).child('h').val() === $code"
+    },
     "start": {
      ".write": "auth != null && root.child('houses').child($code).child('who').child(auth.uid).exists() && !data.exists() && newData.exists() && (root.child('houses').child($code).child('seats/0/u').val() === auth.uid || !root.child('houses').child($code).child('seats/0/on').isString()) && ((root.child('houses').child($code).child('seats/0/on').isString() && (root.child('houses').child($code).child('seats/1/on').isString() || root.child('houses').child($code).child('seats/2/on').isString() || root.child('houses').child($code).child('seats/3/on').isString())) || (root.child('houses').child($code).child('seats/1/on').isString() && (root.child('houses').child($code).child('seats/2/on').isString() || root.child('houses').child($code).child('seats/3/on').isString())) || (root.child('houses').child($code).child('seats/2/on').isString() && root.child('houses').child($code).child('seats/3/on').isString()))",
      ".validate": "root.child('houses').child($code).exists() && newData.val() === now && newData.parent().child('g').exists()"
@@ -117,6 +120,22 @@
        ".validate": false
       }
      }
+    },
+    "$other": {
+     ".validate": false
+    }
+   }
+  },
+  "codes": {
+   "$k": {
+    ".read": "auth != null",
+    ".write": "auth != null && (newData.exists() ? (!data.exists() || !root.child('houses').child(data.child('h').val()).exists() || root.child('houses').child(data.child('h').val()).child('start').exists()) && newData.parent().parent().child('houses').child(newData.child('h').val()).child('seats/0/u').val() === auth.uid && !newData.parent().parent().child('houses').child(newData.child('h').val()).child('start').exists() : (!data.exists() || (root.child('houses').child(data.child('h').val()).child('who').child(auth.uid).exists() && (!newData.parent().parent().child('houses').child(data.child('h').val()).exists() || newData.parent().parent().child('houses').child(data.child('h').val()).child('start').exists()))))",
+    ".validate": "$k.matches(/^[B-DF-HJKMNP-TV-Z2-9]{5}$/) && newData.hasChildren(['h','t']) && newData.parent().parent().child('houses').child(newData.child('h').val()).child('k').val() === $k",
+    "h": {
+     ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9]{20}$/)"
+    },
+    "t": {
+     ".validate": "newData.val() === now"
     },
     "$other": {
      ".validate": false
