@@ -77,5 +77,5 @@ const ready=(c,n,v)=>F.set(at(`${H(c)}/seats/${n}/r`),v),end=c=>F.set(at(H(c)+'/
 async function tidy(keep=''){const m=(await slow(F.get(at('mine/'+me)))).val()||{};for(const c of Object.keys(m)){if(c===keep)continue;let h;try{h=await read(c)}catch(e){if(e.code!=='closed')throw e;h=null}
 const left=h&&!h.start&&h.seats?.[0]?.u===me&&!h.seats[0].on; // a waiting room you made and walked away from
 if(!h||!h.who?.[me]||past(h)||left||now()-h.t>90000000){if(h?.who?.[me])await F.update(at('/'),{[H(c)]:null,...drop(h)}).catch(e=>console.warn('Tidy:',e.message));await F.remove(at(`mine/${me}/${c}`)).catch(e=>console.warn('Tidy:',e.message))}}}
-const link=c=>location.origin+location.pathname+(LOCAL?location.search:'')+'#together='+c,inLink=()=>/^#together=([a-z0-9]+)$/.exec(location.hash)?.[1]||'';
+const HERE=location.pathname+(LOCAL?location.search:''),link=c=>location.origin+HERE+'#together='+c,inLink=()=>/^#together=([a-z0-9]+)$/.exec(location.hash)?.[1]||'';
 return{find,unused,forget,signal,PLAY,GRACE,now,send,ready,end,hi,after,create,join,follow,leave,remove,start,rest,tidy,link,inLink}})();

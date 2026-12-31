@@ -292,7 +292,7 @@ html{touch-action:manipulation}html:not(.zoomed) main:not(.done) :is(#left,#pick
 <dialog id="top" class="pop" aria-labelledby="th"><div class="top"><h2 id="th"></h2><button data-close>Close</button></div><div id="topR"></div><div class="two"><figure><img id="cA" alt="Your house"><figcaption><b id="sA"></b><span id="lA"></span></figcaption></figure><figure><img id="cB" alt="The best lineup"><figcaption><b id="sB"></b><span id="lB"></span></figcaption></figure></div><p id="topT"></p></dialog>
 <dialog id="dare" class="pop" aria-labelledby="dareH"><h2 id="dareH"></h2><p id="dareT"></p><div class="acts"><button data-close id="dareX">Not now</button><button id="dareY" class="go">Play</button></div></dialog>
 <dialog id="pic" aria-label="Picture of your house"><img id="img" alt="Your finished house with its cozy score"><p id="how">Press and hold the picture, or right-click it, to save or share it.</p><div class="acts"><button id="send" class="go">Share picture</button><button id="save">Download</button><button id="beat">Challenge a friend</button><button id="shut">Close</button></div></dialog>
-<script src="themes.js?v=15"></script><script src="items.js?v=1"></script><script src="best.js?v=15"></script><script src="board.js?v=18"></script><script src="rooms.js?v=3"></script>
+<script src="themes.js?v=15"></script><script src="items.js?v=1"></script><script src="best.js?v=15"></script><script src="board.js?v=18"></script><script src="rooms.js?v=4"></script>
 <script>{
 if(window.visualViewport){const z=()=>document.documentElement.classList.toggle('zoomed',visualViewport.scale>1.01);visualViewport.addEventListener('resize',z);z()}
 // iPhones still zoom on a double tap of anything that isn't a button, so the second tap is stopped here. Buttons and fields keep every tap, and a double tap still zooms back out
@@ -698,7 +698,16 @@ $('themes').innerHTML=Y.list.map((t,i)=>`<button data-t="${i}">${t.name}</button
 $('themes').onclick=e=>{const b=e.target.closest('button');if(!b)return;build(+b.dataset.t,1,today(),TW.find(t=>t.id===$('tryT').value),+$('tryH').value)};
 $('tryH').innerHTML=LAY.map((l,i)=>`<option value="${i}">${l.n}</option>`).join('');
 $('tryT').innerHTML='<option value="">No twist</option>'+TW.map(t=>`<option value="${t.id}">${t.n}</option>`).join('');
-function show(v){for(const i of['home','shelfs','book','app','wait'])$(i).hidden=i!==v;if(v!=='app'){clearInterval(timer);clearInterval(loop)}}
+// ----- Addresses -----
+// Every page has its own address, such as /archive. On a refresh or a shared link, the small file in that folder sends the browser to /?go=archive, and route() at the end of the script opens the page.
+// Not used inside Claude or on test pages. Pop-ups opened over a house leave the address alone
+const ROUTED=!window.claude&&/^\/(index\.html)?$/.test(location.pathname),ROOT=ROUTED?'/':location.pathname,POPS={help:'/how-to-play',prefs:'/settings',st:'/stats',feed:'/feedback',priv:'/privacy',terms:'/terms'};
+let hold=1,view='home'; // hold: the address is already right, so don't add to the browser's history
+const popAt=()=>Object.keys(POPS).find(k=>POPS[k]===location.pathname),seatHash=()=>/^#together=/.test(location.hash)?location.hash:'',
+pathOf=()=>view==='shelfs'?'/archive':view==='book'?'/scrapbook':view==='wait'||view==='app'&&TG?'/friends':view==='app'?'/play'+(S.arch?`?day=${S.day+1}`:''):'/',
+titled=()=>{const k=popAt(),n=k?$(k).querySelector('h2').textContent:{shelfs:'Archive',book:'Scrapbook',wait:'Play with friends'}[view];document.title=n?`${n} · ${NAME}`:NAME};
+function address(){if(!ROUTED||hold||popAt())return;const to=pathOf();if(to!==location.pathname+location.search)history.pushState(null,'',to+(to==='/friends'?seatHash():''));titled()}
+function show(v){view=v;for(const i of['home','shelfs','book','app','wait'])$(i).hidden=i!==v;address();if(v!=='app'){clearInterval(timer);clearInterval(loop)}}
 // The house from the street, for the start screen and archive
 // Weather for the start screen. Two copies, one a full loop above the other, so it falls without a jump
 function drift(t,f){const n=t.weather==='rain'?170:t.weather==='snow'?150:['leaves','bubbles'].includes(t.weather)?60:90,H=535,pt=Array.from({length:n},(_,i)=>[(i*.75488%1)*2100-750,(i*.56984%1)*H-300,i]),two=(dx,g)=>pt.map(g).join('')+`<g transform="translate(${dx} ${-H})">${pt.map(g).join('')}</g>`;
@@ -763,7 +772,7 @@ return[[[34,19,4,1],[74,25,15,.75],[16,31,24,.6]].map(([y,d,o,z],i)=>`<g class="
 +[[62,240],[366,236],[-70,238],[486,240]].map(([x,y],i)=>at(x,y,`<g class="eyes" ${dl(6+i*1.3,i*2.1)}>${E(-4,0,2.3,2.9,'#ffd58c')+E(4,0,2.3,2.9,'#ffd58c')+C(-3.6,.3,.9,bat)+C(4.4,.3,.9,bat)}</g>`)).join(''),'','']}
 let shown=12;
 function home(quiet){TG?.leave();quiet=quiet===1;if(BD&&!BD.joined())bringBack();const d=today();const t=Y.list[themeOf(d)],h=days[d],n=stats(),going=S.day===d&&!S.prac&&!S.arch&&!S.done&&S.p.length;show('home');dayAgain();boardUI();
-document.title=NAME;$('brand').textContent=NAME;hm={t:h?+h.t:null,n};phaseAt=phase();$('hero').innerHTML=mini(t,'hm',1,layOf(d));const e=document.documentElement.style;e.setProperty('--ground',['grandma','train'].includes(t.id)?'#3d5680':t.ground);e.setProperty('--bg',daylit(t).sky[0]);
+titled();$('brand').textContent=NAME;hm={t:h?+h.t:null,n};phaseAt=phase();$('hero').innerHTML=mini(t,'hm',1,layOf(d));const e=document.documentElement.style;e.setProperty('--ground',['grandma','train'].includes(t.id)?'#3d5680':t.ground);e.setProperty('--bg',daylit(t).sky[0]);
 $('motto').textContent=t.name;const go=h?'See your house':going?'Keep building':'Play';$('play').innerHTML=(h?'':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.800v14.400c0 1 1.100 1.600 2 1.100l11.400-7.200c.8-.5.8-1.700 0-2.200L9 3.700c-.9-.5-2 .1-2 1.100z" fill="currentColor"/></svg>')+go;$('play').setAttribute('aria-label',`${go}: ${t.name}`);
 $('line').textContent=`Day ${d+1} · ${LAY[layOf(d)].n}`+(h?` · you scored ${+h.t}`:rival(d)?` · friend’s score to beat: ${rival(d).t}`:'')+(n?` · ${n} day streak${streak().used===d-1?', saved yesterday':''}`:'');$('todayT').hidden=true;ticker();if(!quiet)scrollTo({top:0});hear()}
 // Things to tap on the start screen: the door, which does the same as Play, the resident, snow on the roof, leaves on the ground, and puddles
@@ -825,7 +834,7 @@ const mine=S.p;try{S.p=ps;return judge().t>=s?ps:null}finally{S.p=mine}}
 // The day's scores as a smooth curve, with the part you beat filled in. Fewer players, more smoothing, so it stays a bell. bins: how many players scored 0-9, 10-19 ... 90-100
 function curve(b){const W=340,H=74,wide=Math.max(9,24*b.total**-.22),X=v=>10+v*3.2,Y0=20+H,f=v=>b.bins.reduce((t,n,i)=>t+n*Math.exp(-(((v-i*10-5)/wide)**2)/2),0),V=Array.from({length:51},(_,i)=>i*2),top=Math.max(...V.map(f))||1,y=v=>Y0-f(v)/top*H*.94,line=vs=>vs.map((v,i)=>(i?'L':'M')+X(v).toFixed(1)+' '+y(v).toFixed(1)).join(''),me=b.s,to=[...V.filter(v=>v<me),me],lx=Math.max(34,Math.min(W-34,X(me)));
 return`<svg class="curve" viewBox="0 0 ${W} ${Y0+18}" role="img" aria-label="Curve of the day’s scores from 0 to 100. You scored ${me}."><path d="${line(V)}V${Y0}H${X(0)}Z" fill="#fbe3cf" opacity=".16"/><path d="${line(to)}V${Y0}H${X(0)}Z" fill="var(--hot)" opacity=".75"/><path d="${line(V)}" fill="none" stroke="#fbe3cf" stroke-width="2" stroke-linejoin="round"/><path d="M${X(0)} ${Y0}H${X(100)}" stroke="#fbe3cf" opacity=".35"/><path d="M${X(me)} ${Y0}V18" stroke="#fff" stroke-width="2"/><circle cx="${X(me)}" cy="${y(me).toFixed(1)}" r="5" fill="#fff" stroke="#5c2333" stroke-width="2"/><text x="${lx}" y="12" text-anchor="middle" fill="#fff" font-size="13">You: ${me}</text>${[0,50,100].map((v,i)=>`<text x="${X(v)}" y="${Y0+14}" text-anchor="${['start','middle','end'][i]}" fill="#fbe3cf" opacity=".8">${v}</text>`).join('')}${b.bins.map((n,i)=>`<rect x="${X(i*10)}" y="18" width="32" height="${H+2}" fill="transparent"><title>${i*10} to ${i===9?100:i*10+9}: ${n} player${n===1?'':'s'}</title></rect>`).join('')}</svg>`}
-const oops=e=>/popup-closed|cancelled-popup|user-cancelled/.test(e?.code)?'Sign-in was closed. Your score is still saved here.':/popup-blocked/.test(e?.code)?'Your browser blocked the Google window. Tap again, or allow pop-ups for this site.':/not-supported|disallowed/.test(e?.code)?'Google sign-in doesn’t work in this browser. Try Safari or Chrome.':e?.status===429?'Too many people are checking scores right now. Your score is still saved here.':'Couldn’t load today’s scores. Your score is still saved here.';
+const oops=e=>/popup-closed|cancelled-popup|user-cancelled/.test(e?.code)?'Sign-in didn’t finish. Please try again. Your score is still saved here.':/popup-blocked/.test(e?.code)?'Your browser blocked the Google window. Tap again, or allow pop-ups for this site.':/not-supported|disallowed/.test(e?.code)?'Google sign-in doesn’t work in this browser. Try Safari or Chrome.':e?.status===429?'Too many people are checking scores right now. Your score is still saved here.':'Couldn’t load today’s scores. Your score is still saved here.';
 function boardUI(){if(!BD)return;if(!BD.joined()&&bringBack()&&!$('home').hidden)return home(1);$('vsP').hidden=false;$('acc').hidden=!BD.joined();
 // Saved houses live in My account. Without an account that popup can't be reached, so they stay in Settings
 if(BD.joined())$('savedMe').append($('saved'));else $('resetRow').before($('saved'));
@@ -877,7 +886,8 @@ $('vsB').onclick=()=>versus();
 function account(ask){$('meN').textContent=BD.name();wipeUI(0);$('meT').textContent=ask?'Deletes your sign-in, your shared scores and the houses saved to your account. Copies on this device stay. This can’t be undone.':'Removes your scores and account for good';$('meD').hidden=!!ask;$('meA').hidden=!ask;$('meM').textContent=''}
 $('acc').onclick=()=>{account();$('me').showModal();$('me').scrollTop=0;BD.ready().catch(()=>{})};
 $('meD').onclick=()=>{account(1);$('meX').focus();$('meA').scrollIntoView({block:'nearest'})};$('meX').onclick=()=>{account();$('meD').focus()};
-const signedOut=t=>{$('me').close();boardUI();$('ginT').textContent=t};
+// Whoever signs in next answers the age question for themselves. An answer under 13 still lasts its day
+const signedOut=t=>{if(may())try{localStorage.removeItem('cozy-age')}catch{}$('me').close();boardUI();$('ginT').textContent=t};
 // Houses belong to the account while signed in. Signing out saves them there first, then clears them from this device. Any that couldn't be saved stay here
 $('meO').onclick=async()=>{const all=['meY','meX','meR','meO','meD'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Saving your houses…';await sync();all.forEach(b=>b.disabled=false);
 if(BD.joined()){for(const d of BD.held())delete days[d];try{Object.keys(days).length?keepDays():localStorage.removeItem('cozy-days')}catch{}BD.signOut(1)}
@@ -889,7 +899,8 @@ $('meY').onclick=async()=>{const all=['meY','meX','meR','meO'].map($);all.forEac
 document.querySelectorAll('.mailto').forEach(e=>e.innerHTML=FEEDBACK?`<a href="mailto:${FEEDBACK}">${FEEDBACK}</a>`:'our contact address is coming soon');
 $('legal').textContent=`© 2026 ${OWNER}`;
 document.querySelectorAll('[data-art]').forEach(e=>{const d=D[e.dataset.art],w=d.w+6,h=d.h+6;e.innerHTML=`<svg viewBox="${-w/2} ${3-h} ${w} ${h}" aria-hidden="true">${d.d}</svg>`});
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);if(d.id==='prefs')wipeUI(0);if(d.id==='feed')$('mailT').textContent='';if(d.id==='st')myStats();d.showModal();d.scrollTop=0});
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);if(d.id==='prefs')wipeUI(0);if(d.id==='feed')$('mailT').textContent='';if(d.id==='st')myStats();d.showModal();d.scrollTop=0;if(ROUTED&&!hold&&view!=='app'&&POPS[d.id]&&!popAt()){history.pushState({over:1},'',POPS[d.id]);titled()}});
+for(const k in POPS)$(k).addEventListener('close',()=>{if(!ROUTED||popAt()!==k)return;if(history.state?.over)history.back();else{history.replaceState(null,'',pathOf());titled()}});
 document.querySelectorAll('.pop').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
 $('setS').onchange=()=>$('mute').onclick();
 // A holiday house finished on its own day earns its sticker. Worked out from the saved houses, so it follows the account too
@@ -964,7 +975,7 @@ $('th').textContent=verdict(+h.t,r.t);$('cA').src=a.src;$('cB').src=b.src;$('cB'
 $('topR').textContent='';$('topT').textContent=[mine&&`Combos only you found: ${mine}.`,theirs&&`Combos only your friend found: ${theirs}.`].filter(Boolean).join(' ')||'You both found the same combos.'};
 if(!$('app').hidden&&S.done&&!S.prac&&S.day===d)both();else onDay(d,both);$('top').showModal();$('top').scrollTop=0}
 $('duelB').onclick=()=>duel(S.day);
-let beatT=0;$('beat').onclick=async()=>{const d=S.day,c=seal(d),b=$('beat');if(!c)return;const link=location.origin+location.pathname+`#beat=${d+1}-${c}`,text=`I scored ${+days[d].t}/100 on ${NAME} day ${d+1}. Can you beat my house?`;
+let beatT=0;$('beat').onclick=async()=>{const d=S.day,c=seal(d),b=$('beat');if(!c)return;const link=location.origin+ROOT+`#beat=${d+1}-${c}`,text=`I scored ${+days[d].t}/100 on ${NAME} day ${d+1}. Can you beat my house?`;
 if(navigator.share&&matchMedia('(pointer:coarse)').matches)try{await navigator.share({text,url:link});return}catch(e){if(e.name==='AbortError')return}
 try{await navigator.clipboard.writeText(text+' '+link);b.textContent='Link copied'}catch{prompt('Copy this link',link);return}clearTimeout(beatT);beatT=setTimeout(()=>b.textContent='Challenge a friend',2600)};
 // Someone opened a challenge link. Their house stays hidden until this player has built their own
@@ -998,6 +1009,7 @@ function boot(d){const o=d?.S;if(o?.v===3&&Y.list[o.th]&&(o.prac||o.arch||o.day=
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,view:!$('app').hidden}));hot?.ready?hot.ready(boot):boot(hot?.data);
 sync();if(BD?.joined()&&!may())askAge(); // accounts from before the age question
 
+let toFriends=null;
 // ===== Snugdle Together =====
 // Up to four friends decorate one giant house, live. It shares the regular game's items, drawing, sounds and buttons.
 {
@@ -1179,10 +1191,10 @@ if(!$('all').hidden)window.trial={get TG(){return TG},get S(){return S},get L(){
 
 // ---------- invite and waiting room, using rooms.js. Nobody signs up ----------
 if(!window.cozyRooms||!window.cozyBoard)$('mates0').hidden=true;else{
-const RM=window.cozyRooms,NAMES=window.cozyBoard.words,theme=()=>themeOf(today());let code='',busy=false,run=0;
+const RM=window.cozyRooms,NAMES=window.cozyBoard.words,theme=()=>themeOf(today());let code='',seat='',busy=false,run=0;
 const seatFace=(n,d)=>`<svg class="face" style="--c:${CAST[n].c}" viewBox="-60 -176 120 150" aria-hidden="true">${Y.creature(castOf(d)[n].w,false,'sf'+n)}</svg>`,called=s=>NAMES[0][s.a]+' '+NAMES[1][s.b];
 const name=(()=>{let v;try{v=JSON.parse(sessionStorage.getItem('together-name'))}catch{}v||={a:Math.random()*32|0,b:Math.random()*32|0};try{sessionStorage.setItem('together-name',JSON.stringify(v))}catch{}return v})();
-const keepCode=c=>{code=c;history.replaceState(null,'',c?RM.link(c):location.pathname+location.search);try{c?sessionStorage.setItem('together',c):sessionStorage.removeItem('together')}catch{}$('mates0').textContent='Play with friends'};
+const keepCode=c=>{code=c;seat='';history.replaceState(null,'',c?(ROUTED?'/friends':location.pathname+location.search)+'#together='+c:location.pathname+location.search);try{c?sessionStorage.setItem('together',c):sessionStorage.removeItem('together')}catch{}$('mates0').textContent='Play with friends'};
 $('wait').innerHTML='<div class="top"><button class="home" aria-label="Back to the start screen">←</button><h1 id="wH"></h1></div><p id="wT" role="status"></p><div id="seats"></div><div class="acts" id="wA"></div>';
 document.querySelector('#wait .home').onclick=()=>{run++;busy=false;const c=code;keepCode('');home();c?RM.leave(c):RM.unused()};
 const button=(t,f,go)=>{const b=document.createElement('button');b.textContent=t;b.className=go?'go':'';b.onclick=()=>f(b);return b};
@@ -1204,7 +1216,7 @@ async function copy(b,c){try{await navigator.clipboard.writeText(RM.link(c));b.t
 function enterPlay(c,s){const run2=mode({code:c,d:s.d,me:String(s.me),g:[...s.g],start:s.start,length:RM.PLAY,grace:RM.GRACE,now:RM.now,name:n=>s.seats[n]?called(s.seats[n]):'Friend',
 send:(items,un)=>RM.send(c,s.me,items,un),ready:v=>RM.ready(c,s.me,v),end:()=>RM.end(c),hi:e=>RM.hi(c,s.me,e),
 // Leaving in the middle keeps your seat, and the button on the start screen takes you back
-left:over=>{const x=code;if(over)keepCode('');else{code='';$('mates0').textContent='Back to your house'}if(x)RM.leave(x)},again:()=>again(c)});run2.start();run2.update(s)}
+left:over=>{const x=code;if(over)keepCode('');else{code='';seat=x;$('mates0').textContent='Back to your house'}if(x)RM.leave(x)},again:()=>again(c)});run2.start();run2.update(s)}
 const again=c=>{go('Getting a new house ready…',async n=>{code='';TG?.leave(1);let to=await RM.after(c);if(!to)try{to=await RM.create(name,theme(),c)}catch(e){to=await RM.after(c)||await RM.create(name,theme())}await RM.leave(c);if(n!==run)return RM.rest();await RM.join(to,name);keepCode(to);RM.follow(to,s=>room(to,s))},make)};
 let last='';function room(c,s){if(c!==code)return;if(TG){if(s.state==='gone'&&TG.g.over)return;if(s.seats)return TG.update(s)}if(s.state==='started')return enterPlay(c,s);if(OOPS[s.state])return oopsy(s.state,()=>enterHouse(c));const here=s.seats.filter(x=>x?.on).length;
 const key=JSON.stringify(s);if(key===last&&!$('seats').hidden)return;last=key;
@@ -1213,9 +1225,22 @@ const b=button(here<2?'Waiting for friends':`Start with ${here}`,async b=>{b.dis
 const maker=s.seats[0];card('Waiting room',!s.up?'Reconnecting…':s.host?s.k?'Share the code or the link with up to three friends. Start when everyone’s here.':'Send the link to up to three friends. Start when everyone’s here.':`Waiting for ${called(s.seats.find(x=>x?.on)||maker)} to start.`,[...(s.k&&s.state==='open'?[Object.assign(document.createElement('p'),{id:'wK',innerHTML:`<span>Code to join</span><b>${s.k}</b>`})]:[]),button('Copy link',b=>copy(b,c)),...(s.host?[b]:[])],rows)}
 $('seats').onclick=async e=>{const b=e.target.closest('[data-out]');if(!b)return;if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Yes, remove';return}b.disabled=true;try{await RM.remove(code,+b.dataset.out)}catch(e){console.warn('Remove:',e.message);last='';b.disabled=false;b.textContent='Try again'}};
 function invite(c){card('Decorate a house together','A friend has invited you to decorate one giant house, live. It takes about ten minutes. There’s nothing to sign up for, and you get a made-up name.',[button('Join',()=>enterHouse(c),1)])}
-$('mates0').onclick=()=>{const c=RM.inLink();c?enterHouse(c):choose()};
+$('mates0').onclick=()=>{const c=RM.inLink()||seat;c?enterHouse(c):choose()};
 const arrive=()=>{const c=RM.inLink();if(!c||c===code)return;const old=code;code='';if(old)RM.leave(old);let mine='';try{mine=sessionStorage.getItem('together')}catch{}if(mine===c)enterHouse(c);else invite(c)}; // after a refresh, straight back to your seat
-addEventListener('hashchange',arrive);arrive();if(window.trial)trial.rooms=RM;
+addEventListener('hashchange',arrive);arrive();toFriends=()=>RM.inLink()?arrive():$('mates0').onclick();
+if(ROUTED&&!RM.inLink())try{seat=sessionStorage.getItem('together')||'';if(seat)$('mates0').textContent='Back to your house'}catch{} // refreshed on another page in the middle of a game
+if(window.trial)trial.rooms=RM;
 window.cozyTogether={forget(){run++;busy=false;keepCode('');if(TG||!$('wait').hidden)home();return RM.forget()}};
 }}
+// Opens the page the address asks for: at the start, and on the browser's Back and Forward
+function route(){hold=1;const pop=popAt(),p=location.pathname;document.querySelectorAll('dialog[open]').forEach(d=>{if(d.id!==pop&&(pop||view!=='home'||p!=='/'||routed))d.close()});
+if(pop){if(!$(pop).open)document.querySelector(`[data-open=${pop}]`).onclick()}
+else if(p==='/friends'){if(view!=='wait'&&!TG&&toFriends)toFriends()}
+else{if(view==='wait')document.querySelector('#wait .home').onclick();else if(TG)home();const t=today(),d=+(new URLSearchParams(location.search).get('day')||t+1)-1;
+if(p==='/archive'){if(view!=='shelfs')archive()}else if(p==='/scrapbook'){if(view!=='book')book(0)}
+else if(p==='/play'&&Number.isInteger(d)&&d>=0&&d<=t){if(view!=='app'||S.day!==d)d===t?$('play').onclick():daily(d)}
+else if(view!=='home')home()}
+hold=0;routed=1;if(!pop&&pathOf()!==p+location.search)history.replaceState(null,'',pathOf()+(pathOf()==='/friends'?seatHash():''));titled()}
+let routed=0;if(ROUTED){const q=new URLSearchParams(location.search),go=q.get('go'),day=q.get('day'),to='/'+(go||'');if(go&&(['/play','/archive','/scrapbook','/friends',...Object.values(POPS)].includes(to)))history.replaceState(null,'',to+(day?`?day=${encodeURIComponent(day)}`:'')+location.hash);else history.replaceState(null,'',(view==='wait'?'/friends':'/')+location.hash);
+route();addEventListener('popstate',route)}
 }</script></body></html>
