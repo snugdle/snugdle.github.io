@@ -210,6 +210,7 @@ html{touch-action:manipulation}html:not(.zoomed) main:not(.done) :is(#left,#pick
 #ageQ{display:grid;gap:14px}#ageQ[hidden]{display:none}#ageN{display:grid;gap:14px}#ageN[hidden]{display:none}.card fieldset{border:0;padding:0;margin:0;display:grid;grid-template-columns:3fr 2fr;gap:8px 10px}.card legend{padding:0;margin-bottom:8px;font-weight:800;font-size:17px}.card fieldset label{display:grid;gap:4px;font-size:14px;font-weight:700}.card select{width:100%;min-width:0;min-height:48px;font:700 16px Nunito,sans-serif;border-radius:12px;padding:6px 10px;background:var(--deep);color:var(--ink);border:1.5px solid var(--line2)}
 .pop button.goog{display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;color:#1f1f1f;border-color:#fff}.goog svg{width:20px;height:20px;flex:none}.pop button.goog:hover{background:#f3ece6}.goog[hidden]{display:none!important}
 .card .alt{text-align:center;border-top:1px solid var(--line);padding-top:14px}.card .fine{font-size:14px;text-align:center;opacity:.9}#sinT,#ageT{color:#ffd9a8;font-weight:700}
+#cf .acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0}#cf .acts button{margin:0;min-height:50px;padding-inline:8px}#yayP[hidden]{display:none}
 #yay{text-align:center;justify-items:center}#yay h2{font-size:28px}#yayN{color:#ffd9a8}.tick{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#ffd58c;margin-top:6px}.tick svg{width:38px;height:38px;fill:none;stroke:#3a1624;stroke-width:3.200;stroke-linecap:round;stroke-linejoin:round}
 /* Scrapbook */
 #bookT{display:flex;gap:8px}#bookT button{min-width:110px;border-radius:99px}#bookT button[aria-pressed=true]{background:var(--paper);color:var(--dark)}#book h2{margin:22px 0 10px}#bookP>h2:first-child{margin-top:4px}
@@ -271,8 +272,8 @@ html{touch-action:manipulation}html:not(.zoomed) main:not(.done) :is(#left,#pick
 <div class="row"><span><b>Your stats</b><span>Scores, streaks and your best house</span></span><button data-open="st">See stats</button></div>
 <div id="savedMe"></div>
 <div class="row"><span><b>Sign out</b><span>Your houses stay in your account and leave this device</span></span><button id="meO">Sign out</button></div>
-<div class="row"><span><b>Delete account</b><span id="meT"></span></span><button id="meD">Delete</button></div>
-<div class="acts" id="meA" hidden><button id="meY" class="go">Confirm with Google</button><button id="meX">Keep my account</button></div><p id="meM" role="status"></p></dialog>
+<div class="row"><span><b>Delete account</b><span>Removes your scores and account for good</span></span><button id="meD">Delete</button></div>
+<p id="meM" role="status"></p></dialog>
 <dialog id="priv" class="pop" aria-labelledby="vh"><div class="top"><h2 id="vh">Privacy</h2><button data-close>Close</button></div>
 <p>Snugdle has no ads and no trackers. You can play all of it without an account.</p>
 <h3>On your device</h3><p>Your scores, houses, streak and settings are saved in your browser. Delete your houses in My account (or Settings if you’re signed out), or clear your browser data. Today’s finished house stays when you delete, so nobody can replay a day.</p><p>If you challenge a friend, your house travels inside the link itself, without a name. It isn’t sent to us. Anyone with the link can see that house.</p>
@@ -297,7 +298,8 @@ html{touch-action:manipulation}html:not(.zoomed) main:not(.done) :is(#left,#pick
 <div id="ageQ"><p id="ageI"></p><fieldset><legend>When were you born?</legend><label>Month<select id="ageM"></select></label><label>Year<select id="ageY"></select></label></fieldset>
 <button id="ageC" class="goog"><svg viewBox="0 0 18 18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.200c0-.64-.06-1.250-.16-1.840H9v3.480h4.840a4.140 4.140 0 0 1-1.800 2.720v2.260h2.920c1.700-1.570 2.680-3.880 2.680-6.620z"/><path fill="#34A853" d="M9 18c2.430 0 4.470-.8 5.960-2.180l-2.920-2.260c-.8.540-1.840.860-3.040.860-2.340 0-4.330-1.580-5.040-3.710H.96v2.330A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.960 10.710a5.410 5.410 0 0 1 0-3.420V4.960H.96a9 9 0 0 0 0 8.080l3-2.330z"/><path fill="#EA4335" d="M9 3.580c1.320 0 2.510.45 3.440 1.350l2.580-2.590A9 9 0 0 0 .96 4.960l3 2.330C4.670 5.160 6.660 3.580 9 3.580z"/></svg>Continue with Google</button><button id="ageB" class="go">Continue</button></div><p id="ageT" role="status"></p>
 <div id="ageN"><p class="fine">By signing up, you agree to the <button class="ln" data-open="terms">Terms and Conditions</button> and <button class="ln" data-open="priv">Privacy policy</button>.</p><p class="alt">Already have an account? <button class="ln" id="toIn">Sign in</button></p></div></dialog>
-<dialog id="yay" class="pop card" aria-labelledby="yayH"><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.600 4.600L19 7.500"/></svg></i><h2 id="yayH"></h2><p>You’re <b id="yayN"></b>.</p><p id="yayT" role="status"></p><button data-close class="go">Got it</button></dialog>
+<dialog id="cf" class="pop card" aria-labelledby="cfH" aria-describedby="cfT"><h2 id="cfH"></h2><p id="cfT"></p><div class="acts"><button data-close id="cfN" autofocus></button><button id="cfY" class="go"></button></div></dialog>
+<dialog id="yay" class="pop card" aria-labelledby="yayH"><i class="tick" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.600 4.600L19 7.500"/></svg></i><h2 id="yayH"></h2><p id="yayP">You’re <b id="yayN"></b>.</p><p id="yayT" role="status"></p><button data-close class="go">Got it</button></dialog>
 <dialog id="list" aria-labelledby="lh"><div class="top"><h2 id="lh">All combos</h2><button id="lshut">Close</button></div><p id="lp"></p><ul id="lall" class="cl"></ul></dialog>
 <dialog id="top" class="pop" aria-labelledby="th"><div class="top"><h2 id="th"></h2><button data-close>Close</button></div><div id="topR"></div><div class="two"><figure><img id="cA" alt="Your house"><figcaption><b id="sA"></b><span id="lA"></span></figcaption></figure><figure><img id="cB" alt="The best lineup"><figcaption><b id="sB"></b><span id="lB"></span></figcaption></figure></div><p id="topT"></p></dialog>
 <dialog id="dare" class="pop" aria-labelledby="dareH"><h2 id="dareH"></h2><p id="dareT"></p><div class="acts"><button data-close id="dareX">Not now</button><button id="dareY" class="go">Play</button></div></dialog>
@@ -797,8 +799,12 @@ if(w==='rain'&&y>250&&y<282){play('glug');const g=document.createElementNS('http
 $('play').onclick=()=>{const d=today();if(S.day===d&&!S.prac&&!S.arch&&!S.done&&S.p.length){show('app');dress();draw();if(S.on)run()}else daily()};
 function archive(){const d=today();show('shelfs');dayAgain();document.documentElement.style.setProperty('--bg','#17363d');
 $('cards').innerHTML=Array.from({length:Math.min(shown,d+1)},(_,i)=>{const k=d-i,t=Y.list[themeOf(k)],h=days[k];return`<div><button class="pick" data-d="${k}">${mini(t,'a'+k,0,h?.l??layOf(k))}<span><b>${t.name}</b>${i?`Day ${k+1}`:'Today'} · ${LAY[h?.l??layOf(k)].n}${twistOf(k)?` · ${twistOf(k).n}`:''}<br>${h?+h.t+'/100':'not built yet'}</span></button>${h&&i?`<button class="cmp" data-c="${k}" aria-label="Day ${k+1}: see result next to the best">See result</button>`:''}</div>`}).join('');$('older').hidden=shown>d;scrollTo({top:0})}
-$('archive').onclick=archive;$('older').onclick=()=>{shown+=12;archive()};$('cards').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.c)result(+b.dataset.c);else if(b)+b.dataset.d===today()?$('play').onclick():daily(+b.dataset.d)};
-document.querySelectorAll('.home').forEach(b=>b.onclick=home);
+$('archive').onclick=archive;$('older').onclick=()=>{shown+=12;archive()};$('cards').onclick=e=>{const b=e.target.closest('button');if(b?.dataset.c)result(+b.dataset.c);else if(b)+b.dataset.d===today()?$('play').onclick():swap(()=>daily(+b.dataset.d))};
+// Only today's own house waits for you. Leaving any other unfinished one, or opening another over it, loses it
+const unfinished=()=>!TG&&!S.done&&S.p.length>0,losing=()=>view==='app'&&unfinished()&&(S.arch||S.prac),
+leave=f=>losing()?confirmed('Leave this house?','It isn’t finished, so it won’t be saved.','Leave','Keep decorating',f):f(),
+swap=f=>unfinished()&&S.day===today()&&!S.arch&&!S.prac?confirmed('Open another house?','You haven’t finished today’s house. Opening this one clears it.','Open it','Go back',f):f();
+document.querySelectorAll('.home').forEach(b=>b.onclick=()=>leave(home));
 function guide(){try{if(Object.keys(days).length||localStorage.getItem('cozy-guide'))return;localStorage.setItem('cozy-guide','1')}catch{return}$('help').showModal();$('help').scrollTop=0}
 function daily(d=today()){const h=days[d];build(themeOf(d),0,d,twistOf(d),h?.l??layOf(d));if(h){S.p=h.p.map(p=>({...p}));S.done=1;draw();lights();report()}else guide()}
 // Countdown to the next house, shown once today's is finished. On New Year's Eve the start screen counts down to midnight for everyone
@@ -867,7 +873,7 @@ function sync(){if(!BD?.joined()||!may()||joining)return syncing;syncAt=Date.now
 try{const r=await BD.sync(sent),same=d=>(days[d]&&code(days[d]))===sent[d];for(const d of r.drop)if(days[d]&&same(d)){delete days[d];ch=1}
 for(const d in r.days)if(r.days[d]!==sent[d]&&same(d)){const h=decode(r.days[d]);if(h){days[d]=h;ch=1;if(!$('app').hidden&&S.done&&!S.prac&&S.day===+d){report();$('note').textContent='You already built this house on another device, so that one is your result.'}}}
 synced=1}catch(e){synced=0;console.warn('Sync:',e.message);if(!BD.joined())boardUI()}
-if(ch){keepDays();stats();if(!$('home').hidden)home(1);else if(!$('book').hidden)book()}if($('me').open&&!sure)wipeUI(0);if(synced&&BD.joined())askAdd()})}
+if(ch){keepDays();stats();if(!$('home').hidden)home(1);else if(!$('book').hidden)book()}if($('me').open)wipeUI();if(synced&&BD.joined())askAdd()})}
 // Accounts are for 13 and up, so signing up asks for an age first. The question is neutral, the birth date is never kept, and nothing from Google loads until the answer is old enough.
 // Signing in only opens accounts that already exist, so it doesn't ask. 1: may have an account. 0: too young, remembered for a day so the answer can't just be changed. null: not asked yet
 const may=()=>{try{const v=localStorage.getItem('cozy-age');return v==='1'?1:v&&Date.now()<+v?0:null}catch{return null}};
@@ -885,7 +891,7 @@ $('gin').onclick=$('toIn').onclick=()=>{$('age').close();$('sinT').textContent='
 // Signing in after playing puts today's house on the board at once
 const post=async()=>{const d=today(),h=days[d];if(BD.joined()&&h&&!h.late)await BD.send(d,h.t,pack(h.p)).catch(e=>console.warn('Scoreboard:',e.message))};
 async function login(up){joining=1;synced=null;let made;try{made=await BD.join(up);setAside();try{localStorage.setItem('cozy-age','1')}catch{}}finally{joining=0}
-for(const i of['sin','age'])$(i).close();home(1);boardUI();$('yayH').textContent=made?'Account created!':'You’re signed in!';$('yayN').textContent=BD.name();$('yayT').textContent=made?'That’s your made-up name. You can change it in My account.':up?'You already had an account, so we signed you in.':'';$('yay').showModal();play('ding');
+for(const i of['sin','age'])$(i).close();home(1);boardUI();yay(made?'Account created!':'You’re signed in!',made?'That’s your made-up name. You can change it in My account.':up?'You already had an account, so we signed you in.':'',BD.name());
 await sync();if(!synced)$('yayT').textContent='Your houses couldn’t load. Check your connection and reload.';await post()}
 $('yay').addEventListener('close',()=>{if(synced&&BD.joined())askAdd()});
 $('addY').onclick=async()=>{for(const d of missing())days[d]=aside.h[d];keepDays();keepAside(null);$('add').close();stats();if(!$('home').hidden)home(1);await sync();await post()};
@@ -900,23 +906,26 @@ $('vsT').textContent='Checking today’s scores…';
 try{await BD.send(day,h.t,pack(h.p));const r=await BD.read(day);if(run!==vsN)return;for(const x of r.rows)if(x.id!==BD.id()&&!unpack(x.h,x.s)){r.total--;r.bins[Math.min(9,x.s/10|0)]--;if(x.s>r.s)r.above--;if(x.s<r.s)r.below--}$('vsT').textContent=kept(r,h);$('vsC').innerHTML=curve(r)}catch(e){if(run!==vsN)return;if(!BD.joined()){boardUI();$('vs').hidden=true;return}console.warn('Scores:',e.message);$('vsT').textContent=oops(e);$('vsB').hidden=false}}
 $('vsB').onclick=()=>versus();
 // My account: name, sign out, and a delete that takes two steps (ask, then confirm with Google)
-function account(ask){$('meN').textContent=BD.name();wipeUI(0);$('meT').textContent=ask?'Deletes your sign-in, your shared scores and the houses saved to your account. Copies on this device stay. This can’t be undone.':'Removes your scores and account for good';$('meD').hidden=!!ask;$('meA').hidden=!ask;$('meM').textContent=''}
+// "Are you sure?", for anything that can't be undone. f runs right on the tap, so it may open Google's window
+function confirmed(title,text,yes,no,f){$('cfH').textContent=title;$('cfT').textContent=text;$('cfY').textContent=yes;$('cfN').textContent=no;$('cfY').onclick=()=>{$('cf').close();f()};if(!$('cf').open)$('cf').showModal()}
+function yay(title,text,name){$('yayH').textContent=title;$('yayT').textContent=text;$('yayN').textContent=name||'';$('yayP').hidden=!name;if(!$('yay').open)$('yay').showModal();play('ding')}
+function account(){$('meN').textContent=BD.name();wipeUI();$('meM').textContent=''}
 $('acc').onclick=()=>{account();$('me').showModal();$('me').scrollTop=0;BD.ready().catch(()=>{})};
-$('meD').onclick=()=>{account(1);$('meX').focus();$('meA').scrollIntoView({block:'nearest'})};$('meX').onclick=()=>{account();$('meD').focus()};
+$('meD').onclick=()=>confirmed('Delete your account?','This deletes your sign-in, your shared scores and the houses saved to your account. Copies on this device stay. Google will ask you to confirm it’s you. This can’t be undone.','Delete account','Keep it',removeMe);
 // Whoever signs in next answers the age question for themselves. An answer under 13 still lasts its day
 const signedOut=t=>{if(may())try{localStorage.removeItem('cozy-age')}catch{}$('me').close();boardUI();$('ginT').textContent=t};
 // Houses belong to the account while signed in. Signing out saves them there first, then clears them from this device. Any that couldn't be saved stay here
-$('meO').onclick=async()=>{const all=['meY','meX','meR','meO','meD'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Saving your houses…';await sync();all.forEach(b=>b.disabled=false);
+$('meO').onclick=async()=>{const all=['meR','meO','meD'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Saving your houses…';await sync();all.forEach(b=>b.disabled=false);
 if(BD.joined()){for(const d of BD.held())delete days[d];try{Object.keys(days).length?keepDays():localStorage.removeItem('cozy-days')}catch{}BD.signOut(1)}
 const left=Object.keys(days).length,back=BD.joined()?0:bringBack();if(S.done&&!days[S.day])S=fresh(themeOf(today()),today(),0,twistOf(today()),layOf(today()));$('me').close();home(1);
-signedOut(left?`You’re signed out. ${left===1?'One house wasn’t':left+' houses weren’t'} saved to your account, so ${left===1?'it’s':'they’re'} still on this device.`:'You’re signed out. Your houses are saved in your account.'+(back?' The ones you kept separate are back on this device.':''))};
+signedOut('');yay('You’re signed out',left?`${left===1?'One house wasn’t':left+' houses weren’t'} saved to your account, so ${left===1?'it’s':'they’re'} still on this device.`:'Your houses are saved in your account.'+(back?' The ones you kept separate are back on this device.':''))};
 $('meR').onclick=async()=>{const b=$('meR');b.disabled=true;try{await BD.rename(today());$('meM').textContent=''}catch(e){console.warn('Scoreboard:',e.message);$('meM').textContent='Couldn’t change your name just now. Try again.'}b.disabled=false;if(!BD.joined())return signedOut('Please sign in again.');$('meN').textContent=BD.name();boardUI()};
-$('meY').onclick=async()=>{const all=['meY','meX','meR','meO'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Waiting for Google…';try{await BD.remove();await window.cozyTogether?.forget().catch(e=>console.warn('Friends:',e.message));signedOut('Your account and shared scores are deleted.')}catch(e){console.warn('Scoreboard:',e.message);$('meM').textContent=e.code==='other-account'?'That was a different Google account. Nothing was deleted.':/^auth\/popup|cancelled/.test(e.code||'')?oops(e).replace(' Your score is still saved here.',' Nothing was deleted.'):'Couldn’t delete everything. Try again.'}all.forEach(b=>b.disabled=false)};
+const removeMe=async()=>{const all=['meR','meO','meD'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Waiting for Google…';try{await BD.remove();await window.cozyTogether?.forget().catch(e=>console.warn('Friends:',e.message));signedOut('');yay('Account deleted','Your sign-in, shared scores and saved houses are gone. Any houses on this device are still here.')}catch(e){console.warn('Scoreboard:',e.message);$('meM').textContent=e.code==='other-account'?'That was a different Google account. Nothing was deleted.':/^auth\/popup|cancelled/.test(e.code||'')?oops(e).replace(' Your score is still saved here.',' Nothing was deleted.'):'Couldn’t delete everything. Try again.'}all.forEach(b=>b.disabled=false)};
 // Start screen bar, popups and footer
 document.querySelectorAll('.mailto').forEach(e=>e.innerHTML=FEEDBACK?`<a href="mailto:${FEEDBACK}">${FEEDBACK}</a>`:'our contact address is coming soon');
 $('legal').textContent=`© 2026 ${OWNER}`;
 document.querySelectorAll('[data-art]').forEach(e=>{const d=D[e.dataset.art],w=d.w+6,h=d.h+6;e.innerHTML=`<svg viewBox="${-w/2} ${3-h} ${w} ${h}" aria-hidden="true">${d.d}</svg>`});
-document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);if(d.id==='prefs')wipeUI(0);if(d.id==='feed')$('mailT').textContent='';if(d.id==='st')myStats();d.showModal();d.scrollTop=0;if(ROUTED&&!hold&&view!=='app'&&POPS[d.id]&&!popAt()){history.pushState({over:1},'',POPS[d.id]);titled()}});
+document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const d=$(b.dataset.open);if(d.id==='prefs')wipeUI();if(d.id==='feed')$('mailT').textContent='';if(d.id==='st')myStats();d.showModal();d.scrollTop=0;if(ROUTED&&!hold&&view!=='app'&&POPS[d.id]&&!popAt()){history.pushState({over:1},'',POPS[d.id]);titled()}});
 for(const k in POPS)$(k).addEventListener('close',()=>{if(!ROUTED||popAt()!==k)return;if(history.state?.over)history.back();else{history.replaceState(null,'',pathOf());titled()}});
 document.querySelectorAll('.pop').forEach(d=>d.onclick=e=>{if(e.target===d||e.target.closest('[data-close]'))d.close()});
 $('setS').onchange=()=>$('mute').onclick();
@@ -939,8 +948,9 @@ document.querySelectorAll('[data-opt]').forEach(b=>b.onchange=()=>{OPT[b.dataset
 $('setV').oninput=e=>{OPT.vol=+e.target.value;keepOpts()};$('setV').onchange=()=>play('ding');
 $('reset').onclick=()=>{Object.assign(OPT,NORMAL);keepOpts();if(mute)$('mute').onclick();$('setM').checked=false;$('setM').onchange({target:$('setM')})};
 $('setM').onchange=e=>{calm(e.target.checked);try{localStorage.setItem('cozy-calm',e.target.checked?'1':'0')}catch{}};
-let sure=0;const wipeUI=v=>{sure=v;$('wipe').textContent=v?'Yes, delete':'Delete';$('wipeT').textContent=v?(BD?.joined()?'Deletes them on all your devices. Today’s finished house and your shared scores stay. '+(aside?'So do the houses you kept separate on this device. ':'')+'This can’t be undone.':'Delete them all? Today’s finished house stays. This can’t be undone.'):(n=>`${n||'No'} house${n===1?'':'s'}, ${stats()} day streak, ${BD?.joined()?synced?'saved to your account':synced===0?'not saved to your account yet':'syncing…':'on this device'}`)(Object.keys(days).length)};
-$('wipe').onclick=async()=>{if(!sure){wipeUI(1);return}if(BD?.joined()){const b=$('wipe');b.disabled=true;$('wipeT').textContent='Deleting…';try{await syncing;await BD.wipe()}catch(e){console.warn('Sync:',e.message);b.disabled=false;wipeUI(0);$('wipeT').textContent='Couldn’t reach your account, so nothing was deleted. Try again.';return}b.disabled=false}const td=today(),had=days[td]&&!days[td].late?days[td]:null;days=had?{[td]:had}:{};try{if(had)keepDays();else localStorage.removeItem('cozy-days');localStorage.removeItem('cozy-best-1');localStorage.removeItem('cozy-recap');localStorage.removeItem('cozy-dares')}catch{}dares=[];S=fresh(themeOf(today()),today(),0,twistOf(today()),layOf(today()));home();wipeUI(0);$('wipeT').textContent=had?'Deleted. Today’s house stays, because your first one counts.':'Deleted. You’re starting fresh.'};
+const wipeUI=()=>{$('wipeT').textContent=(n=>`${n||'No'} house${n===1?'':'s'}, ${stats()} day streak, ${BD?.joined()?synced?'saved to your account':synced===0?'not saved to your account yet':'syncing…':'on this device'}`)(Object.keys(days).length);$('wipe').disabled=!Object.keys(days).length};
+$('wipe').onclick=()=>confirmed('Delete your houses?',(BD?.joined()?'This deletes them on all your devices. Today’s finished house and your shared scores stay. '+(aside?'So do the houses you kept separate on this device. ':''):'This deletes every house and your streak. Today’s finished house stays. ')+'This can’t be undone.','Delete houses','Keep them',wipeAll);
+const wipeAll=async()=>{if(BD?.joined()){const b=$('wipe');b.disabled=true;$('wipeT').textContent='Deleting…';try{await syncing;await BD.wipe()}catch(e){console.warn('Sync:',e.message);b.disabled=false;wipeUI();$('wipeT').textContent='Couldn’t reach your account, so nothing was deleted. Try again.';return}b.disabled=false}const td=today(),had=days[td]&&!days[td].late?days[td]:null;days=had?{[td]:had}:{};try{if(had)keepDays();else localStorage.removeItem('cozy-days');localStorage.removeItem('cozy-best-1');localStorage.removeItem('cozy-recap');localStorage.removeItem('cozy-dares')}catch{}dares=[];S=fresh(themeOf(today()),today(),0,twistOf(today()),layOf(today()));home();wipeUI();yay('Houses deleted',had?'Today’s house stays, because your first one counts.':'You’re starting fresh.')};
 $('mail').textContent=FEEDBACK?'Open in email':'Copy message';
 $('mail').onclick=async()=>{const m=$('msg').value.trim(),say=t=>$('mailT').textContent=t;if(!m){say('Write a message first.');$('msg').focus();return}
 if(FEEDBACK){location.href=`mailto:${FEEDBACK}?subject=${encodeURIComponent(NAME+' feedback')}&body=${encodeURIComponent(m)}`;say(`If your email app didn’t open, write to ${FEEDBACK}.`);return}
@@ -1003,7 +1013,7 @@ if(days[d]&&seal(d)===m[2])return ask('This is your own link','Send it to a frie
 dares=[[d,m[2]],...dares.filter(x=>x[0]!==d)].slice(0,10);try{localStorage.setItem('cozy-dares',JSON.stringify(dares))}catch{}
 if(d>t)return ask('You’re a little early',`It’s already day ${d+1} where your friend is. Come back tomorrow and their challenge will be waiting.`);
 if(days[d])return duel(d);dareDay=d;home(1);ask('A friend challenged you!',`They scored ${r.t} on ${d===t?'today’s house':`day ${d+1}`}, ${Y.list[themeOf(d)].name}. Decorate the same house, then see both side by side.${d<t?' It’s an archive house, so it doesn’t count toward your streak.':''}`,1)}
-$('dareY').onclick=()=>{$('dare').close();dareDay===today()?$('play').onclick():daily(dareDay)};
+$('dareY').onclick=()=>{$('dare').close();dareDay===today()?$('play').onclick():swap(()=>daily(dareDay))};
 addEventListener('hashchange',()=>{if(!/^#beat=/.test(location.hash)||TG||!$('wait').hidden)return;if($('home').hidden)home();else hear()});
 
 // ----- Scrapbook: every finished house, and every combo found in them. All worked out from the saved houses, so it follows the account too -----
@@ -1250,7 +1260,7 @@ if(window.trial)trial.rooms=RM;
 window.cozyTogether={forget(){run++;busy=false;keepCode('');if(TG||!$('wait').hidden)home();return RM.forget()}};
 }}
 // Opens the page the address asks for: at the start, and on the browser's Back and Forward
-function route(){hold=1;const pop=popAt(),p=location.pathname;document.querySelectorAll('dialog[open]').forEach(d=>{if(d.id!==pop&&(pop||view!=='home'||p!=='/'||routed))d.close()});
+let going=0;function route(){if(routed&&!going&&losing()){history.pushState(null,'',pathOf());return leave(()=>{going=1;history.back()})}going=0;hold=1;const pop=popAt(),p=location.pathname;document.querySelectorAll('dialog[open]').forEach(d=>{if(d.id!==pop&&(pop||view!=='home'||p!=='/'||routed))d.close()});
 if(pop){if(!$(pop).open)document.querySelector(`[data-open=${pop}]`).onclick()}
 else if(p==='/friends'){if(view!=='wait'&&!TG&&toFriends)toFriends()}
 else{if(view==='wait')document.querySelector('#wait .home').onclick();else if(TG)home();const t=today(),d=+(new URLSearchParams(location.search).get('day')||t+1)-1;
