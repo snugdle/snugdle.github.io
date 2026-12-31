@@ -39,11 +39,14 @@ const between=(a,b)=>({compositeFilter:{op:'AND',filters:[by('GREATER_THAN_OR_EQ
 const count=async(day,where)=>{const r=await db(`/boards/${day}:runAggregationQuery`,json({structuredAggregationQuery:{structuredQuery:{from:scores,...(where?{where}:{})},aggregations:[{alias:'n',count:{}}]}}));return+r[0].result.aggregateFields.n.integerValue};
 return{words:[A,B],
 ready,joined:()=>!!me?.g,id:()=>me?.id,name:(a=me?.a,b=me?.b)=>`${A[a]} ${B[b]}`,
-async join(){const old=me&&!me.g?me:null,u=await signIn(),was=me;me={...u,g:1,a:0,b:0,sent:[]};
-try{let f=null;try{f=(await db('/players/'+me.id)).fields}catch(e){if(e.status!==404)throw e}
+// make: signing up. Signing in with a Google account that has no Snugdle account makes nothing, and takes back the sign-in record Firebase just made. Resolves to true for a new account
+async join(make){let f=null;const old=me&&!me.g?me:null,u=await signIn(),was=me;me={...u,g:1,a:0,b:0,sent:[]};
+try{
+try{f=(await db('/players/'+me.id)).fields}catch(e){if(e.status!==404)throw e}
+if(!f&&!make&&!await db('/saves/'+me.id).catch(e=>{if(e.status!==404)throw e})){await call('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+KEY,json({idToken:token})).catch(e=>console.warn('Unused sign-in:',e.message));throw fail('no-account')}
 me.a=f?+f.a.integerValue:old?.a??dice();me.b=f?+f.b.integerValue:old?.b??dice();
 if(!f)await db('/players?documentId='+me.id,json({fields:{a:int(me.a),b:int(me.b),d:{arrayValue:{values:[]}}}}))}catch(e){me=was;token='';throw e}
-save();if(old)await tidy(old)},
+save();if(old)await tidy(old);return!f},
 // The first house of the day is final: sending a second one is refused, which is fine
 async send(day,s,h){if(me.sent.includes(day))return;await db(':commit',json({writes:[{transform:{document:`${DOCS}/players/${me.id}`,fieldTransforms:[{fieldPath:'d',appendMissingElements:{values:[int(day)]}}]}}]}));try{await db(`/boards/${day}/scores?documentId=${me.id}`,json({fields:{s:int(s),a:int(me.a),b:int(me.b),h:{stringValue:h}}}))}catch(e){if(e.status!==409)throw e}me.sent.push(day);save()},
 async read(day){await auth();const mine=await db(`/boards/${day}/scores/${me.id}`),s=+mine.fields.s.integerValue;

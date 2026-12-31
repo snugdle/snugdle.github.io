@@ -24,4 +24,4 @@ When any script changes, raise the `?v=` number on the script tags in `index.htm
 
 The "Try any theme" picker only shows on localhost.
 
-The contact address is `FEEDBACK` near the top of the script in `index.html`. The game is for everyone, kids included, but accounts start at 13: Google's sign-in code must never load before the age question. Friends mode has no sign-in, so it only loads Firebase when someone makes or joins a house. `fonts/` holds Grandstander and Nunito, both under the SIL Open Font License.
+The contact address is `FEEDBACK` near the top of the script in `index.html`. The game is for everyone, kids included, but accounts start at 13: signing up asks for an age, and Google's code must not load there until the answer allows it. Signing in doesn't ask, because it only opens accounts that already exist: `join()` turns away a Google account without one and deletes its sign-in record. Friends mode has no sign-in, so it only loads Firebase when someone makes or joins a house. `fonts/` holds Grandstander and Nunito, both under the SIL Open Font License.
