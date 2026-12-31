@@ -18,6 +18,8 @@ When any script changes, raise the `?v=` number on the script tags in `index.htm
 
 **Scrapbook:** pictures of finished houses and the combos found in them, all worked out from the saved houses. Themes that haven't come up yet are left out, so nothing is spoiled.
 
+**Start screen weather:** `wild()` adds what each kind of weather leaves behind, such as rain splashes, or snow and leaves that pile up over a minute. It follows the theme's `weather`, so new themes get it for free. A new house shape needs a line in `ROOF`. The sky follows the player's clock (`daylit()`), the windows glow with today's score, and streaks add the decorations in `DECO`. The door, resident, roof snow, leaves and puddles can be tapped.
+
 The "Try any theme" picker only shows on localhost.
 
 The contact address is `FEEDBACK` near the top of the script in `index.html`. The game is for everyone, kids included, but accounts start at 13: Google's sign-in code must never load before the age question. Friends mode has no sign-in, so it only loads Firebase when someone makes or joins a house. `fonts/` holds Grandstander and Nunito, both under the SIL Open Font License.
