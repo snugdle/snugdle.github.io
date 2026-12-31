@@ -6,7 +6,7 @@ Play: https://snugdle.github.io/
 
 Plain HTML, CSS and JavaScript with no build step. `index.html` is the game and `themes.js` holds the daily themes. `items.js` holds 40 of the everyday items with their combos; the rest are in `index.html`. Each day offers 24 items, picked by `poolOf()` from the theme, house shape and twist, so everyone gets the same ones. Themes with a `date`, such as New Year's Eve, replace the normal theme on that date and stay out of the rotation.
 
-`best.js` holds a 100-point house for every day. It stays hidden in the game until the day is over. After changing items, themes, house shapes, twists or scoring, run `node tools/solve.js --all` once, then `node tools/solve.js` until nothing is missing and the oddness is low, then `node tools/solve.js --check`.
+`best.js` holds a 100-point house for every day. It shows in the game once you finish a house. After changing items, themes, house shapes, twists or scoring, run `node tools/solve.js --all` once, then `node tools/solve.js` until nothing is missing and the oddness is low, then `node tools/solve.js --check`.
 
 When any script changes, raise the `?v=` number on the script tags in `index.html` so players don't get a mix of old and new files.
 
@@ -18,7 +18,7 @@ When any script changes, raise the `?v=` number on the script tags in `index.htm
 
 **Scrapbook:** pictures of finished houses and the combos found in them, all worked out from the saved houses. Themes that haven't come up yet are left out, so nothing is spoiled.
 
-**Start screen weather:** `wild()` adds what each kind of weather leaves behind, such as rain splashes, or snow and leaves that pile up over a minute. It follows the theme's `weather`, so new themes get it for free. A new house shape needs a line in `ROOF`. The sky follows the player's clock (`daylit()`), the windows glow with today's score, and streaks add the decorations in `DECO`. The door, resident, roof snow, leaves and puddles can be tapped.
+**Start screen weather:** `wild()` adds what each kind of weather leaves behind, such as rain splashes, or snow and leaves that pile up over a minute. It follows the theme's `weather`, so new themes get it for free. A new house shape needs a line in `ROOF`. The sky follows the player's clock (`daylit()`), the windows glow with today's score, and streaks add the decorations in `DECO`. The door does the same as Play. The resident, roof snow, leaves and puddles can be tapped too.
 
 The "Try any theme" picker only shows on localhost.
 
