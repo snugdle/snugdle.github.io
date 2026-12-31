@@ -14,6 +14,10 @@ When any script changes, raise the `?v=` number on the script tags in `index.htm
 
 **Play with friends:** up to four people decorate one giant house, live, for ten minutes. Nobody signs up: each player is a Firebase guest, deleted once they have no houses left. `rooms.js` is the connection (Firebase Realtime Database), and the screens, scoring and live updates are the last part of the script in `index.html`. `database.rules.json` holds the access rules: after changing them, paste them into the Realtime Database's Rules tab. On localhost it looks for a local Firebase emulator, unless the address has `?real`.
 
+**Challenge a friend:** the whole house is packed into the link after `#beat=`, so nothing is stored online. The game works the score out again from the house. A link points at items by their place in the day's 24, so changing a day's items breaks its old links.
+
+**Scrapbook:** pictures of finished houses and the combos found in them, all worked out from the saved houses. Themes that haven't come up yet are left out, so nothing is spoiled.
+
 The "Try any theme" picker only shows on localhost.
 
 The contact address is `FEEDBACK` near the top of the script in `index.html`. The game is for everyone, kids included, but accounts start at 13: Google's sign-in code must never load before the age question. Friends mode has no sign-in, so it only loads Firebase when someone makes or joins a house. `fonts/` holds Grandstander and Nunito, both under the SIL Open Font License.
