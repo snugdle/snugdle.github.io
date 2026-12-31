@@ -60,8 +60,10 @@ if(me?.id!==id)throw fail('signed-out');if(Object.keys(up).length)await c.put({w
 mark({id,w:c.w,s:Object.keys(days).map(Number)});return{days,drop:gone.filter(d=>!days[d])}}),
 // Deletes the saved houses. Other devices see the new count and drop theirs too
 wipe:()=>twice(async()=>{const id=me.id,c=await saved(id);await c.put({w:int(c.w+1)});mark({id,w:c.w+1,s:[]})}),
-// Forgets the account on this device only. Scores stay on the board
-signOut(){me=null;token='';save()},
+// The days this device knows are safely in the account
+held:()=>syn&&syn.id===me?.id?syn.s:[],
+// Forgets the account on this device only. Scores stay on the board. moved: its houses have left this device too
+signOut(moved){me=null;token='';save();if(moved)mark(null)},
 // Deletes every score from every device, then the sign-in record. Always confirmed with a fresh Google sign-in, which Firebase requires too
 async remove(){const u=await signIn();if(u.id!==me.id){token='';throw fail('other-account')}me.r=u.r;await db('/saves/'+me.id,{method:'DELETE'});
 const f=(await db('/players/'+me.id).catch(e=>{if(e.status!==404)throw e;return{}})).fields,days=new Set([...me.sent,...(f?.d?.arrayValue?.values||[]).map(v=>+v.integerValue)]);

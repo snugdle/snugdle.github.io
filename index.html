@@ -220,7 +220,7 @@ html{touch-action:manipulation}html:not(.zoomed) main:not(.done) :is(#left,#pick
 <div class="row"><span><b id="meN"></b><span>Your made-up name</span></span><button id="meR">New name</button></div>
 <div class="row"><span><b>Your stats</b><span>Scores, streaks and your best house</span></span><button data-open="st">See stats</button></div>
 <div id="savedMe"></div>
-<div class="row"><span><b>Sign out</b><span>Your houses stay here and in your account</span></span><button id="meO">Sign out</button></div>
+<div class="row"><span><b>Sign out</b><span>Your houses stay in your account and leave this device</span></span><button id="meO">Sign out</button></div>
 <div class="row"><span><b>Delete account</b><span id="meT"></span></span><button id="meD">Delete</button></div>
 <div class="acts" id="meA" hidden><button id="meY" class="go">Confirm with Google</button><button id="meX">Keep my account</button></div><p id="meM" role="status"></p></dialog>
 <dialog id="priv" class="pop" aria-labelledby="vh"><div class="top"><h2 id="vh">Privacy</h2><button data-close>Close</button></div>
@@ -246,7 +246,7 @@ html{touch-action:manipulation}html:not(.zoomed) main:not(.done) :is(#left,#pick
 <dialog id="list" aria-labelledby="lh"><div class="top"><h2 id="lh">All combos</h2><button id="lshut">Close</button></div><p id="lp"></p><ul id="lall" class="cl"></ul></dialog>
 <dialog id="top" class="pop" aria-labelledby="th"><div class="top"><h2 id="th"></h2><button data-close>Close</button></div><div id="topR"></div><div class="two"><figure><img id="cA" alt="Your house"><figcaption><b id="sA"></b><span id="lA"></span></figcaption></figure><figure><img id="cB" alt="The best lineup"><figcaption><b id="sB"></b><span id="lB"></span></figcaption></figure></div><p id="topT"></p></dialog>
 <dialog id="pic" aria-label="Picture of your house"><img id="img" alt="Your finished house with its cozy score"><p id="how">Press and hold the picture, or right-click it, to save or share it.</p><div class="acts"><button id="send" class="go">Share picture</button><button id="save" hidden>Save picture</button><button id="shut">Close</button></div></dialog>
-<script src="themes.js?v=15"></script><script src="items.js?v=1"></script><script src="best.js?v=15"></script><script src="board.js?v=17"></script><script src="rooms.js?v=3"></script>
+<script src="themes.js?v=15"></script><script src="items.js?v=1"></script><script src="best.js?v=15"></script><script src="board.js?v=18"></script><script src="rooms.js?v=3"></script>
 <script>{
 if(window.visualViewport){const z=()=>document.documentElement.classList.toggle('zoomed',visualViewport.scale>1.01);visualViewport.addEventListener('resize',z);z()}
 const $=i=>document.getElementById(i),MAX=12,TMAX=15; // items each, in the daily house and in a friends' house
@@ -755,7 +755,7 @@ $('ageC').onclick=()=>{$('age').close();enter()};
 // Signing in after playing puts today's house on the board at once
 async function login(){await BD.join();boardUI();await sync();const d=today(),h=days[d];if(h&&!h.late)await BD.send(d,h.t,pack(h.p)).catch(e=>console.warn('Scoreboard:',e.message))}
 $('gin').onclick=()=>may()?enter():askAge();
-const enter=async()=>{const b=$('gin');b.disabled=true;$('ginT').textContent='Waiting for Google…';try{await login()}catch(e){console.warn('Scoreboard:',e.message);$('ginT').textContent=oops(e).replace(' Your score is still saved here.','')}b.disabled=false};
+const enter=async()=>{const b=$('gin');b.disabled=true;$('ginT').textContent='Waiting for Google…';try{await login()}catch(e){console.warn('Scoreboard:',e.message);$('ginT').textContent=/^auth\/(popup|cancelled|user-cancelled|operation-not)/.test(e.code||'')||e.status===429?oops(e).replace(' Your score is still saved here.',''):'Couldn’t sign you in. Check your connection and try again.'}b.disabled=false};
 // The board keeps the first house of the day, even if it was later deleted here or built on another device
 const kept=(r,h)=>h&&r.s!==+h.t?`Your first house today counts, and it scored ${r.s}. `:'';
 async function versus(){const day=S.day,h=days[day],run=++vsN,ok=BD?.joined()&&!S.prac&&!S.arch&&h&&!h.late;$('vs').hidden=!ok;$('vsC').innerHTML='';$('vsB').hidden=true;if(!ok)return;
@@ -767,7 +767,11 @@ function account(ask){$('meN').textContent=BD.name();wipeUI(0);$('meT').textCont
 $('acc').onclick=()=>{account();$('me').showModal();$('me').scrollTop=0;BD.ready().catch(()=>{})};
 $('meD').onclick=()=>{account(1);$('meX').focus();$('meA').scrollIntoView({block:'nearest'})};$('meX').onclick=()=>{account();$('meD').focus()};
 const signedOut=t=>{$('me').close();boardUI();$('ginT').textContent=t};
-$('meO').onclick=()=>{BD.signOut();signedOut('You’re signed out.')};
+// Houses belong to the account while signed in. Signing out saves them there first, then clears them from this device. Any that couldn't be saved stay here
+$('meO').onclick=async()=>{const all=['meY','meX','meR','meO','meD'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Saving your houses…';await sync();all.forEach(b=>b.disabled=false);
+if(BD.joined()){for(const d of BD.held())delete days[d];try{Object.keys(days).length?keepDays():localStorage.removeItem('cozy-days')}catch{}BD.signOut(1)}
+const left=Object.keys(days).length;if(S.done&&!days[S.day])S=fresh(themeOf(today()),today(),0,twistOf(today()),layOf(today()));$('me').close();home(1);
+signedOut(left?`You’re signed out. ${left===1?'One house wasn’t':left+' houses weren’t'} saved to your account, so ${left===1?'it’s':'they’re'} still on this device.`:'You’re signed out. Your houses are saved in your account.')};
 $('meR').onclick=async()=>{const b=$('meR');b.disabled=true;try{await BD.rename(today());$('meM').textContent=''}catch(e){console.warn('Scoreboard:',e.message);$('meM').textContent='Couldn’t change your name just now. Try again.'}b.disabled=false;if(!BD.joined())return signedOut('Please sign in again.');$('meN').textContent=BD.name();boardUI()};
 $('meY').onclick=async()=>{const all=['meY','meX','meR','meO'].map($);all.forEach(b=>b.disabled=true);$('meM').textContent='Waiting for Google…';try{await BD.remove();await window.cozyTogether?.forget().catch(e=>console.warn('Friends:',e.message));signedOut('Your account and shared scores are deleted.')}catch(e){console.warn('Scoreboard:',e.message);$('meM').textContent=e.code==='other-account'?'That was a different Google account. Nothing was deleted.':/^auth\/popup|cancelled/.test(e.code||'')?oops(e).replace(' Your score is still saved here.',' Nothing was deleted.'):'Couldn’t delete everything. Try again.'}all.forEach(b=>b.disabled=false)};
 // Start screen bar, popups and footer
@@ -853,7 +857,7 @@ $('thelp').onclick=e=>{if(e.target===$('thelp')||e.target.closest('[data-close]'
 const helpB=document.querySelector('#gb [data-open=help]'),help0=helpB.onclick;helpB.onclick=e=>TG?($('thelp').showModal(),$('thelp').scrollTop=0):help0(e);
 const statB=$('best').parentNode.lastChild,stat0=statB.textContent,tweak0=$('tweak').textContent;
 
-// net: the live house, from open() below. Wings are numbered in seat order. ME is yours
+// net: the live house, from enterPlay() below. Wings are numbered in seat order. ME is yours
 // An item's o is its owner's wing plus one, or nothing if it's yours
 function mode(net){
 const TH=Y.list[net.d]?net.d:0,ME=net.g.indexOf(net.me);N=net.g.length;PEOPLE=net.g.map((seat,k)=>({...castOf(TH)[seat],n:k===ME?'You':net.name(seat)}));faces=allFaces();const seatOf=p=>p.o?p.o-1:ME;
@@ -978,11 +982,11 @@ g.away=net.g.map((_,k)=>k!==ME&&!seat(k)?.on);g.mineReady=seat(ME)?.r===true;g.r
 if(key!==g.key){g.key=key;raw=s.items;if(first)adopt();else if(!ending)rebuild()}
 net.g.forEach((n,k)=>{const v=s.hi?.[n];if(k===ME||!v||seen[k]===v.t)return;seen[k]=v.t;if(!first)hello(k,v.e)});
 const news=first?[]:S.p.filter(p=>p.o&&was.get(p.i)!==p.x+','+p.y+','+p.on+','+room(p));first=false;
-if(s.state==='finished'){draw();return close(0)}
+if(s.state==='finished'){draw();return endHouse(0)}
 if(!ending)draw();news.filter(p=>!p.on||!news.some(q=>q.i===p.on)).slice(0,3).forEach(p=>{react(p.i,0);tag(p);buzz(viewOf(room(p)))});
 if(g.ready.every(Boolean)&&!asked&&s.up){asked=true;pend.then(()=>net.end()).catch(e=>{asked=false;console.warn('End:',e.message)})}if(!g.ready.every(Boolean))asked=false}
 // No more changes. Waits for the last ones to arrive, then everyone scores the same saved items
-async function close(wait){if(ending)return;ending=true;if(drag){const p=get(drag.i);if(p&&drag.live)place(p);bin(0);drag=null}if(wait)flush();clearTimeout(ft);S.done=1;sel=null;draw();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
+async function endHouse(wait){if(ending)return;ending=true;if(drag){const p=get(drag.i);if(p&&drag.live)place(p);bin(0);drag=null}if(wait)flush();clearTimeout(ft);S.done=1;sel=null;draw();document.querySelectorAll('dialog[open]').forEach(d=>d.close());
 if(wait){talk('Time’s up!');await new Promise(r=>setTimeout(r,wait))}await Promise.race([pend,new Promise(r=>setTimeout(r,2000))]);if(dead)return;adopt();me.finish()}
 
 function report2(s){const n=s.made.length,t=s.t,team=s.made.filter(x=>x.who);countUp(t);s.made.slice(0,12).forEach((_,i)=>setTimeout(()=>TG===me&&play('ding'),700+i*160));
@@ -1001,7 +1005,7 @@ me.start=()=>{TG=me;mineS=S;const sec=g.left;g.end=net.start+net.length;S=fresh(
 $('app').classList.remove('done');$('scene').classList.remove('lit');$('scene').classList.add('tg');$('app').classList.add('tgo');show('app');$('poolN').textContent=`${g.trays[ME].length} only you have`;$('name').textContent=T.name;$('cap').textContent='up to '+TMAX;$('capX').textContent=' each';$('twist').hidden=true;$('shape').hidden=true;for(const i of['mates','map','emo'])$(i).hidden=false;statB.textContent='ready';
 const cell=v=>v>=N?`<button data-v="${v}"${four?` aria-label="${v>N?'Upper':'Lower'} hall"`:''} style="grid-area:${four&&v===N?2:1}/2">${four?v>N?'Hall ↑':'Hall ↓':'Hall'}</button>`:`<button data-v="${v}" aria-label="${v===ME?'Your':PEOPLE[v].n+'’s'} wing" style="grid-area:${four&&v<2?2:1}/${v%2?3:1}">${faces[v]}</button>`;$('map').innerHTML=[...PEOPLE.keys()].slice(0,N).concat(N,four?N+1:[]).map(cell).join('');
 document.documentElement.style.setProperty('--bg',mix(T.sky[0]));world();tray();$('day').textContent=`Together · ${N} players.`;dayAgain();draw();got=[];fitApp();scrollTo({top:0});
-timer=setInterval(()=>{if(TG!==me)return;g.left=(g.end-net.now())/1000;const l=Math.max(0,Math.ceil(g.left));if(l!==S.left){S.left=l;clock();if(l===60)talk(T.wait[0]);if(l===20)talk(T.wait[1],4000);$('peek').classList.toggle('cold',l<=10);if(l<=10&&l>0)play('tick')}if(g.left<=0&&!ending)close(net.grace+800)},250)};
+timer=setInterval(()=>{if(TG!==me)return;g.left=(g.end-net.now())/1000;const l=Math.max(0,Math.ceil(g.left));if(l!==S.left){S.left=l;clock();if(l===60)talk(T.wait[0]);if(l===20)talk(T.wait[1],4000);$('peek').classList.toggle('cold',l<=10);if(l<=10&&l>0)play('tick')}if(g.left<=0&&!ending)endHouse(net.grace+800)},250)};
 return me}
 
 addEventListener('pointermove',e=>TG?.carry(e));addEventListener('resize',()=>TG?.look());
@@ -1032,13 +1036,14 @@ f.onsubmit=async e=>{e.preventDefault();if(b.disabled||busy)return;const link=/t
 b.disabled=true;say('Looking for the house…');const n=++run;try{const c=await RM.find(k);if(n!==run)return code?0:RM.unused();if(c)return enterHouse(c);say('No house has that code. Check it with your friend. Codes stop working once the game starts.')}catch(e){if(n!==run)return;say(OOPS[e.code==='missing'?'missing':'offline'][1])}b.disabled=false;i.focus();i.select()};
 card('Play with friends','Up to four of you decorate one giant house, live. There’s nothing to sign up for.',[button('Make a house',make,1),f])}
 async function copy(b,c){try{await navigator.clipboard.writeText(RM.link(c));b.textContent='Copied'}catch{prompt('Copy this link',RM.link(c));return}setTimeout(()=>b.textContent='Copy link',1800)}
+// Not called open(): a function declared in a block also lands on window, and Google's sign-in needs the browser's own window.open
 // Into the house, for the start and for coming back to one already going
-function open(c,s){const run2=mode({code:c,d:s.d,me:String(s.me),g:[...s.g],start:s.start,length:RM.PLAY,grace:RM.GRACE,now:RM.now,name:n=>s.seats[n]?called(s.seats[n]):'Friend',
+function enterPlay(c,s){const run2=mode({code:c,d:s.d,me:String(s.me),g:[...s.g],start:s.start,length:RM.PLAY,grace:RM.GRACE,now:RM.now,name:n=>s.seats[n]?called(s.seats[n]):'Friend',
 send:(items,un)=>RM.send(c,s.me,items,un),ready:v=>RM.ready(c,s.me,v),end:()=>RM.end(c),hi:e=>RM.hi(c,s.me,e),
 // Leaving in the middle keeps your seat, and the button on the start screen takes you back
 left:over=>{const x=code;if(over)keepCode('');else{code='';$('mates0').textContent='Back to your house'}if(x)RM.leave(x)},again:()=>again(c)});run2.start();run2.update(s)}
 const again=c=>{go('Getting a new house ready…',async n=>{code='';TG?.leave(1);let to=await RM.after(c);if(!to)try{to=await RM.create(name,theme(),c)}catch(e){to=await RM.after(c)||await RM.create(name,theme())}await RM.leave(c);if(n!==run)return RM.rest();await RM.join(to,name);keepCode(to);RM.follow(to,s=>room(to,s))},make)};
-let last='';function room(c,s){if(c!==code)return;if(TG){if(s.state==='gone'&&TG.g.over)return;if(s.seats)return TG.update(s)}if(s.state==='started')return open(c,s);if(OOPS[s.state])return oopsy(s.state,()=>enterHouse(c));const here=s.seats.filter(x=>x?.on).length;
+let last='';function room(c,s){if(c!==code)return;if(TG){if(s.state==='gone'&&TG.g.over)return;if(s.seats)return TG.update(s)}if(s.state==='started')return enterPlay(c,s);if(OOPS[s.state])return oopsy(s.state,()=>enterHouse(c));const here=s.seats.filter(x=>x?.on).length;
 const key=JSON.stringify(s);if(key===last&&!$('seats').hidden)return;last=key;
 const rows=s.seats.map((x,n)=>x?`<div class="${x.on?'':'away'}">${seatFace(n,s.d)}<span><b>${n===s.me?'You':called(x)}</b>${x.on?n===s.me?called(x):n?'Here':'Made this house':'Away, seat kept'}</span>${s.maker&&n&&s.state==='open'?`<button data-out="${n}" aria-label="Remove ${called(x)}">Remove</button>`:''}</div>`:s.state==='open'?'<div class="open">Free seat</div>':'').join('');
 const b=button(here<2?'Waiting for friends':`Start with ${here}`,async b=>{b.disabled=true;try{await RM.start(c)}catch(e){console.warn('Start:',e.message);last='';$('wT').textContent='Couldn’t start just now. Try again.';b.disabled=false}},1);b.disabled=here<2||!s.up;
