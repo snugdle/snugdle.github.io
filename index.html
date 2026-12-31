@@ -554,7 +554,7 @@ const CATS=[['All',()=>1],['Theme',i=>T.items.includes(i)],['Seats',i=>SEAT.incl
 function cats(){$('cats').innerHTML=CATS.map(([n],i)=>`<button data-c="${i}" aria-pressed="${i===cat}">${n}</button>`).join('');for(const b of $('tray').children)b.hidden=!CATS[cat][1](b.dataset.i);$('tray').scrollLeft=0}
 $('cats').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=$('cats').scrollLeft;cat=+b.dataset.c;cats();$('cats').scrollLeft=x;$('cats').children[cat].focus({preventScroll:true})};
 function tray(){cat=0;$('tray').innerHTML=offer().map(i=>[i,D[i]]).map(([i,d])=>{const w=d.w+8,h=d.h+8;return`<button data-i="${i}" id="t-${i}"><svg viewBox="${-w/2} ${d.k==='ceil'?-4:-h+4} ${w} ${h}" aria-hidden="true">${d.d}</svg>${d.n}</button>`}).join('');cats()}
-$('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||S.done||e.button)return;drag={i:b.dataset.i,nu:1,sx:e.clientX,sy:e.clientY,id:e.pointerId}});
+$('tray').addEventListener('pointerdown',e=>{const b=e.target.closest('button');if(!b||b.disabled||S.done||e.button)return;drag={i:b.dataset.i,nu:1,pan:e.pointerType==='mouse'?'':getComputedStyle(b).touchAction,sx:e.clientX,sy:e.clientY,id:e.pointerId}});
 let skip=0;
 $('tray').addEventListener('click',e=>{const b=e.target.closest('button');if(skip){skip=0;return}if(!b||b.disabled||S.done)return;const i=b.dataset.i,d=D[i];keep();start();
 let bx=380,bs=1e9,r=L.rooms.length-1;for(let n=r;n>=0;n--){if(TG&&!TG.here(n))continue;const [ra,rb]=L.rooms[n],h=Math.min(d.w/2,(rb-ra)/2-1);for(let x=ra+h;x<=rb-h;x+=20){const c=(TG?TG.far(n):(L.rooms.length-1-n)*12)+S.p.filter(q=>room(q)===n&&D[q.i].k===d.k).reduce((t,q)=>t+Math.max(0,(D[q.i].w+d.w)/2+6-Math.abs(q.x-x)),0);if(c<bs){bs=c;bx=x;r=n}}}const fy=L.rooms[r][2];
@@ -563,7 +563,7 @@ S.p.push(p);settle(p);sel=i;draw();react(i,1);TG?.moved(p)});
 $('scene').addEventListener('pointerdown',e=>{if(e.button)return;const g=e.target.closest('.pc');if(S.done){if(e.target.closest('#bear'))pokeBear();else if(g)react(g.dataset.i);return}if(e.target.closest('#peek')){play('huh');talk(S.p.length?'Don’t mind me. Just waiting.':'Hello! Is it ready yet?');return}if(TG&&(!g||get(g.dataset.i)?.o)){TG.swipe(e);if(g)TG.tag(get(g.dataset.i));sel=null;draw();return}if(!g){sel=null;draw();return}
 const p=get(g.dataset.i),q=pt(e);sel=p.i;document.querySelectorAll('.pc').forEach(x=>x.classList.toggle('sel',x===g));$('flip').disabled=$('del').disabled=$('back').disabled=false;drag={i:p.i,id:e.pointerId,dx:p.x-q.x,dy:p.y-q.y,live:0,sx:e.clientX,sy:e.clientY}});
 addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;if(drag.live&&e.pointerType==='mouse'&&!e.buttons){drop(e);return}const far=Math.hypot(e.clientX-drag.sx,e.clientY-drag.sy)>7,q=pt(e);
-if(!drag.live){if(!far)return;keep();start();drag.live=1;play('lift');try{$('scene').setPointerCapture(e.pointerId)}catch{}if(drag.nu){const d=D[drag.i];drag.dx=0;drag.dy=d.k==='ceil'?-d.h/2:d.h/2;S.p.push({i:drag.i,x:q.x,y:q.y,f:0,on:''});sel=drag.i;draw()}}
+if(!drag.live){if(!far)return;const ax=Math.abs(e.clientX-drag.sx),ay=Math.abs(e.clientY-drag.sy);if(drag.pan==='pan-x'?ax>ay:drag.pan==='pan-y'&&ay>ax){drag=null;return}keep();start();drag.live=1;play('lift');try{$('scene').setPointerCapture(e.pointerId)}catch{}if(drag.nu){const d=D[drag.i];drag.dx=0;drag.dy=d.k==='ceil'?-d.h/2:d.h/2;S.p.push({i:drag.i,x:q.x,y:q.y,f:0,on:''});sel=drag.i;draw()}}
 e.preventDefault();const p=get(drag.i);if(!p)return;const nx=q.x+drag.dx,ny=q.y+drag.dy;kids(p.i).forEach(c=>{c.x+=nx-p.x;c.y+=ny-p.y});p.x=nx;p.y=ny;pos();const ok=inside(q);if(ok)drag.was=1;bin(!ok&&(!drag.nu||drag.was))},{passive:false});
 function drop(e){if(!drag||e.pointerId!==drag.id)return;const g=drag;bin(0);drag=null;if(!g.live)return;if(g.nu){skip=1;setTimeout(()=>skip=0,50)}
 const p=get(g.i),q=pt(e);if(!p)return;if(e.type==='pointercancel'?g.nu:!inside(q)){rm(p.i);draw();if(e.type!=='pointercancel')bye(p.i)}else{place(p);draw();react(p.i,g.nu);TG?.moved(p)}}
@@ -572,6 +572,8 @@ const inside=q=>{if(TG)return TG.inside(q);const [a,b]=L.rooms[L.rooms.length-1]
 const bin=v=>{$('bin').hidden=!v;if(drag)$('p-'+drag.i)?.classList.toggle('off',!!v)};
 const bye=i=>{play('away');talk('Goodbye, '+D[i].n.toLowerCase()+'.',1800)};
 addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
+// iPhones scroll the page instead of moving an item, which ends the drag. So moving an item holds the page still. A finger moving along the list of cards scrolls it, and only pulling a card out of the list lifts it
+document.addEventListener('touchmove',e=>{if(drag&&(drag.live||!drag.nu)&&e.cancelable)e.preventDefault()},{passive:false});
 function rm(i){const k=kids(i);S.p=S.p.filter(p=>p.i!==i);k.forEach(p=>settle(p));if(sel===i)sel=null}
 const act={flip(){const p=get(sel);if(p){keep();p.f=+!p.f;draw();play('lift');anim($('p-'+p.i).querySelector('.bod'),'r-hop',500)}},del(){const i=sel;if(get(i)){keep();rm(i);draw();bye(i)}}};
 // Sends an item behind the others, together with what it sits on and everything on top of that
